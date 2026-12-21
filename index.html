@@ -66,7 +66,10 @@ MARKER INDEX
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Ember</title>
-  <!-- === MARKER 033 | V1-S6: PWA Manifest Link (Head) | HTML | TODO === -->
+  <!-- --- BEGIN 033 --- -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F59E0B'/%3E%3Cpath d='M32 10c-7.5 10-13.5 17.2-13.5 28a13.5 13.5 0 0 0 27 0c0-7-3.5-12.4-6.7-16.7-.8 3.8-3 6-6 6.8 1.1-5.7 1.1-12.1-.8-18.1Z' fill='%231C1917'/%3E%3C/svg%3E">
+<!-- --- END 033 --- -->
   <script src="https://sazzadcheju49.github.io/portal-app/portalBridge.js?v=1"></script>
   <script src="https://sazzadcheju49.github.io/portal-app/dataSync.js?v=1"></script>
   <style>
@@ -1450,13 +1453,568 @@ a {
   gap: 12px;
 }
 /* --- END 026 --- */
-    /* === MARKER 031 | V1-S5: Daily Limit & Done Screen Styles | CSS | TODO === */
-    /* === MARKER 038 | V1-S7: Offline Banner & Empty/Error State Polish | CSS | TODO === */
-    /* === MARKER 041 | V2-S1: Feed View & Topic Chips Styles | CSS | TODO === */
-    /* === MARKER 046 | V2-S3: V2 Card Type Styles (Quote, Photo Credit, Fact, Story, News, History) | CSS | TODO === */
-    /* === MARKER 050 | V3-S1: Challenge & Reflection Card Styles | CSS | TODO === */
-    /* === MARKER 052 | V3-S2: Library Today Growth Strip Styles | CSS | TODO === */
-    /* === MARKER 055 | V3-S3: Interest Tuning Screen Styles | CSS | TODO === */
+    /* --- BEGIN 031 --- */
+.limit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.limit-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 28px 22px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.limit-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.limit-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.limit-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.limit-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.limit-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.limit-override-btn {
+  width: 100%;
+  min-height: 48px;
+}
+
+.limit-note {
+  margin: 2px 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+/* --- END 031 --- */
+    /* --- BEGIN 038 --- */
+.offline-banner {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.offline-banner .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--warning);
+}
+
+.shell-only {
+  display: none !important;
+}
+
+html.in-shell .shell-only {
+  display: revert !important;
+}
+
+.empty-box p {
+  margin: 0;
+  max-width: 300px;
+}
+
+.ember-card-content,
+.book-item,
+.settings-card,
+.lib-card {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* --- END 038 --- */
+    /* --- BEGIN 041 --- */
+.feed-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feed-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topic-chip-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0;
+  scrollbar-width: none;
+}
+
+.topic-chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-toolbar-btns {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.topic-chip {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.topic-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.topic-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.feed-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feed-card-wrap {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.feed-card-wrap.is-dismissing {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+
+.feed-more-btn {
+  width: 100%;
+  min-height: 48px;
+}
+/* --- END 041 --- */
+    /* --- BEGIN 046 --- */
+.ember-card-quote .quote-visual-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.quote-visual-wrap .ember-card-media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  max-height: none;
+  height: 100%;
+}
+
+.quote-scrim {
+  position: relative;
+  z-index: 2;
+  padding: 24px 18px 26px;
+  background: linear-gradient(180deg, rgba(18, 17, 16, 0.25) 0%, rgba(18, 17, 16, 0.78) 100%);
+  color: #FAF9F6;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quote-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.quote-text {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #FAF9F6;
+}
+
+.ember-card.lang-bn .quote-text {
+  line-height: 1.72;
+}
+
+.quote-author {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: rgba(250, 249, 246, 0.86);
+}
+
+.ember-card-quote .ember-card-credit {
+  z-index: 3;
+}
+
+.ember-card-fact {
+  border-top: 3px solid var(--info);
+}
+
+.fact-badge {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--info);
+}
+
+.ember-card-story .story-body.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-toggle-btn {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 2px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.ember-card-news {
+  border-top: 3px solid var(--accent);
+}
+
+.news-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.news-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.ember-card-history {
+  border-left: 4px solid var(--accent);
+}
+
+.history-era-pill {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+/* --- END 046 --- */
+    /* --- BEGIN 050 --- */
+.ember-card-challenge {
+  border-top: 3px solid var(--success);
+}
+
+.challenge-badge {
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--success);
+}
+
+.challenge-complete-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.challenge-done-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+.challenge-done-btn.is-done {
+  background: rgba(22, 163, 74, 0.16);
+  color: var(--success);
+  border-color: rgba(22, 163, 74, 0.35);
+}
+
+.ember-card-reflection {
+  border-top: 3px solid #7C3AED;
+}
+
+.reflection-badge {
+  background: rgba(124, 58, 237, 0.14);
+  color: #7C3AED;
+}
+
+.reflection-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.reflection-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.reflection-saved-preview {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border-left: 3px solid #7C3AED;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+}
+/* --- END 050 --- */
+    /* --- BEGIN 052 --- */
+.growth-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.growth-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.growth-strip-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.growth-strip-title .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.growth-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.growth-metric-tile {
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.growth-metric-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.growth-metric-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.growth-prompt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.growth-prompt-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.growth-prompt-btn.is-done {
+  border-color: rgba(22, 163, 74, 0.4);
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.growth-prompt-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* --- END 052 --- */
+    /* --- BEGIN 055 --- */
+.tuning-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tuning-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tuning-desc {
+  margin: 4px 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.tuning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.tuning-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.tuning-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.tuning-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tuning-topic-name {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.tuning-score-val {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-strong);
+  min-width: 38px;
+  text-align: right;
+}
+
+.tuning-slider {
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+/* --- END 055 --- */
   </style>
 </head>
 <body>
@@ -1860,8 +2418,49 @@ a {
   </div>
 </template>
 <!-- --- END 030 --- -->
-  <!-- === MARKER 040 | V2-S1: Feed View Template (Topic Chips & Feed Stream) | HTML | TODO === -->
-  <!-- === MARKER 054 | V3-S3: Interest Tuning Screen Template | HTML | TODO === -->
+  <!-- --- BEGIN 040 --- -->
+<template id="tpl-feed">
+  <div class="feed-view">
+    <div class="feed-toolbar">
+      <div id="feed-topic-chips" class="topic-chip-row" role="tablist" aria-label="Feed topics"></div>
+      <div class="feed-toolbar-btns">
+        <button id="btn-feed-refresh" class="icon-btn" type="button" aria-label="Refresh feed" data-i18n-aria="feed.refresh">
+          <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+        </button>
+        <button id="btn-feed-topics" class="icon-btn" type="button" aria-label="Customize topics" data-i18n-aria="feed.tune">
+          <svg class="icon" aria-hidden="true"><use href="#icon-tune"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="feed-stream" class="feed-stream"></div>
+    <div id="feed-empty" class="empty-box" hidden></div>
+    <button id="btn-feed-more" class="btn btn-secondary feed-more-btn" type="button" hidden data-i18n="feed.loadMore">Load more</button>
+  </div>
+</template>
+<!-- --- END 040 --- -->
+  <!-- --- BEGIN 054 --- -->
+<template id="tpl-interest-tuning">
+  <div class="tuning-page">
+    <section class="settings-card">
+      <div class="tuning-head">
+        <div>
+          <h2 class="settings-card-title" data-i18n="tuning.title">Interest Tuning</h2>
+          <p class="tuning-desc" data-i18n="tuning.desc">Adjust how strongly each topic appears in your feed. Scores decay gently by 2% per day.</p>
+        </div>
+        <button id="btn-tuning-reset" class="btn btn-secondary btn-sm" type="button" data-i18n="tuning.reset">Reset</button>
+      </div>
+      <div id="tuning-sliders-list" class="tuning-list"></div>
+    </section>
+
+    <section class="settings-card">
+      <h2 class="settings-card-title" data-i18n="tuning.bnSources">Bangla Topics &amp; Sources</h2>
+      <p class="tuning-desc" data-i18n="tuning.bnSourcesDesc">Toggle Bangla-first content topics in your discovery feed.</p>
+      <div id="tuning-bn-sources" class="topic-picker-grid"></div>
+    </section>
+  </div>
+</template>
+<!-- --- END 054 --- -->
   <script>
     // --- BEGIN 003 ---
 (() => {
@@ -4331,22 +4930,2165 @@ a {
   }, 48);
 })();
 // --- END 029 ---
-    // === MARKER 032 | V1-S5: Active-Time Tracker (30s idle, midnight reset) & +5 Override Logic | JS | TODO ===
-    // === MARKER 034 | V1-S6: PortalBridge Safe Wrapper & Error Code Fallbacks | JS | TODO ===
-    // === MARKER 035 | V1-S6: DataSync Integration (ember.json), Autosync & dataSyncComplete | JS | TODO ===
-    // === MARKER 036 | V1-S6: Manual JSON Backup Export / Import & Sync Settings UI | JS | TODO ===
-    // === MARKER 037 | V1-S6: Service Worker Registration, Update Banner & Force-Update Listener | JS | TODO ===
-    // === MARKER 039 | V1-S7: Offline Detection, Keyboard/A11y Support & Edge-Case Guards | JS | TODO ===
-    // === MARKER 042 | V2-S1: Feed Content Loader (feed) & Feed Tab Activation | JS | TODO ===
-    // === MARKER 043 | V2-S1: Interest Topic Picker in Settings | JS | TODO ===
-    // === MARKER 044 | V2-S2: Interest Engine Module (Scoring, 0.98 Decay, 20% Adjacent Mix) | JS | TODO ===
-    // === MARKER 045 | V2-S2: Feed Stream Controller (Dwell >8s, Finish, Keep, Skip Tracking) | JS | TODO ===
-    // === MARKER 047 | V2-S3: Quote (Photo + SVG Fallback) & Fact Card Renderers | JS | TODO ===
-    // === MARKER 048 | V2-S3: Story, News & History Card Renderers | JS | TODO ===
-    // === MARKER 049 | V2-S4: Card Share Action (PortalBridge + Web Share + Clipboard Fallback) | JS | TODO ===
-    // === MARKER 051 | V3-S1: Challenge & Reflection Card Renderers & Completion Logic | JS | TODO ===
-    // === MARKER 053 | V3-S2: Library Today Growth Strip Controller | JS | TODO ===
-    // === MARKER 056 | V3-S3: Interest Tuning Controls & Expanded Bangla Source Registry | JS | TODO ===
+    // --- BEGIN 032 ---
+(() => {
+  'use strict';
+
+  const { IDLE_TIMEOUT_MS, OVERRIDE_SECONDS } = Ember.CONST.TIME_LIMIT;
+  let overlayEl = null;
+  let currentDate = Ember.todayKey();
+  let dailyRec = { date: currentDate, secondsUsed: 0, overrideUsed: false, streakCounted: false };
+  let lastActiveAt = Date.now();
+  let dirtySeconds = 0;
+  let inSettingsBypass = false;
+
+  async function loadToday() {
+    currentDate = Ember.todayKey();
+    const row = await Ember.db.get('daily', currentDate);
+    dailyRec = {
+      date: currentDate,
+      secondsUsed: row ? Number(row.secondsUsed || 0) : 0,
+      overrideUsed: row ? !!row.overrideUsed : false,
+      streakCounted: row ? !!row.streakCounted : false
+    };
+    dirtySeconds = 0;
+  }
+
+  async function saveToday() {
+    try {
+      const latest = await Ember.db.get('daily', dailyRec.date);
+      dailyRec.streakCounted = !!(dailyRec.streakCounted || (latest && latest.streakCounted));
+      dailyRec.overrideUsed = !!(dailyRec.overrideUsed || (latest && latest.overrideUsed));
+      await Ember.db.put('daily', { ...dailyRec });
+      dirtySeconds = 0;
+    } catch (err) {
+      console.error('[TimeLimit:save]', err);
+    }
+  }
+
+  function getAllowedSeconds() {
+    const mins = Number(Ember.settings ? Ember.settings.get('dailyLimitMin') : 0) || 0;
+    if (mins <= 0) return 0;
+    return mins * 60 + (dailyRec.overrideUsed ? OVERRIDE_SECONDS : 0);
+  }
+
+  function syncOverlay() {
+    if (!overlayEl) return;
+    const allowed = getAllowedSeconds();
+    const locked = allowed > 0 && dailyRec.secondsUsed >= allowed && !inSettingsBypass;
+    overlayEl.hidden = !locked;
+    if (!locked) return;
+
+    const usedMin = Math.floor(dailyRec.secondsUsed / 60);
+    const limMin = Math.floor(allowed / 60);
+    const statEl = Ember.$('#daily-limit-stat', overlayEl);
+    if (statEl) statEl.textContent = `${usedMin} / ${limMin} min`;
+
+    const overBtn = Ember.$('#btn-limit-override', overlayEl);
+    const noteEl = Ember.$('#daily-limit-override-note', overlayEl);
+    if (overBtn) overBtn.hidden = !!dailyRec.overrideUsed;
+    if (noteEl) noteEl.hidden = !dailyRec.overrideUsed;
+    if (Ember.i18n) Ember.i18n.applyDom(overlayEl);
+  }
+
+  async function useOverride() {
+    if (dailyRec.overrideUsed) return;
+    dailyRec.overrideUsed = true;
+    await saveToday();
+    lastActiveAt = Date.now();
+    syncOverlay();
+    if (Ember.ui) Ember.ui.toast(Ember.t('limit.override', '+5 minutes'));
+  }
+
+  async function tick() {
+    const today = Ember.todayKey();
+    if (today !== currentDate) {
+      await loadToday();
+      inSettingsBypass = false;
+      syncOverlay();
+      Ember.emit('daily:reset', currentDate);
+      return;
+    }
+
+    const allowed = getAllowedSeconds();
+    if (allowed <= 0) {
+      syncOverlay();
+      return;
+    }
+
+    const isVisible = document.visibilityState === 'visible';
+    const isActive = (Date.now() - lastActiveAt) <= IDLE_TIMEOUT_MS;
+    const isLocked = overlayEl && !overlayEl.hidden;
+
+    if (isVisible && isActive && !isLocked && !inSettingsBypass) {
+      dailyRec.secondsUsed += 1;
+      dirtySeconds += 1;
+      if (dailyRec.secondsUsed >= allowed) {
+        await saveToday();
+        syncOverlay();
+      } else if (dirtySeconds >= 10) {
+        saveToday();
+      }
+    }
+  }
+
+  function mountOnce() {
+    if (overlayEl) return;
+    const root = Ember.$('#overlay-root');
+    const frag = Ember.cloneTemplate('tpl-daily-limit');
+    if (root && frag) root.appendChild(frag);
+    overlayEl = Ember.$('#ui-daily-limit');
+    if (!overlayEl) return;
+
+    Ember.$('#btn-limit-override', overlayEl).addEventListener('click', useOverride);
+    Ember.$('#btn-limit-settings', overlayEl).addEventListener('click', () => {
+      inSettingsBypass = true;
+      syncOverlay();
+      Ember.router.go('settings');
+    });
+  }
+
+  Ember.timeLimit = {
+    getStatus: () => ({ ...dailyRec, allowedSeconds: getAllowedSeconds() }),
+    useOverride,
+    sync: syncOverlay
+  };
+
+  Ember.registerModule('time-limit', async () => {
+    mountOnce();
+    await loadToday();
+    syncOverlay();
+
+    const markActive = () => { lastActiveAt = Date.now(); };
+    ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach((ev) => {
+      window.addEventListener(ev, markActive, { passive: true });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && dirtySeconds > 0) saveToday();
+      else if (document.visibilityState === 'visible') { lastActiveAt = Date.now(); syncOverlay(); }
+    });
+
+    Ember.on('settings:change', ({ key }) => { if (key === 'dailyLimitMin') syncOverlay(); });
+    Ember.on('route:change', ({ viewId }) => {
+      if (viewId !== 'settings' && inSettingsBypass) {
+        inSettingsBypass = false;
+        syncOverlay();
+      }
+    });
+    Ember.on('lang:change', syncOverlay);
+    Ember.on('db:imported', async () => { await loadToday(); syncOverlay(); });
+
+    setInterval(tick, 1000);
+  }, 40);
+})();
+// --- END 032 ---
+    // --- BEGIN 034 ---
+(() => {
+  'use strict';
+
+  const ERROR_KEYS = {
+    NOT_PERMITTED: 'bridge.errPermitted',
+    TIMEOUT: 'bridge.errTimeout',
+    PROTOCOL_MISMATCH: 'bridge.errProtocol',
+    INVALID_PAYLOAD: 'bridge.errPayload',
+    NATIVE_ERROR: 'bridge.errNative'
+  };
+
+  function isInsideShell() {
+    try {
+      return !!(window.PortalBridge && typeof window.PortalBridge.isInsideShell === 'function' && window.PortalBridge.isInsideShell());
+    } catch {
+      return false;
+    }
+  }
+
+  function errorMessage(err) {
+    const code = err && err.code ? String(err.code) : '';
+    const key = ERROR_KEYS[code];
+    if (key) return Ember.t(key, code);
+    return Ember.t('bridge.errFallback', 'Native action unavailable, using browser fallback.');
+  }
+
+  async function call(method, payload, { fallback = null, silent = false } = {}) {
+    if (isInsideShell()) {
+      try {
+        const fn = window.PortalBridge && window.PortalBridge[method];
+        if (typeof fn === 'function') {
+          const result = await fn.call(window.PortalBridge, payload);
+          return { ok: true, via: 'bridge', result };
+        }
+      } catch (err) {
+        console.warn(`[Bridge:${method}]`, err);
+        if (!silent && Ember.ui) Ember.ui.toast(errorMessage(err));
+        if (typeof fallback === 'function') {
+          return { ok: true, via: 'fallback', result: await fallback(err) };
+        }
+        return { ok: false, error: err, code: err && err.code };
+      }
+    }
+
+    if (typeof fallback === 'function') {
+      try {
+        return { ok: true, via: 'fallback', result: await fallback(null) };
+      } catch (fbErr) {
+        return { ok: false, error: fbErr };
+      }
+    }
+    return { ok: false, via: 'none' };
+  }
+
+  async function webShareFallback({ title = '', text = '', url = '' } = {}) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url: url || undefined });
+        return 'web-share';
+      } catch (err) {
+        if (err && err.name === 'AbortError') return 'cancelled';
+      }
+    }
+    const combined = [title, text, url].filter(Boolean).join('\n\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(combined);
+      if (Ember.ui) Ember.ui.toast(Ember.t('bridge.copied', 'Copied to clipboard'));
+      return 'clipboard';
+    }
+    if (Ember.ui) Ember.ui.toast(Ember.t('bridge.shareUnavailable', 'Sharing is not supported in this browser.'));
+    return 'unsupported';
+  }
+
+  async function webNotifyFallback({ title = Ember.CONST.APP_NAME, body = '' } = {}) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(title, { body });
+        return 'browser-notification';
+      } catch { /* fall through to toast */ }
+    }
+    if (Ember.ui) Ember.ui.toast(body || title);
+    return 'toast';
+  }
+
+  Ember.bridge = {
+    isInsideShell,
+    errorMessage,
+    call,
+    share: (payload) => call('share', payload, { fallback: () => webShareFallback(payload) }),
+    notify: (payload) => call('notify', payload, { fallback: () => webNotifyFallback(payload) })
+  };
+
+  Ember.registerModule('bridge', () => {
+    document.documentElement.classList.toggle('in-shell', isInsideShell());
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'bridge.errPermitted': 'Permission denied by shell. Using browser fallback.',
+        'bridge.errTimeout': 'Native request timed out. Using browser fallback.',
+        'bridge.errProtocol': 'Shell version mismatch. Using browser fallback.',
+        'bridge.errPayload': 'Invalid share data sent to shell.',
+        'bridge.errNative': 'Shell action failed. Using browser fallback.',
+        'bridge.errFallback': 'Native action unavailable, using browser fallback.',
+        'bridge.copied': 'Copied to clipboard',
+        'bridge.shareUnavailable': 'Sharing is not supported in this browser.'
+      });
+      Ember.i18n.extend('bn', {
+        'bridge.errPermitted': 'শেল অনুমতি দেয়নি। ব্রাউজার বিকল্প ব্যবহার হচ্ছে।',
+        'bridge.errTimeout': 'নেটিভ অনুরোধে সময় শেষ হয়েছে। ব্রাউজার বিকল্প ব্যবহার হচ্ছে।',
+        'bridge.errProtocol': 'শেল ভার্সন মিলছে না। ব্রাউজার বিকল্প ব্যবহার হচ্ছে।',
+        'bridge.errPayload': 'অবৈধ ডেটা পাঠানো হয়েছে।',
+        'bridge.errNative': 'শেল কাজটি সম্পন্ন করতে পারেনি। ব্রাউজার বিকল্প ব্যবহার হচ্ছে।',
+        'bridge.errFallback': 'নেটিভ সুবিধা পাওয়া যায়নি, ব্রাউজার বিকল্প চলছে।',
+        'bridge.copied': 'ক্লিপবোর্ডে কপি হয়েছে',
+        'bridge.shareUnavailable': 'এই ব্রাউজারে শেয়ার সুবিধা নেই।'
+      });
+    }
+  }, 22);
+})();
+// --- END 034 ---
+    // --- BEGIN 035 ---
+(() => {
+  'use strict';
+
+  const GIST_FILE = Ember.CONST.GIST_FILE;
+  const AUTOSYNC_TIMEOUT_MS = 12000;
+
+  function postSyncComplete(status, result) {
+    if (window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage({ type: 'dataSyncComplete', status, result }, '*');
+      } catch (err) {
+        console.error('[Sync:postMessage]', err);
+      }
+    }
+  }
+
+  function stripTokenFromUrl() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('syncToken') || url.searchParams.has('autosync')) {
+        url.searchParams.delete('syncToken');
+        url.searchParams.delete('autosync');
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    } catch { /* ignore history restrictions */ }
+  }
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Sync timed out')), ms))
+    ]);
+  }
+
+  async function recordMeta(status, detail = '') {
+    try {
+      await Ember.db.put('syncMeta', {
+        key: 'lastSync',
+        value: { at: Date.now(), status, detail: String(detail || '') }
+      });
+      Ember.emit('sync:updated', { status, at: Date.now() });
+    } catch (err) {
+      console.error('[Sync:meta]', err);
+    }
+  }
+
+  async function getLastSync() {
+    try {
+      const rec = await Ember.db.get('syncMeta', 'lastSync');
+      return rec ? rec.value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function syncWithToken(token) {
+    const ds = window.DataSync;
+    if (!ds) throw new Error('DataSync script not loaded');
+    if (!token) throw new Error('Missing sync token');
+
+    const localPayload = await Ember.db.exportUserData();
+    let result = null;
+
+    if (typeof ds.syncNow === 'function') {
+      result = await ds.syncNow({
+        token,
+        filename: GIST_FILE,
+        data: localPayload,
+        getData: () => Ember.db.exportUserData(),
+        applyData: (remote) => (remote && remote.stores ? Ember.db.importUserData(remote) : null)
+      });
+      if (result && result.data && result.data.stores) {
+        await Ember.db.importUserData(result.data);
+      }
+    } else {
+      if (typeof ds.pullFromGist === 'function') {
+        const remote = await ds.pullFromGist(GIST_FILE, token);
+        if (remote && remote.stores) await Ember.db.importUserData(remote);
+      }
+      const merged = await Ember.db.exportUserData();
+      if (typeof ds.pushToGist === 'function') {
+        result = await ds.pushToGist(GIST_FILE, merged, token);
+      }
+    }
+
+    await recordMeta('success', GIST_FILE);
+    return result || { ok: true, file: GIST_FILE };
+  }
+
+  async function runAutoSyncIfRequested() {
+    const params = new URLSearchParams(window.location.search);
+    const isAuto = params.get('autosync') === '1';
+    const token = params.get('syncToken') || '';
+    if (params.has('syncToken') || params.has('autosync')) {
+      stripTokenFromUrl();
+    }
+    if (!isAuto) return;
+
+    if (!token) {
+      await recordMeta('no_token', 'No syncToken provided');
+      postSyncComplete('no_token', { app: Ember.CONST.APP_ID, message: 'Missing syncToken' });
+      return;
+    }
+
+    try {
+      const result = await withTimeout(syncWithToken(token), AUTOSYNC_TIMEOUT_MS);
+      postSyncComplete('success', { app: Ember.CONST.APP_ID, file: GIST_FILE, result });
+    } catch (err) {
+      const msg = err && err.message ? err.message : 'Sync failed';
+      console.error('[Sync:autosync]', err);
+      await recordMeta('error', msg);
+      postSyncComplete('error', { app: Ember.CONST.APP_ID, message: msg });
+    }
+  }
+
+  Ember.sync = {
+    syncWithToken,
+    getLastSync,
+    postSyncComplete
+  };
+
+  Ember.registerModule('datasync', () => {
+    runAutoSyncIfRequested();
+  }, 75);
+})();
+// --- END 035 ---
+    // --- BEGIN 036 ---
+(() => {
+  'use strict';
+
+  async function downloadBackup() {
+    try {
+      const payload = await Ember.db.exportUserData();
+      const filename = `ember-backup-${Ember.todayKey()}.json`;
+      if (window.DataSync && typeof window.DataSync.exportJSON === 'function') {
+        try {
+          window.DataSync.exportJSON(filename, payload);
+          Ember.ui.toast(Ember.t('backup.exported', 'Backup downloaded'));
+          return;
+        } catch { /* fall through to browser download */ }
+      }
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      Ember.ui.toast(Ember.t('backup.exported', 'Backup downloaded'));
+    } catch (err) {
+      console.error('[Backup:export]', err);
+      Ember.ui.toast(Ember.t('backup.exportFail', 'Could not export backup'));
+    }
+  }
+
+  async function importBackupFile(file) {
+    if (!file) return;
+    try {
+      let data = null;
+      if (window.DataSync && typeof window.DataSync.importJSON === 'function') {
+        try { data = await window.DataSync.importJSON(file); } catch { data = null; }
+      }
+      if (!data) {
+        const text = await file.text();
+        data = JSON.parse(text);
+      }
+      if (!data || typeof data !== 'object' || !data.stores) {
+        Ember.ui.toast(Ember.t('backup.invalidFile', 'Invalid Ember backup file'));
+        return;
+      }
+      const ok = await Ember.ui.confirm({
+        title: Ember.t('backup.importTitle', 'Import backup?'),
+        message: Ember.t('backup.importConfirm', 'Merge saved ideas, stashes, notes, streak, and settings from this backup?'),
+        okText: Ember.t('backup.importBtn', 'Import')
+      });
+      if (!ok) return;
+
+      await Ember.db.importUserData(data, { replace: false });
+      Ember.ui.toast(Ember.t('backup.imported', 'Backup imported'));
+    } catch (err) {
+      console.error('[Backup:import]', err);
+      Ember.ui.toast(Ember.t('backup.importFail', 'Could not read backup file'));
+    }
+  }
+
+  function renderSection(card) {
+    const infoRow = document.createElement('div');
+    infoRow.className = 'settings-row';
+    infoRow.innerHTML = `
+      <div class="settings-row-info">
+        <div class="settings-row-label">${Ember.esc(Ember.t('backup.syncTitle', 'Cloud Sync (ember.json)'))}</div>
+        <div class="settings-row-desc" data-sync-status>${Ember.esc(Ember.t('backup.syncViaLite', 'Synced automatically via Lite Sync All'))}</div>
+      </div>`;
+    card.appendChild(infoRow);
+
+    if (Ember.sync && Ember.sync.getLastSync) {
+      Ember.sync.getLastSync().then((meta) => {
+        const el = Ember.$('[data-sync-status]', infoRow);
+        if (!el || !meta || !meta.at) return;
+        const when = new Date(meta.at).toLocaleString();
+        el.textContent = `${Ember.t('backup.lastSync', 'Last sync')}: ${when} (${meta.status})`;
+      });
+    }
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'settings-btn-row';
+    btnRow.innerHTML = `
+      <button class="btn btn-secondary" type="button" data-act="export">
+        ${Ember.icon('download')}<span>${Ember.esc(Ember.t('backup.downloadBtn', 'Download backup (.json)'))}</span>
+      </button>
+      <button class="btn btn-secondary" type="button" data-act="import">
+        ${Ember.icon('upload')}<span>${Ember.esc(Ember.t('backup.importBtn', 'Import backup (.json)'))}</span>
+      </button>
+      <input type="file" accept=".json,application/json" hidden data-file-input>`;
+
+    const fileInput = Ember.$('[data-file-input]', btnRow);
+    Ember.$('[data-act="export"]', btnRow).addEventListener('click', downloadBackup);
+    Ember.$('[data-act="import"]', btnRow).addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) importBackupFile(fileInput.files[0]);
+    });
+    card.appendChild(btnRow);
+  }
+
+  Ember.backup = { download: downloadBackup, importFile: importBackupFile };
+
+  Ember.registerModule('backup-ui', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'backup.section': 'Backup & Sync',
+        'backup.syncTitle': 'Cloud Sync (ember.json)',
+        'backup.syncViaLite': 'Synced automatically via Lite Sync All',
+        'backup.lastSync': 'Last sync',
+        'backup.downloadBtn': 'Download backup (.json)',
+        'backup.importBtn': 'Import backup (.json)',
+        'backup.exported': 'Backup downloaded',
+        'backup.exportFail': 'Could not export backup',
+        'backup.invalidFile': 'Invalid Ember backup file',
+        'backup.importTitle': 'Import backup?',
+        'backup.importConfirm': 'Merge saved ideas, stashes, notes, streak, and settings from this backup?',
+        'backup.imported': 'Backup imported',
+        'backup.importFail': 'Could not read backup file'
+      });
+      Ember.i18n.extend('bn', {
+        'backup.section': 'ব্যাকআপ ও সিঙ্ক',
+        'backup.syncTitle': 'ক্লাউড সিঙ্ক (ember.json)',
+        'backup.syncViaLite': 'Lite Sync All দিয়ে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়',
+        'backup.lastSync': 'শেষ সিঙ্ক',
+        'backup.downloadBtn': 'ব্যাকআপ ডাউনলোড (.json)',
+        'backup.importBtn': 'ব্যাকআপ ইম্পোর্ট (.json)',
+        'backup.exported': 'ব্যাকআপ ডাউনলোড হয়েছে',
+        'backup.exportFail': 'ব্যাকআপ এক্সপোর্ট করা যায়নি',
+        'backup.invalidFile': 'সঠিক Ember ব্যাকআপ ফাইল নয়',
+        'backup.importTitle': 'ব্যাকআপ ইম্পোর্ট করবেন?',
+        'backup.importConfirm': 'এই ব্যাকআপ থেকে সেভ করা আইডিয়া, স্ট্যাশ, নোট, স্ট্রিক ও সেটিংস যোগ করবেন?',
+        'backup.imported': 'ব্যাকআপ ইম্পোর্ট হয়েছে',
+        'backup.importFail': 'ব্যাকআপ ফাইল পড়া যায়নি'
+      });
+    }
+
+    Ember.registerSettingSection({
+      id: 'backup-sync',
+      order: 30,
+      titleKey: 'backup.section',
+      title: 'Backup & Sync',
+      render: renderSection
+    });
+  }, 55);
+})();
+// --- END 036 ---
+    // --- BEGIN 037 ---
+(() => {
+  'use strict';
+
+  let swReg = null;
+  let reloading = false;
+
+  function isForceUpdateMessage(data) {
+    if (typeof data === 'string') {
+      return data.trim().toLowerCase().replace(/[_-]+/g, ' ') === 'force update';
+    }
+    if (data && typeof data === 'object') {
+      const raw = String(data.type || data.action || data.command || '');
+      return raw.trim().toLowerCase().replace(/[_-]+/g, ' ') === 'force update';
+    }
+    return false;
+  }
+
+  async function performForceUpdate() {
+    if (reloading) return;
+    reloading = true;
+    try {
+      const ctrl = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (ctrl) ctrl.postMessage({ type: 'FORCE_UPDATE' });
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if (swReg) await swReg.update().catch(() => {});
+    } catch (err) {
+      console.error('[SW:forceUpdate]', err);
+    }
+    window.location.reload();
+  }
+
+  function promptRefresh(waitingWorker) {
+    if (!Ember.ui) return;
+    Ember.ui.showUpdateBanner(() => {
+      if (waitingWorker) {
+        try { waitingWorker.postMessage({ type: 'SKIP_WAITING' }); } catch { /* ignore */ }
+      }
+      window.location.reload();
+    }, Ember.t('sw.updateReady', 'Update available - tap to refresh'));
+  }
+
+  async function registerSw() {
+    window.addEventListener('message', (e) => {
+      if (isForceUpdateMessage(e.data)) performForceUpdate();
+    });
+
+    if (!('serviceWorker' in navigator)) return;
+    if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      return;
+    }
+
+    const hadController = !!navigator.serviceWorker.controller;
+
+    navigator.serviceWorker.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'SW_FORCE_RELOAD' && !reloading) {
+        reloading = true;
+        window.location.reload();
+      }
+    });
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloading) {
+        promptRefresh(null);
+      }
+    });
+
+    try {
+      swReg = await navigator.serviceWorker.register('./sw.js');
+      if (swReg.waiting && hadController) {
+        promptRefresh(swReg.waiting);
+      }
+      swReg.addEventListener('updatefound', () => {
+        const installing = swReg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            promptRefresh(swReg.waiting || installing);
+          }
+        });
+      });
+    } catch (err) {
+      console.warn('[SW:register]', err);
+    }
+  }
+
+  Ember.sw = {
+    forceUpdate: performForceUpdate,
+    checkUpdate: () => (swReg ? swReg.update() : Promise.resolve())
+  };
+
+  Ember.registerModule('service-worker', () => {
+    registerSw();
+  }, 80);
+})();
+// --- END 037 ---
+    // --- BEGIN 039 ---
+(() => {
+  'use strict';
+
+  let offlineBanner = null;
+  let wasOffline = false;
+
+  function ensureOfflineBanner() {
+    if (offlineBanner) return offlineBanner;
+    const slot = Ember.$('#app-banner-slot');
+    if (!slot) return null;
+    const div = document.createElement('div');
+    div.id = 'ui-offline-banner';
+    div.className = 'offline-banner';
+    div.setAttribute('role', 'status');
+    div.hidden = true;
+    div.innerHTML = `${Ember.icon('offline')}<span data-i18n="ui.offline">${Ember.esc(Ember.t('ui.offline', 'Offline mode - showing cached content'))}</span>`;
+    slot.appendChild(div);
+    offlineBanner = div;
+    return div;
+  }
+
+  function syncOnlineState(notify = false) {
+    const el = ensureOfflineBanner();
+    const online = navigator.onLine !== false;
+    if (el) {
+      el.hidden = online;
+      const lbl = Ember.$('[data-i18n]', el);
+      if (lbl) lbl.textContent = Ember.t('ui.offline', 'Offline mode - showing cached content');
+    }
+    if (!online) {
+      wasOffline = true;
+      Ember.emit('network:offline');
+    } else if (wasOffline) {
+      wasOffline = false;
+      Ember.emit('network:online');
+      if (notify && Ember.ui) Ember.ui.toast(Ember.t('ui.backOnline', 'Back online'));
+    }
+  }
+
+  function isEditingTarget(target) {
+    if (!target) return false;
+    const tag = (target.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+  }
+
+  function isAnyOverlayOpen() {
+    return ['#ui-modal', '#ui-sheet', '#ui-confirm', '#ui-daily-limit'].some((sel) => {
+      const el = Ember.$(sel);
+      return el && !el.hidden;
+    });
+  }
+
+  function bindKeyboard() {
+    document.addEventListener('keydown', (e) => {
+      if (isEditingTarget(e.target) || isAnyOverlayOpen()) return;
+      if (Ember.router && Ember.router.current() === 'today' && Ember.today && Ember.today.getActiveSubTab() === 'reader') {
+        if (e.key === 'ArrowRight' && Ember.reader) { e.preventDefault(); Ember.reader.next(); }
+        else if (e.key === 'ArrowLeft' && Ember.reader) { e.preventDefault(); Ember.reader.prev(); }
+      }
+    });
+  }
+
+  async function requestPersistence() {
+    try {
+      if (navigator.storage && navigator.storage.persisted && navigator.storage.persist) {
+        const already = await navigator.storage.persisted();
+        if (!already) await navigator.storage.persist();
+      }
+    } catch { /* ignore unsupported environments */ }
+  }
+
+  Ember.registerModule('polish-offline', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', { 'ui.backOnline': 'Back online' });
+      Ember.i18n.extend('bn', { 'ui.backOnline': 'আবার অনলাইন হয়েছেন' });
+    }
+
+    syncOnlineState(false);
+    window.addEventListener('online', () => syncOnlineState(true));
+    window.addEventListener('offline', () => syncOnlineState(true));
+    Ember.on('lang:change', () => syncOnlineState(false));
+
+    bindKeyboard();
+    requestPersistence();
+
+    window.addEventListener('unhandledrejection', (e) => {
+      console.error('[Ember:unhandled]', e.reason);
+    });
+  }, 85);
+})();
+// --- END 039 ---
+    // --- BEGIN 042 ---
+(() => {
+  'use strict';
+
+  const TOPICS = [
+    { id: 'quotes',  en: 'Quotes',          bn: 'উক্তি',           adjacent: ['growth', 'history'] },
+    { id: 'facts',   en: 'Facts',           bn: 'জানা-অজানা',      adjacent: ['science', 'history'] },
+    { id: 'stories', en: 'Stories',         bn: 'গল্প',            adjacent: ['history', 'growth'] },
+    { id: 'news',    en: 'Worth Learning',  bn: 'শিক্ষণীয় খবর',    adjacent: ['science', 'facts'] },
+    { id: 'history', en: 'History',         bn: 'ইতিহাস',          adjacent: ['stories', 'facts'] },
+    { id: 'growth',  en: 'Personal Growth', bn: 'আত্মোন্নয়ন',      adjacent: ['quotes', 'stories'] },
+    { id: 'science', en: 'Science',         bn: 'বিজ্ঞান',         adjacent: ['facts', 'news'] }
+  ];
+
+  const memCache = new Map();
+  let viewEl = null;
+  let activeTopic = 'all';
+
+  function getTopicLabel(topicId) {
+    const found = TOPICS.find(t => t.id === topicId);
+    if (!found) return topicId;
+    return Ember.state.lang === 'bn' ? (found.bn || found.en) : found.en;
+  }
+
+  function registerTopics(list) {
+    if (!Array.isArray(list)) return;
+    for (const t of list) {
+      if (!t || !t.id || TOPICS.some(x => x.id === t.id)) continue;
+      TOPICS.push({ id: t.id, en: t.en || t.id, bn: t.bn || t.en || t.id, adjacent: t.adjacent || [] });
+    }
+    renderTopicChips();
+  }
+
+  async function fetchJsonSafe(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function loadTopicCards(topicId, { lang = Ember.state.lang || 'en', force = false } = {}) {
+    const cacheKey = `${topicId}:${lang}`;
+    if (memCache.has(cacheKey) && !force) return memCache.get(cacheKey);
+
+    let data = await fetchJsonSafe(`feed/${encodeURIComponent(topicId)}-${encodeURIComponent(lang)}.json`);
+    if (!data) data = await fetchJsonSafe(`feed/${encodeURIComponent(topicId)}.json`);
+
+    const raw = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+    if (raw && raw.length) {
+      const normalized = raw.map((c, idx) => ({
+        ...c,
+        id: c.id || `feed_${topicId}_${lang}_${idx}`,
+        type: c.type || (topicId === 'quotes' ? 'quote' : topicId === 'facts' ? 'fact' : topicId === 'stories' ? 'story' : topicId === 'news' ? 'news' : topicId === 'history' ? 'history' : 'idea'),
+        topic: c.topic || topicId,
+        language: c.language || lang
+      }));
+      const byLang = normalized.filter(c => c.language === lang);
+      const result = byLang.length ? byLang : normalized;
+      try { await Ember.db.putMany('cards', result); } catch (e) { console.error(e); }
+      memCache.set(cacheKey, result);
+      return result;
+    }
+
+    const cached = await Ember.db.getByIndex('cards', 'byTopic', topicId);
+    const byLang = cached.filter(c => c.language === lang);
+    const fallback = byLang.length ? byLang : cached;
+    if (fallback.length) memCache.set(cacheKey, fallback);
+    return fallback;
+  }
+
+  function getSelectedTopics() {
+    const saved = Ember.settings ? Ember.settings.get('selectedTopics') : [];
+    if (Array.isArray(saved) && saved.length) return saved;
+    return TOPICS.map(t => t.id);
+  }
+
+  function renderTopicChips() {
+    if (!viewEl) return;
+    const row = Ember.$('#feed-topic-chips', viewEl);
+    if (!row) return;
+    const picked = getSelectedTopics();
+    if (activeTopic !== 'all' && !picked.includes(activeTopic)) activeTopic = 'all';
+
+    row.innerHTML = '';
+    const makeChip = (id, label) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `topic-chip${activeTopic === id ? ' is-active' : ''}`;
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        activeTopic = id;
+        renderTopicChips();
+        Ember.emit('feed:topic-selected', id);
+      });
+      return btn;
+    };
+
+    row.appendChild(makeChip('all', Ember.t('feed.forYou', 'For You')));
+    for (const id of picked) {
+      row.appendChild(makeChip(id, getTopicLabel(id)));
+    }
+  }
+
+  function syncFeedTab() {
+    const enabled = !!(Ember.settings && Ember.settings.get('feedEnabled'));
+    if (Ember.router) Ember.router.setTabVisible('feed', enabled);
+  }
+
+  function mountFeed(el) {
+    viewEl = el;
+    renderTopicChips();
+    const refBtn = Ember.$('#btn-feed-refresh', el);
+    if (refBtn) refBtn.addEventListener('click', () => Ember.emit('feed:refresh', { force: true }));
+    const tuneBtn = Ember.$('#btn-feed-topics', el);
+    if (tuneBtn) {
+      tuneBtn.addEventListener('click', () => {
+        if (Ember.views.has('interest-tuning')) Ember.router.go('interest-tuning');
+        else Ember.router.go('settings');
+      });
+    }
+    Ember.emit('feed:mounted', el);
+  }
+
+  Ember.feed = {
+    TOPICS,
+    getTopicLabel,
+    registerTopics,
+    loadTopicCards,
+    getSelectedTopics,
+    getActiveTopic: () => activeTopic,
+    getViewEl: () => viewEl,
+    renderTopicChips
+  };
+
+  Ember.registerView('feed', {
+    isTab: true,
+    templateId: 'tpl-feed',
+    mount: mountFeed,
+    onEnter: () => {
+      renderTopicChips();
+      Ember.emit('feed:enter', viewEl);
+    }
+  });
+
+  Ember.registerModule('feed-loader', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'feed.forYou': 'For You',
+        'feed.refresh': 'Refresh feed',
+        'feed.tune': 'Customize topics',
+        'feed.loadMore': 'Load more',
+        'feed.empty': 'No feed cards found yet. Add feed/<topic>.json files to your repo.'
+      });
+      Ember.i18n.extend('bn', {
+        'feed.forYou': 'আপনার জন্য',
+        'feed.refresh': 'ফিড রিফ্রেশ করুন',
+        'feed.tune': 'টপিক বাছাই করুন',
+        'feed.loadMore': 'আরও দেখুন',
+        'feed.empty': 'এখনো কোনো ফিড কার্ড পাওয়া যায়নি। রিপোতে feed/<topic>.json ফাইল যোগ করুন।'
+      });
+    }
+    syncFeedTab();
+    Ember.on('settings:change', ({ key }) => {
+      if (key === 'feedEnabled') syncFeedTab();
+      if (key === 'selectedTopics') renderTopicChips();
+    });
+    Ember.on('lang:change', renderTopicChips);
+    Ember.on('db:imported', () => { syncFeedTab(); renderTopicChips(); });
+  }, 50);
+})();
+// --- END 042 ---
+    // --- BEGIN 043 ---
+(() => {
+  'use strict';
+
+  function renderSection(card) {
+    const enabled = !!(Ember.settings && Ember.settings.get('feedEnabled'));
+
+    const toggleRow = document.createElement('div');
+    toggleRow.className = 'settings-row';
+    toggleRow.innerHTML = `
+      <div class="settings-row-info">
+        <div class="settings-row-label">${Ember.esc(Ember.t('settings.feedToggle', 'Enable discovery feed (v2)'))}</div>
+        <div class="settings-row-desc">${Ember.esc(Ember.t('settings.feedToggleDesc', 'Show the Feed tab in bottom navigation'))}</div>
+      </div>
+      <button class="toggle-switch" type="button" role="switch" aria-checked="${enabled ? 'true' : 'false'}" aria-label="${Ember.esc(Ember.t('settings.feedToggle', 'Enable discovery feed'))}"></button>`;
+
+    const swBtn = Ember.$('.toggle-switch', toggleRow);
+    swBtn.addEventListener('click', async () => {
+      const next = swBtn.getAttribute('aria-checked') !== 'true';
+      swBtn.setAttribute('aria-checked', next ? 'true' : 'false');
+      await Ember.settings.set('feedEnabled', next);
+      if (Ember.ui) {
+        Ember.ui.toast(next
+          ? Ember.t('feed.enabledToast', 'Feed tab enabled')
+          : Ember.t('feed.disabledToast', 'Feed tab hidden'));
+      }
+    });
+    card.appendChild(toggleRow);
+
+    const pickerBlock = document.createElement('div');
+    pickerBlock.className = 'settings-row';
+    pickerBlock.style.flexDirection = 'column';
+    pickerBlock.style.alignItems = 'stretch';
+    pickerBlock.innerHTML = `
+      <div class="settings-row-info">
+        <div class="settings-row-label">${Ember.esc(Ember.t('feed.pickTopics', 'Your interests'))}</div>
+        <div class="settings-row-desc">${Ember.esc(Ember.t('feed.pickTopicsDesc', 'Choose topics for your discovery feed'))}</div>
+      </div>
+      <div class="topic-picker-grid" data-topic-grid></div>`;
+
+    const grid = Ember.$('[data-topic-grid]', pickerBlock);
+    const saved = Ember.settings ? Ember.settings.get('selectedTopics') : [];
+    const selected = new Set(Array.isArray(saved) && saved.length ? saved : Ember.feed.TOPICS.map(t => t.id));
+
+    for (const topic of Ember.feed.TOPICS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `topic-chip${selected.has(topic.id) ? ' is-active' : ''}`;
+      btn.textContent = Ember.feed.getTopicLabel(topic.id);
+      btn.addEventListener('click', async () => {
+        if (selected.has(topic.id)) {
+          if (selected.size <= 1) {
+            if (Ember.ui) Ember.ui.toast(Ember.t('feed.minOneTopic', 'Keep at least one topic selected'));
+            return;
+          }
+          selected.delete(topic.id);
+        } else {
+          selected.add(topic.id);
+        }
+        btn.classList.toggle('is-active', selected.has(topic.id));
+        await Ember.settings.set('selectedTopics', Array.from(selected));
+      });
+      grid.appendChild(btn);
+    }
+    card.appendChild(pickerBlock);
+
+    if (Ember.views.has('interest-tuning')) {
+      const tuneRow = document.createElement('div');
+      tuneRow.className = 'settings-btn-row';
+      tuneRow.innerHTML = `<button class="btn btn-secondary" type="button" data-open-tuning>${Ember.icon('tune')}<span>${Ember.esc(Ember.t('tuning.openBtn', 'Tune interest scores'))}</span></button>`;
+      Ember.$('[data-open-tuning]', tuneRow).addEventListener('click', () => Ember.router.go('interest-tuning'));
+      card.appendChild(tuneRow);
+    }
+  }
+
+  Ember.registerModule('feed-settings-picker', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'feed.section': 'Discovery Feed',
+        'feed.pickTopics': 'Your interests',
+        'feed.pickTopicsDesc': 'Choose topics for your discovery feed',
+        'feed.minOneTopic': 'Keep at least one topic selected',
+        'feed.enabledToast': 'Feed tab enabled',
+        'feed.disabledToast': 'Feed tab hidden'
+      });
+      Ember.i18n.extend('bn', {
+        'feed.section': 'ডিসকভারি ফিড',
+        'feed.pickTopics': 'আপনার পছন্দের বিষয়',
+        'feed.pickTopicsDesc': 'আপনার ফিডের জন্য টপিক নির্বাচন করুন',
+        'feed.minOneTopic': 'অন্তত একটি টপিক নির্বাচিত রাখুন',
+        'feed.enabledToast': 'ফিড ট্যাব চালু হয়েছে',
+        'feed.disabledToast': 'ফিড ট্যাব লুকানো হয়েছে'
+      });
+    }
+
+    Ember.registerSettingSection({
+      id: 'feed-topics',
+      order: 20,
+      titleKey: 'feed.section',
+      title: 'Discovery Feed',
+      render: renderSection
+    });
+  }, 52);
+})();
+// --- END 043 ---
+    // --- BEGIN 044 ---
+(() => {
+  'use strict';
+
+  const RULES = Ember.CONST.INTEREST;
+  const MIN_SCORE = -20;
+  const MAX_SCORE = 100;
+
+  function clamp(n) {
+    return Math.round(Math.max(MIN_SCORE, Math.min(MAX_SCORE, Number(n) || 0)) * 100) / 100;
+  }
+
+  function daysBetween(oldKey, newKey) {
+    if (!oldKey || !newKey || oldKey === newKey) return 0;
+    const [y1, m1, d1] = oldKey.split('-').map(Number);
+    const [y2, m2, d2] = newKey.split('-').map(Number);
+    const diff = Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+    return Math.max(0, Math.min(60, diff));
+  }
+
+  async function applyDailyDecay() {
+    const today = Ember.todayKey();
+    const meta = await Ember.db.get('syncMeta', 'interestDecayDate');
+    const last = meta ? meta.value : null;
+    if (last === today) return false;
+
+    const days = last ? daysBetween(last, today) : 0;
+    if (days > 0) {
+      const factor = Math.pow(RULES.DAILY_DECAY, days);
+      const rows = await Ember.db.getAll('interest');
+      for (const row of rows) {
+        row.score = clamp((row.score || 0) * factor);
+        row.updatedAt = Date.now();
+        await Ember.db.put('interest', row);
+      }
+    }
+    await Ember.db.put('syncMeta', { key: 'interestDecayDate', value: today });
+    if (days > 0) Ember.emit('interest:change', { decayedDays: days });
+    return days > 0;
+  }
+
+  async function getAllRecords() {
+    const rows = await Ember.db.getAll('interest');
+    const byTopic = new Map(rows.map(r => [r.topic, r]));
+    const topics = (Ember.feed && Ember.feed.TOPICS) ? Ember.feed.TOPICS : [];
+    for (const t of topics) {
+      if (!byTopic.has(t.id)) {
+        byTopic.set(t.id, { topic: t.id, score: 0, updatedAt: 0 });
+      }
+    }
+    return Array.from(byTopic.values());
+  }
+
+  async function getScoreMap() {
+    const rows = await getAllRecords();
+    return new Map(rows.map(r => [r.topic, Number(r.score || 0)]));
+  }
+
+  async function setScore(topic, score) {
+    if (!topic) return null;
+    const rec = { topic: String(topic), score: clamp(score), updatedAt: Date.now() };
+    await Ember.db.put('interest', rec);
+    Ember.emit('interest:change', rec);
+    return rec;
+  }
+
+  async function adjustScore(topic, delta) {
+    if (!topic || !delta) return null;
+    const existing = await Ember.db.get('interest', topic);
+    const cur = existing ? Number(existing.score || 0) : 0;
+    return setScore(topic, cur + delta);
+  }
+
+  async function resetAll() {
+    await Ember.db.clear('interest');
+    Ember.emit('interest:change', { reset: true });
+  }
+
+  function getAdjacentTopics(selectedTopics, scoreMap) {
+    const allTopics = (Ember.feed && Ember.feed.TOPICS) ? Ember.feed.TOPICS : [];
+    const selSet = new Set(selectedTopics || []);
+    const candidates = new Set();
+
+    const sortedSel = [...selSet].sort((a, b) => (scoreMap.get(b) || 0) - (scoreMap.get(a) || 0));
+    for (const id of sortedSel) {
+      const def = allTopics.find(t => t.id === id);
+      if (def && Array.isArray(def.adjacent)) {
+        for (const adj of def.adjacent) {
+          if (!selSet.has(adj)) candidates.add(adj);
+        }
+      }
+    }
+
+    if (!candidates.size) {
+      const lowest = allTopics
+        .map(t => t.id)
+        .sort((a, b) => (scoreMap.get(a) || 0) - (scoreMap.get(b) || 0));
+      for (const id of lowest.slice(0, 2)) candidates.add(id);
+    }
+    return Array.from(candidates);
+  }
+
+  function rankFeed({ primaryCards = [], exploreCards = [], scoreMap = new Map() } = {}) {
+    const seen = new Set();
+    const primary = [];
+    for (const c of primaryCards) {
+      if (!c || !c.id || seen.has(c.id)) continue;
+      seen.add(c.id);
+      const base = scoreMap.get(c.topic) || 0;
+      const jitter = ((c.id.charCodeAt(c.id.length - 1) || 0) % 7) * 0.05;
+      primary.push({ card: c, score: base + jitter, isExplore: false });
+    }
+    primary.sort((a, b) => b.score - a.score);
+
+    const explore = [];
+    for (const c of exploreCards) {
+      if (!c || !c.id || seen.has(c.id)) continue;
+      seen.add(c.id);
+      explore.push({ card: c, isExplore: true, exploreLabel: Ember.t('card.tryNew', 'Try something new') });
+    }
+
+    const step = Math.max(2, Math.round(1 / RULES.EXPLORE_RATIO));
+    const mixed = [];
+    let pIdx = 0;
+    let eIdx = 0;
+    let slot = 1;
+
+    while (pIdx < primary.length || (eIdx < explore.length && pIdx > 0)) {
+      if (slot % step === 0 && eIdx < explore.length) {
+        mixed.push(explore[eIdx++]);
+      } else if (pIdx < primary.length) {
+        mixed.push(primary[pIdx++]);
+      } else {
+        break;
+      }
+      slot += 1;
+    }
+    return mixed;
+  }
+
+  Ember.interest = {
+    applyDailyDecay,
+    getAllRecords,
+    getScoreMap,
+    setScore,
+    adjustScore,
+    resetAll,
+    getAdjacentTopics,
+    rankFeed,
+    recordKeep: (topic) => adjustScore(topic, RULES.KEEP),
+    recordFinish: (topic) => adjustScore(topic, RULES.FINISH),
+    recordDwell: (topic) => adjustScore(topic, RULES.DWELL),
+    recordSkip: (topic) => adjustScore(topic, RULES.SKIP)
+  };
+
+  Ember.registerModule('interest-engine', async () => {
+    await applyDailyDecay();
+    Ember.on('card:kept', (card) => {
+      if (card && card.topic) adjustScore(card.topic, RULES.KEEP);
+    });
+  }, 54);
+})();
+// --- END 044 ---
+    // --- BEGIN 045 ---
+(() => {
+  'use strict';
+
+  const PAGE_SIZE = 12;
+  let boundEl = null;
+  let rankedItems = [];
+  let renderedCount = 0;
+  let loadSeq = 0;
+  let observer = null;
+  const dwellTimers = new Map();
+  const dwelledIds = new Set();
+  const finishedIds = new Set();
+  const skippedIds = new Set();
+
+  function clearDwellTracking() {
+    for (const timer of dwellTimers.values()) clearTimeout(timer);
+    dwellTimers.clear();
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+  }
+
+  function ensureObserver() {
+    if (observer || !('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        const id = el.dataset.feedCardId;
+        const topic = el.dataset.feedTopic;
+        if (!id || !topic || dwelledIds.has(id)) continue;
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+          if (!dwellTimers.has(id)) {
+            const t = setTimeout(() => {
+              dwellTimers.delete(id);
+              if (!dwelledIds.has(id) && document.visibilityState === 'visible') {
+                dwelledIds.add(id);
+                if (Ember.interest) Ember.interest.recordDwell(topic);
+              }
+            }, Ember.CONST.INTEREST.DWELL_MS);
+            dwellTimers.set(id, t);
+          }
+        } else if (dwellTimers.has(id)) {
+          clearTimeout(dwellTimers.get(id));
+          dwellTimers.delete(id);
+        }
+      }
+    }, { threshold: [0, 0.65] });
+  }
+
+  function renderNextPage() {
+    if (!boundEl) return;
+    const stream = Ember.$('#feed-stream', boundEl);
+    const moreBtn = Ember.$('#btn-feed-more', boundEl);
+    ensureObserver();
+
+    const slice = rankedItems.slice(renderedCount, renderedCount + PAGE_SIZE);
+    for (const item of slice) {
+      const card = item.card;
+      if (skippedIds.has(card.id)) continue;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'feed-card-wrap';
+      wrap.dataset.feedCardId = card.id;
+      wrap.dataset.feedTopic = card.topic || '';
+
+      const savedRec = Ember.stash && Ember.stash.getSavedSync ? Ember.stash.getSavedSync(card.id) : null;
+      const cardEl = Ember.card.render(card, {
+        inFeed: true,
+        isExplore: !!item.isExplore,
+        exploreLabel: item.isExplore ? Ember.t('card.tryNew', 'Try something new') : '',
+        myWords: savedRec ? savedRec.myWords : ''
+      });
+      wrap.appendChild(cardEl);
+      stream.appendChild(wrap);
+      if (observer) observer.observe(wrap);
+    }
+
+    renderedCount += slice.length;
+    if (moreBtn) moreBtn.hidden = renderedCount >= rankedItems.length;
+  }
+
+  async function loadStream({ force = false } = {}) {
+    if (!boundEl || !Ember.feed) return;
+    const seq = ++loadSeq;
+    clearDwellTracking();
+
+    const stream = Ember.$('#feed-stream', boundEl);
+    const empty = Ember.$('#feed-empty', boundEl);
+    const moreBtn = Ember.$('#btn-feed-more', boundEl);
+
+    stream.innerHTML = '';
+    moreBtn.hidden = true;
+    empty.hidden = false;
+    empty.innerHTML = `<p>${Ember.esc(Ember.t('ui.loading', 'Loading...'))}</p>`;
+
+    const lang = Ember.state.lang || 'en';
+    const activeTopic = Ember.feed.getActiveTopic();
+    const scoreMap = Ember.interest ? await Ember.interest.getScoreMap() : new Map();
+
+    let items = [];
+    if (activeTopic === 'all') {
+      const selected = Ember.feed.getSelectedTopics();
+      const adjacent = Ember.interest ? Ember.interest.getAdjacentTopics(selected, scoreMap) : [];
+      const [primGroups, expGroups] = await Promise.all([
+        Promise.all(selected.map(t => Ember.feed.loadTopicCards(t, { lang, force }))),
+        Promise.all(adjacent.map(t => Ember.feed.loadTopicCards(t, { lang, force })))
+      ]);
+      items = Ember.interest
+        ? Ember.interest.rankFeed({ primaryCards: primGroups.flat(), exploreCards: expGroups.flat(), scoreMap })
+        : primGroups.flat().map(card => ({ card, isExplore: false }));
+    } else {
+      const cards = await Ember.feed.loadTopicCards(activeTopic, { lang, force });
+      items = cards.map(card => ({ card, isExplore: false }));
+    }
+
+    if (seq !== loadSeq) return;
+    rankedItems = items.filter(it => it.card && !skippedIds.has(it.card.id));
+    renderedCount = 0;
+
+    if (!rankedItems.length) {
+      empty.hidden = false;
+      empty.innerHTML = `<p>${Ember.esc(Ember.t('feed.empty', 'No feed cards found yet. Add feed/<topic>.json files to your repo.'))}</p>`;
+      return;
+    }
+
+    empty.hidden = true;
+    renderNextPage();
+  }
+
+  function bindFeed(el) {
+    if (!el || boundEl === el) return;
+    boundEl = el;
+    const moreBtn = Ember.$('#btn-feed-more', el);
+    if (moreBtn) moreBtn.addEventListener('click', renderNextPage);
+    loadStream();
+  }
+
+  Ember.feedStream = { refresh: (force = false) => loadStream({ force }) };
+
+  Ember.registerModule('feed-stream', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'feed.finish': 'Read',
+        'feed.finished': 'Read',
+        'feed.skip': 'Skip',
+        'feed.skippedToast': 'Skipped - showing less like this'
+      });
+      Ember.i18n.extend('bn', {
+        'feed.finish': 'পড়া হয়েছে',
+        'feed.finished': 'পড়া হয়েছে',
+        'feed.skip': 'এড়িয়ে যান',
+        'feed.skippedToast': 'এড়িয়ে যাওয়া হয়েছে - এই ধরনের কার্ড কম দেখাবে'
+      });
+    }
+
+    Ember.registerCardAction({
+      id: 'feed-finish', order: 35, icon: 'check',
+      visible: (c, opts) => !!(opts && opts.inFeed),
+      isActive: (c) => finishedIds.has(c.id),
+      labelKey: 'feed.finish', label: 'Read',
+      onClick: (c, ctx) => {
+        if (finishedIds.has(c.id)) return;
+        finishedIds.add(c.id);
+        if (Ember.interest && c.topic) Ember.interest.recordFinish(c.topic);
+        ctx.refresh();
+      }
+    });
+
+    Ember.registerCardAction({
+      id: 'feed-skip', order: 45, icon: 'skip',
+      visible: (c, opts) => !!(opts && opts.inFeed),
+      labelKey: 'feed.skip', label: 'Skip',
+      onClick: (c, ctx) => {
+        skippedIds.add(c.id);
+        if (Ember.interest && c.topic) Ember.interest.recordSkip(c.topic);
+        const wrap = ctx.cardEl && ctx.cardEl.closest('.feed-card-wrap');
+        if (wrap) {
+          if (observer) observer.unobserve(wrap);
+          wrap.classList.add('is-dismissing');
+          setTimeout(() => wrap.remove(), 200);
+        }
+        if (Ember.ui) Ember.ui.toast(Ember.t('feed.skippedToast', 'Skipped - showing less like this'));
+      }
+    });
+
+    Ember.on('feed:mounted', bindFeed);
+    Ember.on('feed:enter', () => loadStream());
+    Ember.on('feed:topic-selected', () => loadStream());
+    Ember.on('feed:refresh', (opts) => loadStream({ force: !!(opts && opts.force) }));
+    Ember.on('lang:change', () => { if (Ember.router.current() === 'feed') loadStream(); });
+    Ember.on('route:change', ({ viewId }) => { if (viewId !== 'feed') clearDwellTracking(); });
+
+    const existing = Ember.feed && Ember.feed.getViewEl();
+    if (existing) bindFeed(existing);
+  }, 56);
+})();
+// --- END 045 ---
+    // --- BEGIN 047 ---
+(() => {
+  'use strict';
+
+  function renderMyWords(wrap, myWords) {
+    if (!myWords) return;
+    const box = document.createElement('div');
+    box.className = 'ember-card-mywords';
+    box.innerHTML = `<span class="ember-card-mywords-label">${Ember.esc(Ember.t('card.myWords', 'In my words'))}</span><div>${Ember.esc(myWords)}</div>`;
+    wrap.appendChild(box);
+  }
+
+  function renderSource(wrap, source) {
+    if (!source || !source.name) return;
+    const div = document.createElement('div');
+    div.className = 'ember-card-source';
+    div.innerHTML = source.url
+      ? `<a href="${Ember.esc(source.url)}" target="_blank" rel="noopener noreferrer">${Ember.esc(source.name)}</a>`
+      : `<span>${Ember.esc(source.name)}</span>`;
+    wrap.appendChild(div);
+  }
+
+  function renderQuote(el, card, opts, helpers) {
+    const visual = document.createElement('div');
+    visual.className = 'quote-visual-wrap';
+    const media = helpers.renderMedia(card, { forceMedia: true });
+    if (media) visual.appendChild(media);
+
+    const quoteText = card.body || card.title || '';
+    const author = (card.source && card.source.name) || (card.body && card.title ? card.title : '');
+
+    const scrim = document.createElement('div');
+    scrim.className = 'quote-scrim';
+    scrim.innerHTML = `
+      ${Ember.icon('quote', 'quote-mark')}
+      <blockquote class="quote-text">${Ember.esc(quoteText)}</blockquote>
+      ${author ? `<div class="quote-author">— ${Ember.esc(author)}</div>` : ''}`;
+    visual.appendChild(scrim);
+    el.appendChild(visual);
+
+    const hasMeta = !!(card.topic || opts.exploreLabel || opts.myWords);
+    if (hasMeta) {
+      const content = document.createElement('div');
+      content.className = 'ember-card-content';
+      const meta = document.createElement('div');
+      meta.className = 'ember-card-meta';
+      if (card.topic) meta.innerHTML += `<span class="ember-pill">${Ember.esc(Ember.feed ? Ember.feed.getTopicLabel(card.topic) : card.topic)}</span>`;
+      if (opts.exploreLabel) meta.innerHTML += `<span class="ember-pill ember-pill-accent">${Ember.icon('sparkle')}<span>${Ember.esc(opts.exploreLabel)}</span></span>`;
+      if (meta.childNodes.length) content.appendChild(meta);
+      renderMyWords(content, opts.myWords);
+      el.appendChild(content);
+    }
+  }
+
+  function renderFact(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+
+    const meta = document.createElement('div');
+    meta.className = 'ember-card-meta';
+    meta.innerHTML = `<span class="ember-pill fact-badge">${Ember.icon('info')}<span>${Ember.esc(Ember.t('card.type.fact', 'Fact'))}</span></span>`;
+    if (card.topic && card.topic !== 'facts') {
+      meta.innerHTML += `<span class="ember-pill">${Ember.esc(Ember.feed ? Ember.feed.getTopicLabel(card.topic) : card.topic)}</span>`;
+    }
+    if (opts.exploreLabel) {
+      meta.innerHTML += `<span class="ember-pill ember-pill-accent">${Ember.icon('sparkle')}<span>${Ember.esc(opts.exploreLabel)}</span></span>`;
+    }
+    wrap.appendChild(meta);
+
+    if (card.title) {
+      const h = document.createElement('h3');
+      h.className = 'ember-card-title';
+      h.textContent = card.title;
+      wrap.appendChild(h);
+    }
+    if (card.body) {
+      const p = document.createElement('p');
+      p.className = 'ember-card-body';
+      p.textContent = card.body;
+      wrap.appendChild(p);
+    }
+    renderMyWords(wrap, opts.myWords);
+    renderSource(wrap, card.source);
+    el.appendChild(wrap);
+  }
+
+  Ember.registerModule('v2-renderers-quote-fact', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', { 'card.type.fact': 'Fact', 'card.type.quote': 'Quote' });
+      Ember.i18n.extend('bn', { 'card.type.fact': 'জানা-অজানা', 'card.type.quote': 'উক্তি' });
+    }
+    Ember.registerCardRenderer('quote', renderQuote);
+    Ember.registerCardRenderer('fact', renderFact);
+  }, 44);
+})();
+// --- END 047 ---
+    // --- BEGIN 048 ---
+(() => {
+  'use strict';
+
+  function appendMyWords(wrap, myWords) {
+    if (!myWords) return;
+    const box = document.createElement('div');
+    box.className = 'ember-card-mywords';
+    box.innerHTML = `<span class="ember-card-mywords-label">${Ember.esc(Ember.t('card.myWords', 'In my words'))}</span><div>${Ember.esc(myWords)}</div>`;
+    wrap.appendChild(box);
+  }
+
+  function appendSource(wrap, source, linkLabel) {
+    if (!source || (!source.name && !source.url)) return;
+    const div = document.createElement('div');
+    div.className = 'ember-card-source';
+    if (source.url) {
+      div.innerHTML = `<a class="news-source-link" href="${Ember.esc(source.url)}" target="_blank" rel="noopener noreferrer">${Ember.esc(linkLabel || source.name || source.url)}</a>`;
+    } else {
+      div.innerHTML = `<span>${Ember.esc(source.name)}</span>`;
+    }
+    wrap.appendChild(div);
+  }
+
+  function buildMeta(badgeText, badgeCls, card, opts) {
+    const meta = document.createElement('div');
+    meta.className = 'ember-card-meta';
+    meta.innerHTML = `<span class="ember-pill ${badgeCls || ''}">${Ember.esc(badgeText)}</span>`;
+    if (card.topic && card.topic !== card.type) {
+      meta.innerHTML += `<span class="ember-pill">${Ember.esc(Ember.feed ? Ember.feed.getTopicLabel(card.topic) : card.topic)}</span>`;
+    }
+    if (opts.exploreLabel) {
+      meta.innerHTML += `<span class="ember-pill ember-pill-accent">${Ember.icon('sparkle')}<span>${Ember.esc(opts.exploreLabel)}</span></span>`;
+    }
+    return meta;
+  }
+
+  function renderStory(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+    wrap.appendChild(buildMeta(Ember.t('card.type.story', 'Story'), '', card, opts));
+
+    if (card.title) {
+      const h = document.createElement('h3');
+      h.className = 'ember-card-title';
+      h.textContent = card.title;
+      wrap.appendChild(h);
+    }
+
+    if (card.body) {
+      const p = document.createElement('p');
+      const isLong = !opts.compact && card.body.length > 240;
+      p.className = `ember-card-body story-body${isLong ? ' is-clamped' : ''}`;
+      p.textContent = card.body;
+      wrap.appendChild(p);
+
+      if (isLong) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'story-toggle-btn';
+        btn.textContent = Ember.t('card.readMore', 'Read more');
+        let expanded = false;
+        let counted = false;
+        btn.addEventListener('click', () => {
+          expanded = !expanded;
+          p.classList.toggle('is-clamped', !expanded);
+          btn.textContent = expanded ? Ember.t('card.showLess', 'Show less') : Ember.t('card.readMore', 'Read more');
+          if (expanded && !counted && opts.inFeed && Ember.interest && card.topic) {
+            counted = true;
+            Ember.interest.recordFinish(card.topic);
+          }
+        });
+        wrap.appendChild(btn);
+      }
+    }
+
+    appendMyWords(wrap, opts.myWords);
+    appendSource(wrap, card.source);
+    el.appendChild(wrap);
+  }
+
+  function renderNews(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+
+    const kicker = document.createElement('div');
+    kicker.className = 'news-kicker';
+    const dt = card.createdAt ? new Date(card.createdAt).toLocaleDateString() : '';
+    kicker.innerHTML = `<span>${Ember.esc((card.source && card.source.name) || Ember.t('card.type.news', 'Worth Learning'))}</span>${dt ? `<span>${Ember.esc(dt)}</span>` : ''}`;
+    wrap.appendChild(kicker);
+    wrap.appendChild(buildMeta(Ember.t('card.type.news', 'Worth Learning'), 'ember-pill-accent', card, opts));
+
+    if (card.title) {
+      const h = document.createElement('h3');
+      h.className = 'ember-card-title';
+      h.textContent = card.title;
+      wrap.appendChild(h);
+    }
+    if (card.body) {
+      const p = document.createElement('p');
+      p.className = 'ember-card-body';
+      p.textContent = card.body;
+      wrap.appendChild(p);
+    }
+    appendMyWords(wrap, opts.myWords);
+    appendSource(wrap, card.source, Ember.t('card.readSource', 'Read source'));
+    el.appendChild(wrap);
+  }
+
+  function renderHistory(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+    const era = (Array.isArray(card.tags) && card.tags.find(t => /\d{3,4}|BC|AD|BCE|CE|century/i.test(String(t)))) || '';
+    const meta = buildMeta(Ember.t('card.type.history', 'History'), 'history-era-pill', card, opts);
+    if (era) meta.innerHTML += `<span class="ember-pill history-era-pill">${Ember.esc(era)}</span>`;
+    wrap.appendChild(meta);
+
+    if (card.title) {
+      const h = document.createElement('h3');
+      h.className = 'ember-card-title';
+      h.textContent = card.title;
+      wrap.appendChild(h);
+    }
+    if (card.body) {
+      const p = document.createElement('p');
+      p.className = 'ember-card-body';
+      p.textContent = card.body;
+      wrap.appendChild(p);
+    }
+    appendMyWords(wrap, opts.myWords);
+    appendSource(wrap, card.source);
+    el.appendChild(wrap);
+  }
+
+  Ember.registerModule('v2-renderers-story-news-history', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'card.type.story': 'Story',
+        'card.type.news': 'Worth Learning',
+        'card.type.history': 'History',
+        'card.readMore': 'Read more',
+        'card.showLess': 'Show less',
+        'card.readSource': 'Read source'
+      });
+      Ember.i18n.extend('bn', {
+        'card.type.story': 'গল্প',
+        'card.type.news': 'শিক্ষণীয় খবর',
+        'card.type.history': 'ইতিহাস',
+        'card.readMore': 'আরও পড়ুন',
+        'card.showLess': 'কম দেখান',
+        'card.readSource': 'মূল সূত্র পড়ুন'
+      });
+    }
+    Ember.registerCardRenderer('story', renderStory);
+    Ember.registerCardRenderer('news', renderNews);
+    Ember.registerCardRenderer('history', renderHistory);
+  }, 44);
+})();
+// --- END 048 ---
+    // --- BEGIN 049 ---
+(() => {
+  'use strict';
+
+  function formatCardShare(card) {
+    const saved = Ember.stash && Ember.stash.getSavedSync ? Ember.stash.getSavedSync(card.id) : null;
+    const parts = [];
+    if (card.title) parts.push(card.title);
+    if (card.body) parts.push(card.body);
+    if (saved && saved.myWords) {
+      parts.push(`${Ember.t('card.myWords', 'In my words')}: ${saved.myWords}`);
+    }
+    if (card.source && card.source.name) {
+      parts.push(`— ${card.source.name}`);
+    }
+    return {
+      title: card.title || Ember.CONST.APP_NAME,
+      text: parts.join('\n\n'),
+      url: (card.source && card.source.url) ? card.source.url : ''
+    };
+  }
+
+  async function shareCard(card) {
+    if (!card) return;
+    const payload = formatCardShare(card);
+    if (Ember.bridge && typeof Ember.bridge.share === 'function') {
+      await Ember.bridge.share(payload);
+    }
+  }
+
+  Ember.shareCard = shareCard;
+
+  Ember.registerModule('card-share', () => {
+    Ember.registerCardAction({
+      id: 'share',
+      order: 40,
+      icon: 'share',
+      labelKey: 'card.share',
+      label: 'Share',
+      onClick: (card) => shareCard(card)
+    });
+  }, 43);
+})();
+// --- END 049 ---
+    // --- BEGIN 051 ---
+(() => {
+  'use strict';
+
+  let growthLog = {};
+
+  function getDayBucket(dateKey = Ember.todayKey()) {
+    if (!growthLog[dateKey] || typeof growthLog[dateKey] !== 'object') {
+      growthLog[dateKey] = { completedIds: [], reflections: {} };
+    }
+    if (!Array.isArray(growthLog[dateKey].completedIds)) growthLog[dateKey].completedIds = [];
+    if (!growthLog[dateKey].reflections || typeof growthLog[dateKey].reflections !== 'object') {
+      growthLog[dateKey].reflections = {};
+    }
+    return growthLog[dateKey];
+  }
+
+  async function loadLog() {
+    try {
+      const rec = await Ember.db.get('settings', 'growthLog');
+      growthLog = (rec && rec.value && typeof rec.value === 'object') ? rec.value : {};
+    } catch {
+      growthLog = {};
+    }
+    return growthLog;
+  }
+
+  async function persistLog() {
+    await Ember.db.put('settings', { key: 'growthLog', value: growthLog });
+    Ember.emit('growth:change', getTodayStatus());
+  }
+
+  function isChallengeDone(cardId, dateKey = Ember.todayKey()) {
+    return getDayBucket(dateKey).completedIds.includes(cardId);
+  }
+
+  async function toggleChallengeDone(card) {
+    if (!card || !card.id) return false;
+    const bucket = getDayBucket();
+    const idx = bucket.completedIds.indexOf(card.id);
+    const nowDone = idx === -1;
+    if (nowDone) bucket.completedIds.push(card.id);
+    else bucket.completedIds.splice(idx, 1);
+    await persistLog();
+    if (nowDone && Ember.interest && card.topic) Ember.interest.recordFinish(card.topic);
+    if (Ember.ui) {
+      Ember.ui.toast(nowDone
+        ? Ember.t('growth.challengeDone', 'Challenge completed!')
+        : Ember.t('growth.challengeUndo', 'Marked as not done'));
+    }
+    return nowDone;
+  }
+
+  async function saveReflection(card, text) {
+    const clean = String(text || '').trim();
+    if (!card || !card.id || !clean) return false;
+    const bucket = getDayBucket();
+    bucket.reflections[card.id] = clean;
+    await persistLog();
+    if (Ember.stash && Ember.stash.addNote) await Ember.stash.addNote(card, clean);
+    if (Ember.interest && card.topic) Ember.interest.recordFinish(card.topic);
+    if (Ember.ui) Ember.ui.toast(Ember.t('growth.reflectionSaved', 'Reflection saved'));
+    return true;
+  }
+
+  function getReflectionText(cardId, dateKey = Ember.todayKey()) {
+    return getDayBucket(dateKey).reflections[cardId] || '';
+  }
+
+  function getTodayStatus() {
+    const b = getDayBucket();
+    return {
+      date: Ember.todayKey(),
+      completedIds: b.completedIds.slice(),
+      reflectionIds: Object.keys(b.reflections),
+      completedCount: b.completedIds.length,
+      reflectionCount: Object.keys(b.reflections).length
+    };
+  }
+
+  async function loadGrowthCards(lang = Ember.state.lang || 'en') {
+    const list = [];
+    if (Ember.feed && Ember.feed.loadTopicCards) {
+      const fromFeed = await Ember.feed.loadTopicCards('growth', { lang });
+      for (const c of fromFeed) {
+        if (c.type === 'challenge' || c.type === 'reflection') list.push(c);
+      }
+    }
+    if (!list.length) {
+      const [ch, rf] = await Promise.all([
+        Ember.db.getByIndex('cards', 'byType', 'challenge'),
+        Ember.db.getByIndex('cards', 'byType', 'reflection')
+      ]);
+      const merged = [...ch, ...rf];
+      const byLang = merged.filter(c => !c.language || c.language === lang);
+      return byLang.length ? byLang : merged;
+    }
+    return list;
+  }
+
+  function renderChallenge(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+    wrap.innerHTML = `<div class="ember-card-meta"><span class="ember-pill challenge-badge">${Ember.icon('sparkle')}<span>${Ember.esc(Ember.t('card.type.challenge', 'Challenge'))}</span></span></div>`;
+    if (card.title) wrap.innerHTML += `<h3 class="ember-card-title">${Ember.esc(card.title)}</h3>`;
+    if (card.body) wrap.innerHTML += `<p class="ember-card-body">${Ember.esc(card.body)}</p>`;
+
+    const row = document.createElement('div');
+    row.className = 'challenge-complete-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const paintBtn = () => {
+      const done = isChallengeDone(card.id);
+      btn.className = `btn btn-secondary challenge-done-btn${done ? ' is-done' : ''}`;
+      btn.innerHTML = `${Ember.icon('check')}<span>${Ember.esc(done ? Ember.t('growth.doneToday', 'Completed today') : Ember.t('growth.markDone', 'Mark challenge done'))}</span>`;
+    };
+    paintBtn();
+    btn.addEventListener('click', async () => { await toggleChallengeDone(card); paintBtn(); });
+    row.appendChild(btn);
+    wrap.appendChild(row);
+    el.appendChild(wrap);
+  }
+
+  function renderReflection(el, card, opts, helpers) {
+    const media = helpers.renderMedia(card, { forceMedia: false });
+    if (media) el.appendChild(media);
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+    wrap.innerHTML = `<div class="ember-card-meta"><span class="ember-pill reflection-badge">${Ember.icon('edit')}<span>${Ember.esc(Ember.t('card.type.reflection', 'Reflection'))}</span></span></div>`;
+    if (card.title) wrap.innerHTML += `<h3 class="ember-card-title">${Ember.esc(card.title)}</h3>`;
+    if (card.body) wrap.innerHTML += `<p class="ember-card-body">${Ember.esc(card.body)}</p>`;
+
+    const box = document.createElement('div');
+    box.className = 'reflection-input-box';
+    const existing = getReflectionText(card.id);
+    if (existing) {
+      box.innerHTML += `<div class="reflection-saved-preview">${Ember.esc(existing)}</div>`;
+    }
+    const ta = document.createElement('textarea');
+    ta.className = 'reflection-textarea';
+    ta.placeholder = Ember.t('growth.reflectPlaceholder', 'Write a quick reflection...');
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'btn btn-primary btn-sm';
+    saveBtn.textContent = Ember.t('growth.saveReflect', 'Save reflection');
+    saveBtn.addEventListener('click', async () => {
+      const val = ta.value.trim();
+      if (!val) return;
+      await saveReflection(card, val);
+      ta.value = '';
+      const prev = Ember.$('.reflection-saved-preview', box) || document.createElement('div');
+      prev.className = 'reflection-saved-preview';
+      prev.textContent = val;
+      if (!prev.parentNode) box.prepend(prev);
+    });
+    box.appendChild(ta);
+    box.appendChild(saveBtn);
+    wrap.appendChild(box);
+    el.appendChild(wrap);
+  }
+
+  Ember.growth = {
+    loadLog, isChallengeDone, toggleChallengeDone,
+    saveReflection, getReflectionText, getTodayStatus, loadGrowthCards
+  };
+
+  Ember.registerModule('growth-cards', async () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'card.type.challenge': 'Challenge',
+        'card.type.reflection': 'Reflection',
+        'growth.markDone': 'Mark challenge done',
+        'growth.doneToday': 'Completed today',
+        'growth.challengeDone': 'Challenge completed!',
+        'growth.challengeUndo': 'Marked as not done',
+        'growth.reflectPlaceholder': 'Write a quick reflection...',
+        'growth.saveReflect': 'Save reflection',
+        'growth.reflectionSaved': 'Reflection saved'
+      });
+      Ember.i18n.extend('bn', {
+        'card.type.challenge': 'চ্যালেঞ্জ',
+        'card.type.reflection': 'আত্মবিশ্লেষণ',
+        'growth.markDone': 'চ্যালেঞ্জ সম্পন্ন করুন',
+        'growth.doneToday': 'আজ সম্পন্ন হয়েছে',
+        'growth.challengeDone': 'চ্যালেঞ্জ সম্পন্ন হয়েছে!',
+        'growth.challengeUndo': 'অসম্পন্ন হিসেবে চিহ্নিত',
+        'growth.reflectPlaceholder': 'আপনার ভাবনা সংক্ষেপে লিখুন...',
+        'growth.saveReflect': 'ভাবনা সংরক্ষণ করুন',
+        'growth.reflectionSaved': 'ভাবনা সংরক্ষিত হয়েছে'
+      });
+    }
+    await loadLog();
+    Ember.registerCardRenderer('challenge', renderChallenge);
+    Ember.registerCardRenderer('reflection', renderReflection);
+    Ember.on('db:imported', loadLog);
+  }, 46);
+})();
+// --- END 051 ---
+    // --- BEGIN 053 ---
+(() => {
+  'use strict';
+
+  let libEl = null;
+
+  function dayIndex() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    return Math.floor((now - start) / 86400000);
+  }
+
+  function openGrowthCardSheet(card) {
+    const holder = document.createElement('div');
+    holder.appendChild(Ember.card.render(card, { compact: false }));
+    const title = card.type === 'reflection'
+      ? Ember.t('card.type.reflection', 'Reflection')
+      : Ember.t('card.type.challenge', 'Challenge');
+    Ember.ui.openSheet({ title, content: holder, onClose: renderStrip });
+  }
+
+  async function renderStrip() {
+    if (!libEl || !Ember.growth) return;
+    const slot = Ember.$('#lib-growth-slot', libEl);
+    if (!slot) return;
+
+    const status = Ember.growth.getTodayStatus();
+    const limitStatus = Ember.timeLimit ? Ember.timeLimit.getStatus() : { secondsUsed: 0 };
+    const minsRead = Math.floor((limitStatus.secondsUsed || 0) / 60);
+
+    const card = document.createElement('div');
+    card.className = 'growth-strip';
+    card.innerHTML = `
+      <div class="growth-strip-head">
+        <h2 class="growth-strip-title">${Ember.icon('sparkle')}<span>${Ember.esc(Ember.t('growth.stripTitle', "Today's Growth"))}</span></h2>
+        <span class="ember-pill">${Ember.esc(Ember.todayKey())}</span>
+      </div>
+      <div class="growth-metrics-row">
+        <div class="growth-metric-tile">
+          <span class="growth-metric-val">${minsRead}</span>
+          <span class="growth-metric-lbl">${Ember.esc(Ember.t('growth.minsRead', 'Min read'))}</span>
+        </div>
+        <div class="growth-metric-tile">
+          <span class="growth-metric-val">${status.completedCount}</span>
+          <span class="growth-metric-lbl">${Ember.esc(Ember.t('growth.challenges', 'Challenges'))}</span>
+        </div>
+        <div class="growth-metric-tile">
+          <span class="growth-metric-val">${status.reflectionCount}</span>
+          <span class="growth-metric-lbl">${Ember.esc(Ember.t('growth.reflections', 'Reflections'))}</span>
+        </div>
+      </div>`;
+
+    const growthCards = await Ember.growth.loadGrowthCards(Ember.state.lang || 'en');
+    const challenges = growthCards.filter(c => c.type === 'challenge');
+    const reflections = growthCards.filter(c => c.type === 'reflection');
+    const dIdx = dayIndex();
+    const picks = [];
+    if (challenges.length) picks.push(challenges[dIdx % challenges.length]);
+    if (reflections.length) picks.push(reflections[dIdx % reflections.length]);
+
+    if (picks.length) {
+      const list = document.createElement('div');
+      list.className = 'growth-prompt-list';
+      for (const item of picks) {
+        const done = item.type === 'challenge'
+          ? Ember.growth.isChallengeDone(item.id)
+          : !!Ember.growth.getReflectionText(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `growth-prompt-btn${done ? ' is-done' : ''}`;
+        const badge = item.type === 'reflection'
+          ? Ember.t('card.type.reflection', 'Reflection')
+          : Ember.t('card.type.challenge', 'Challenge');
+        btn.innerHTML = `
+          <span class="ember-pill ${item.type === 'reflection' ? 'reflection-badge' : 'challenge-badge'}">${Ember.esc(badge)}</span>
+          <span class="growth-prompt-label">${Ember.esc(item.title || item.body || badge)}</span>
+          ${Ember.icon(done ? 'check' : 'chevron-right')}`;
+        btn.addEventListener('click', () => openGrowthCardSheet(item));
+        list.appendChild(btn);
+      }
+      card.appendChild(list);
+    }
+
+    slot.innerHTML = '';
+    slot.appendChild(card);
+    slot.hidden = false;
+  }
+
+  function bind(el) {
+    if (!el) return;
+    libEl = el;
+    renderStrip();
+  }
+
+  Ember.registerModule('library-growth-strip', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'growth.stripTitle': "Today's Growth",
+        'growth.minsRead': 'Min read',
+        'growth.challenges': 'Challenges',
+        'growth.reflections': 'Reflections'
+      });
+      Ember.i18n.extend('bn', {
+        'growth.stripTitle': 'আজকের উন্নতি',
+        'growth.minsRead': 'পড়া (মিনিট)',
+        'growth.challenges': 'চ্যালেঞ্জ',
+        'growth.reflections': 'ভাবনা'
+      });
+    }
+    Ember.on('library:mounted', bind);
+    Ember.on('library:enter', renderStrip);
+    Ember.on('growth:change', renderStrip);
+    Ember.on('daily:reset', renderStrip);
+    Ember.on('lang:change', renderStrip);
+    Ember.on('db:imported', renderStrip);
+    const existing = Ember.library && Ember.library.getViewEl();
+    if (existing) bind(existing);
+  }, 58);
+})();
+// --- END 053 ---
+    // --- BEGIN 056 ---
+(() => {
+  'use strict';
+
+  const BANGLA_TOPICS = [
+    { id: 'bn-sahitya',  en: 'Bangla Literature',        bn: 'বাংলা সাহিত্য',             adjacent: ['stories', 'quotes', 'bn-heritage'] },
+    { id: 'bn-heritage', en: 'Bengal History & Heritage', bn: 'বাংলার ইতিহাস ও ঐতিহ্য',    adjacent: ['history', 'bn-sahitya'] },
+    { id: 'bn-proverbs', en: 'Bangla Proverbs & Wisdom',  bn: 'বাংলা প্রবাদ ও বাণী',        adjacent: ['quotes', 'growth'] },
+    { id: 'bn-science',  en: 'Science in Bangla',         bn: 'বাংলায় বিজ্ঞান',             adjacent: ['science', 'facts'] }
+  ];
+
+  let viewEl = null;
+
+  async function renderSliders() {
+    if (!viewEl || !Ember.interest) return;
+    const list = Ember.$('#tuning-sliders-list', viewEl);
+    if (!list) return;
+
+    const records = await Ember.interest.getAllRecords();
+    records.sort((a, b) => (b.score || 0) - (a.score || 0));
+
+    list.innerHTML = '';
+    for (const rec of records) {
+      const score = Math.round(Number(rec.score || 0));
+      const label = Ember.feed ? Ember.feed.getTopicLabel(rec.topic) : rec.topic;
+      const row = document.createElement('div');
+      row.className = 'tuning-row';
+      row.innerHTML = `
+        <div class="tuning-row-head">
+          <span class="tuning-topic-name">${Ember.esc(label)}</span>
+          <span class="tuning-score-val" data-val>${score > 0 ? `+${score}` : score}</span>
+        </div>
+        <input class="tuning-slider" type="range" min="-20" max="100" step="1" value="${score}" aria-label="${Ember.esc(label)}">`;
+
+      const valEl = Ember.$('[data-val]', row);
+      const slider = Ember.$('.tuning-slider', row);
+      slider.addEventListener('input', () => {
+        const v = Number(slider.value);
+        valEl.textContent = v > 0 ? `+${v}` : String(v);
+      });
+      slider.addEventListener('change', async () => {
+        await Ember.interest.setScore(rec.topic, Number(slider.value));
+      });
+      list.appendChild(row);
+    }
+  }
+
+  function renderBanglaSources() {
+    if (!viewEl || !Ember.feed) return;
+    const host = Ember.$('#tuning-bn-sources', viewEl);
+    if (!host) return;
+
+    const selected = new Set(Ember.feed.getSelectedTopics());
+    host.innerHTML = '';
+    for (const t of BANGLA_TOPICS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `topic-chip${selected.has(t.id) ? ' is-active' : ''}`;
+      btn.textContent = Ember.feed.getTopicLabel(t.id);
+      btn.addEventListener('click', async () => {
+        if (selected.has(t.id)) {
+          if (selected.size <= 1) return;
+          selected.delete(t.id);
+        } else {
+          selected.add(t.id);
+        }
+        btn.classList.toggle('is-active', selected.has(t.id));
+        await Ember.settings.set('selectedTopics', Array.from(selected));
+      });
+      host.appendChild(btn);
+    }
+  }
+
+  function refreshAll() {
+    if (!viewEl) return;
+    if (Ember.i18n) Ember.i18n.applyDom(viewEl);
+    renderSliders();
+    renderBanglaSources();
+  }
+
+  function mountView(el) {
+    viewEl = el;
+    const resetBtn = Ember.$('#btn-tuning-reset', el);
+    if (resetBtn) {
+      resetBtn.addEventListener('click', async () => {
+        const ok = await Ember.ui.confirm({
+          title: Ember.t('tuning.resetTitle', 'Reset interest scores?'),
+          message: Ember.t('tuning.resetMsg', 'All learned topic scores will return to 0.'),
+          okText: Ember.t('tuning.reset', 'Reset'),
+          danger: true
+        });
+        if (ok) {
+          await Ember.interest.resetAll();
+          renderSliders();
+          Ember.ui.toast(Ember.t('tuning.resetDone', 'Interest scores reset'));
+        }
+      });
+    }
+    refreshAll();
+  }
+
+  Ember.registerView('interest-tuning', {
+    isTab: false,
+    templateId: 'tpl-interest-tuning',
+    titleKey: 'tuning.title',
+    titleFallback: 'Interest Tuning',
+    mount: mountView,
+    onEnter: refreshAll
+  });
+
+  Ember.registerModule('interest-tuning', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'tuning.title': 'Interest Tuning',
+        'tuning.openBtn': 'Tune interest scores',
+        'tuning.desc': 'Adjust how strongly each topic appears in your feed. Scores decay gently by 2% per day.',
+        'tuning.reset': 'Reset',
+        'tuning.resetTitle': 'Reset interest scores?',
+        'tuning.resetMsg': 'All learned topic scores will return to 0.',
+        'tuning.resetDone': 'Interest scores reset',
+        'tuning.bnSources': 'Bangla Topics & Sources',
+        'tuning.bnSourcesDesc': 'Toggle Bangla-first content topics in your discovery feed.'
+      });
+      Ember.i18n.extend('bn', {
+        'tuning.title': 'আগ্রহ নিয়ন্ত্রণ',
+        'tuning.openBtn': 'আগ্রহের স্কোর পরিবর্তন করুন',
+        'tuning.desc': 'আপনার ফিডে প্রতিটি টপিক কতটা গুরুত্ব পাবে তা ঠিক করুন। স্কোর প্রতিদিন ২% করে স্বাভাবিকভাবে কমে।',
+        'tuning.reset': 'রিসেট',
+        'tuning.resetTitle': 'সব আগ্রহের স্কোর রিসেট করবেন?',
+        'tuning.resetMsg': 'শেখা সব টপিকের স্কোর ০ হয়ে যাবে।',
+        'tuning.resetDone': 'আগ্রহের স্কোর রিসেট হয়েছে',
+        'tuning.bnSources': 'বাংলা টপিক ও উৎস',
+        'tuning.bnSourcesDesc': 'আপনার ফিডে বাংলা-কেন্দ্রিক টপিকগুলো চালু বা বন্ধ করুন।'
+      });
+    }
+
+    if (Ember.feed && Ember.feed.registerTopics) {
+      Ember.feed.registerTopics(BANGLA_TOPICS);
+    }
+
+    Ember.on('lang:change', refreshAll);
+    Ember.on('db:imported', refreshAll);
+    if (Ember.settings && Ember.settings.refresh) Ember.settings.refresh();
+  }, 60);
+})();
+// --- END 056 ---
   </script>
 </body>
 </html>
