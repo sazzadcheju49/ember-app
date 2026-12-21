@@ -1,0 +1,4352 @@
+<!DOCTYPE html>
+<!--
+MARKER INDEX
+001 | Core: Design Tokens, Theme & Safe-Area Base | CSS
+002 | Core: Inline SVG Icon Sprite | HTML
+003 | Core: App Kernel, Registry & Rule Constants | JS
+004 | Core: IndexedDB Schema (All 10 Stores) & CRUD Helpers | JS
+005 | Core: App Shell Layout (Header, Main, Bottom Tabs, Overlay Root) | HTML
+006 | Core: App Shell & Navigation Styles | CSS
+007 | Core: View Router & Tab Controller | JS
+008 | Core: Shared UI Overlays Template (Toast, Modal, Sheet, Confirm, Update Banner) | HTML
+009 | Core: Shared UI Overlays Styles | CSS
+010 | Core: Shared UI Overlays Controller (Single Instance API) | JS
+011 | Core: Shared Card Component & SVG Fallback Styles | CSS
+012 | Core: Shared Card Renderer Registry & SVG Pattern Fallback | JS
+013 | V1-S1: i18n Dictionary (EN & BN) & Language Toggle Logic | JS
+014 | V1-S1: Settings Full-Page Template | HTML
+015 | V1-S1: Settings Page Styles | CSS
+016 | V1-S1: Settings State, Persistence & Controls | JS
+017 | V1-S2: Today View & Book Queue Template | HTML
+018 | V1-S2: Today View, Book Queue & Card Swipe Styles | CSS
+019 | V1-S2: Content Loaders (books) & Book Queue Store Logic | JS
+020 | V1-S2: Book Catalog & My Queue UI Controller | JS
+021 | V1-S2: Chapter Reader & Swipe Card Deck Controller | JS
+022 | V1-S3: Stash Picker, Make It Mine & Notes Styles | CSS
+023 | V1-S3: Stashes, Saved Ideas & Notes Data Logic | JS
+024 | V1-S3: Card Actions, Save-to-Stash Sheet & Make It Mine UI | JS
+025 | V1-S4: Library Page Template (Streak, Growth Strip Slot, Review, Stashes) | HTML
+026 | V1-S4: Library Page, Stash Detail & SRS Review Styles | CSS
+027 | V1-S4: Streak Engine & SM-2 SRS Scheduler Logic | JS
+028 | V1-S4: Library Dashboard & Stash Manager UI | JS
+029 | V1-S4: SRS Review Session UI (Again / Hard / Good / Easy) | JS
+030 | V1-S5: Daily Limit Done-for-Today Overlay Template | HTML
+031 | V1-S5: Daily Limit & Done Screen Styles | CSS
+032 | V1-S5: Active-Time Tracker (30s idle, midnight reset) & +5 Override Logic | JS
+033 | V1-S6: PWA Manifest Link (Head) [also deliver manifest.json] | HTML
+034 | V1-S6: PortalBridge Safe Wrapper & Error Code Fallbacks | JS
+035 | V1-S6: DataSync Integration (ember.json), Autosync & dataSyncComplete | JS
+036 | V1-S6: Manual JSON Backup Export / Import & Sync Settings UI | JS
+037 | V1-S6: Service Worker Registration, Update Banner & Force-Update Listener [also deliver sw.js] | JS
+038 | V1-S7: Offline Banner & Empty/Error State Polish | CSS
+039 | V1-S7: Offline Detection, Keyboard/A11y Support & Edge-Case Guards | JS
+040 | V2-S1: Feed View Template (Topic Chips & Feed Stream) | HTML
+041 | V2-S1: Feed View & Topic Chips Styles | CSS
+042 | V2-S1: Feed Content Loader (feed) & Feed Tab Activation | JS
+043 | V2-S1: Interest Topic Picker in Settings | JS
+044 | V2-S2: Interest Engine Module (Scoring, 0.98 Decay, 20% Adjacent Mix) | JS
+045 | V2-S2: Feed Stream Controller (Dwell >8s, Finish, Keep, Skip Tracking) | JS
+046 | V2-S3: V2 Card Type Styles (Quote, Photo Credit, Fact, Story, News, History) | CSS
+047 | V2-S3: Quote (Photo + SVG Fallback) & Fact Card Renderers | JS
+048 | V2-S3: Story, News & History Card Renderers | JS
+049 | V2-S4: Card Share Action (PortalBridge + Web Share + Clipboard Fallback) | JS
+050 | V3-S1: Challenge & Reflection Card Styles | CSS
+051 | V3-S1: Challenge & Reflection Card Renderers & Completion Logic | JS
+052 | V3-S2: Library Today Growth Strip Styles | CSS
+053 | V3-S2: Library Today Growth Strip Controller | JS
+054 | V3-S3: Interest Tuning Screen Template | HTML
+055 | V3-S3: Interest Tuning Screen Styles | CSS
+056 | V3-S3: Interest Tuning Controls & Expanded Bangla Source Registry | JS
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F59E0B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Ember</title>
+  <!-- === MARKER 033 | V1-S6: PWA Manifest Link (Head) | HTML | TODO === -->
+  <script src="https://sazzadcheju49.github.io/portal-app/portalBridge.js?v=1"></script>
+  <script src="https://sazzadcheju49.github.io/portal-app/dataSync.js?v=1"></script>
+  <style>
+    /* --- BEGIN 001 --- */
+:root {
+  color-scheme: light dark;
+  --accent: #F59E0B;
+  --accent-strong: #D97706;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-glow: rgba(245, 158, 11, 0.28);
+  --accent-on: #1C1917;
+
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-2: #F3F1EC;
+  --border: rgba(28, 25, 23, 0.10);
+  --text: #1C1917;
+  --text-muted: #57534E;
+
+  --success: #16A34A;
+  --warning: #EA580C;
+  --danger: #DC2626;
+  --info: #2563EB;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top-gradient: linear-gradient(180deg, rgba(245, 158, 11, 0.26) 0%, rgba(245, 158, 11, 0.08) 65%, rgba(245, 158, 11, 0) 100%);
+
+  --header-h: 56px;
+  --tabbar-h: 64px;
+  --max-w: 560px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.10);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Kalpurush", sans-serif;
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-base: 1rem;
+  --text-lg: 1.16rem;
+  --text-xl: 1.38rem;
+  --lh-base: 1.62;
+  --lh-bn: 1.76;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-soft: rgba(245, 158, 11, 0.18);
+    --accent-glow: rgba(245, 158, 11, 0.34);
+    --bg: #121110;
+    --surface: #1C1A17;
+    --surface-2: #26231F;
+    --border: rgba(250, 249, 246, 0.11);
+    --text: #F5F4F0;
+    --text-muted: #A8A29E;
+    --safe-top-gradient: linear-gradient(180deg, rgba(245, 158, 11, 0.30) 0%, rgba(245, 158, 11, 0.10) 65%, rgba(245, 158, 11, 0) 100%);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+html[lang="bn"], .lang-bn {
+  line-height: var(--lh-bn);
+}
+
+html[lang="bn"] body, .lang-bn {
+  font-size: 1.03rem;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* --- END 001 --- */
+    /* --- BEGIN 006 --- */
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+}
+
+.app-shell.is-subview {
+  padding-bottom: var(--safe-bottom);
+}
+
+.app-shell.is-subview .app-tabbar {
+  display: none;
+}
+
+.safe-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--safe-top) + var(--header-h) + 28px);
+  background: var(--safe-top-gradient);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 6px) 14px 8px;
+  min-height: calc(var(--header-h) + var(--safe-top));
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.header-left, .header-actions, .header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.header-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:active {
+  background: var(--accent-soft);
+  transform: scale(0.95);
+}
+
+.lang-pill {
+  height: 38px;
+  min-width: 64px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.lang-pill .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-strong);
+}
+
+.lang-pill:active {
+  transform: scale(0.96);
+  background: var(--accent-soft);
+}
+
+.app-banner-slot {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 8px 16px 28px;
+}
+
+.app-view {
+  display: block;
+}
+
+.app-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  height: calc(var(--tabbar-h) + var(--safe-bottom));
+  padding: 4px 8px var(--safe-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.tab-btn {
+  flex: 1;
+  max-width: 160px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.tab-btn .tab-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.tab-btn.is-active {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+.btn-primary { background: var(--accent); color: var(--accent-on); }
+.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-danger { background: var(--danger); color: #FFFFFF; }
+/* --- END 006 --- */
+    /* --- BEGIN 009 --- */
+.ui-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px);
+  transform: translateX(-50%);
+  z-index: 95;
+  max-width: min(90vw, 440px);
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
+
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#ui-confirm {
+  z-index: 75;
+}
+
+.ui-overlay-sheet {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.ui-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.ui-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  max-height: 84dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.ui-confirm-card {
+  padding: 20px;
+  gap: 12px;
+}
+
+.ui-confirm-msg {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.ui-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ui-sheet-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  max-height: 86dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 22px 22px 0 0;
+  padding-bottom: calc(var(--safe-bottom) + 12px);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.24);
+}
+
+.ui-sheet-handle {
+  width: 40px;
+  height: 4px;
+  margin: 10px auto 2px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.ui-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 10px 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ui-dialog-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.ui-dialog-body, .ui-sheet-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ui-dialog-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.update-banner {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-on);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+/* --- END 009 --- */
+    /* --- BEGIN 011 --- */
+.ember-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ember-card.is-compact {
+  border-radius: var(--radius-md);
+}
+
+.ember-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.ember-card-img,
+.ember-card-svg-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ember-card-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 17, 16, 0.62);
+  color: #FAF9F6;
+  font-size: 0.7rem;
+  backdrop-filter: blur(4px);
+}
+
+.ember-card-content {
+  padding: 18px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ember-card.is-compact .ember-card-content {
+  padding: 14px 15px 12px;
+  gap: 7px;
+}
+
+.ember-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ember-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.ember-pill-accent {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.ember-pill .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.ember-card-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+}
+
+.ember-card.is-compact .ember-card-title {
+  font-size: 1.05rem;
+}
+
+.ember-card-body {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.ember-card.lang-bn .ember-card-title {
+  line-height: 1.48;
+}
+
+.ember-card.lang-bn .ember-card-body {
+  font-size: 1.06rem;
+  line-height: 1.84;
+}
+
+.ember-card-mywords {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+  font-size: var(--text-sm);
+}
+
+.ember-card-mywords-label {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 3px;
+}
+
+.ember-card-source {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ember-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ember-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.card-action-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.card-action-btn:active {
+  background: var(--accent-soft);
+}
+
+.card-action-btn.is-active {
+  color: var(--accent-strong);
+}
+
+.card-action-btn .icon {
+  width: 19px;
+  height: 19px;
+}
+/* --- END 011 --- */
+    /* --- BEGIN 015 --- */
+.settings-page,
+.settings-extra-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-card-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-card > .settings-row:first-of-type {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.settings-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-row-label {
+  display: block;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.settings-row-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.seg-control {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.seg-btn {
+  min-width: 56px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.settings-select {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.settings-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.settings-btn-row .btn {
+  flex: 1;
+  min-width: 130px;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.toggle-switch[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+  background: var(--accent-on);
+}
+
+.settings-foot {
+  text-align: center;
+  padding: 8px 0 16px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+/* --- END 015 --- */
+    /* --- BEGIN 018 --- */
+.today-view,
+.today-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.today-subnav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.subnav-btn {
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.subnav-btn.is-active {
+  background: var(--surface);
+  color: var(--accent-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.reader-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.reader-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reader-book-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.reader-book-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reader-chapter-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.reader-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.reader-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.22s ease;
+}
+
+.reader-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  touch-action: pan-y;
+}
+
+.reader-card-slot {
+  min-height: 280px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+
+.reader-card-slot.is-swiping {
+  transition: none;
+}
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reader-nav-btn {
+  min-width: 58px;
+  min-height: 48px;
+}
+
+.reader-complete-btn {
+  flex: 1;
+  min-height: 48px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  min-height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.search-field .icon {
+  color: var(--text-muted);
+  width: 18px;
+  height: 18px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-base);
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.book-item.is-active-book {
+  border-color: var(--accent);
+}
+
+.book-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.book-author {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.book-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.book-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.book-item-actions .btn {
+  flex: 1;
+}
+
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 28px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+/* --- END 018 --- */
+    /* --- BEGIN 022 --- */
+.stash-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+}
+
+.stash-dot[data-color="amber"]   { background: #F59E0B; }
+.stash-dot[data-color="teal"]    { background: #0D9488; }
+.stash-dot[data-color="blue"]    { background: #2563EB; }
+.stash-dot[data-color="rose"]    { background: #E11D48; }
+.stash-dot[data-color="emerald"] { background: #059669; }
+.stash-dot[data-color="violet"]  { background: #7C3AED; }
+.stash-dot[data-color="slate"]   { background: #64748B; }
+
+.stash-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stash-pick-row {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.stash-pick-row.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stash-pick-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stash-pick-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.field-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.field-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+}
+
+.color-swatch-btn.is-active {
+  border-color: var(--text);
+}
+
+.color-swatch-btn .stash-dot {
+  width: 22px;
+  height: 22px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.note-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note-item-body {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.note-item-date {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+/* --- END 022 --- */
+    /* --- BEGIN 026 --- */
+.library-view,
+.lib-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lib-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.streak-card {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 72%);
+  border-color: var(--accent-glow);
+}
+
+.streak-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.streak-flame {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+}
+
+.streak-kicker {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.streak-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.streak-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.streak-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+}
+
+.streak-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-strong);
+}
+
+.streak-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.streak-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border);
+}
+
+.lib-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lib-sec-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lib-sec-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: var(--text-xs);
+}
+
+.review-idle,
+.review-session {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-msg {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.review-progress {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.srs-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.srs-btn {
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.srs-btn:active { transform: scale(0.96); }
+.srs-again { border-color: rgba(220, 38, 38, 0.45); color: var(--danger); }
+.srs-hard  { border-color: rgba(234, 88, 12, 0.45); color: var(--warning); }
+.srs-good  { border-color: rgba(245, 158, 11, 0.55); color: var(--accent-strong); }
+.srs-easy  { border-color: rgba(22, 163, 74, 0.45); color: var(--success); }
+
+.stash-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.stash-chip-row::-webkit-scrollbar { display: none; }
+
+.stash-chip {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.stash-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.stash-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.saved-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* --- END 026 --- */
+    /* === MARKER 031 | V1-S5: Daily Limit & Done Screen Styles | CSS | TODO === */
+    /* === MARKER 038 | V1-S7: Offline Banner & Empty/Error State Polish | CSS | TODO === */
+    /* === MARKER 041 | V2-S1: Feed View & Topic Chips Styles | CSS | TODO === */
+    /* === MARKER 046 | V2-S3: V2 Card Type Styles (Quote, Photo Credit, Fact, Story, News, History) | CSS | TODO === */
+    /* === MARKER 050 | V3-S1: Challenge & Reflection Card Styles | CSS | TODO === */
+    /* === MARKER 052 | V3-S2: Library Today Growth Strip Styles | CSS | TODO === */
+    /* === MARKER 055 | V3-S3: Interest Tuning Screen Styles | CSS | TODO === */
+  </style>
+</head>
+<body>
+  <!-- --- BEGIN 002 --- -->
+<!-- SVG Sprite IDs: icon-ember, icon-today, icon-feed, icon-library, icon-settings, icon-back, icon-close, icon-bookmark, icon-bookmark-fill, icon-edit, icon-note, icon-share, icon-plus, icon-check, icon-trash, icon-flame, icon-refresh, icon-clock, icon-globe, icon-chevron-right, icon-chevron-left, icon-sparkle, icon-download, icon-upload, icon-offline, icon-quote, icon-info, icon-search, icon-skip, icon-tune -->
+<svg id="ember-svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="icon-ember" viewBox="0 0 24 24">
+      <path d="M12 2.5C9.2 6.2 7 8.9 7 13a5 5 0 0 0 10 0c0-2.6-1.3-4.6-2.5-6.2-.3 1.4-1.1 2.2-2.2 2.5.4-2.1.4-4.5-.3-6.8Z"/>
+      <path d="M12 18a2.3 2.3 0 0 1-2.3-2.3c0-1.3.9-2.2 2.3-3.4 1.4 1.2 2.3 2.1 2.3 3.4A2.3 2.3 0 0 1 12 18Z"/>
+    </symbol>
+    <symbol id="icon-today" viewBox="0 0 24 24">
+      <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+      <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+    </symbol>
+    <symbol id="icon-feed" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/>
+    </symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24">
+      <path d="M4 19.5v-15A1.5 1.5 0 0 1 5.5 3H20v18H5.5A1.5 1.5 0 0 1 4 19.5Z"/>
+      <path d="M8 7h8M8 11h6"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 .9-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5.9H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1Z"/>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4Z"/>
+    </symbol>
+    <symbol id="icon-bookmark-fill" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4Z"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/>
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+      <path d="M14 2v6h6M8 13h8M8 17h5"/>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+    </symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-1.7-.3-4 2-6 0 2.5 2 4.5 2 7a4 4 0 0 1-1 2.7"/>
+      <path d="M12 22a7 7 0 0 0 7-7c0-3.5-2-6.5-5-9-1 2-2.5 3-4 4-1.8 1.2-3 3-3 5a7 7 0 0 0 5 7Z"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 0 1-15.4 6.4L3 16M3 12a9 9 0 0 1 15.4-6.4L21 8"/>
+      <path d="M3 20v-4h4M21 4v4h-4"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24">
+      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
+      <path d="M19 16v4M17 18h4"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+    </symbol>
+    <symbol id="icon-offline" viewBox="0 0 24 24">
+      <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.6M15.4 10.7A10 10 0 0 1 19 13M12 20h.01"/>
+    </symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24">
+      <path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3v6a5 5 0 0 1-3 4.6"/>
+      <path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3v6a5 5 0 0 1-3 4.6"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </symbol>
+    <symbol id="icon-skip" viewBox="0 0 24 24">
+      <path d="m5 5 9 7-9 7V5ZM19 5v14"/>
+    </symbol>
+    <symbol id="icon-tune" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+      <circle cx="9" cy="6" r="2" fill="var(--bg)"/><circle cx="15" cy="12" r="2" fill="var(--bg)"/><circle cx="11" cy="18" r="2" fill="var(--bg)"/>
+    </symbol>
+  </defs>
+</svg>
+<!-- --- END 002 --- -->
+  <!-- --- BEGIN 005 --- -->
+<div id="app-shell" class="app-shell">
+  <div class="safe-top-bar" aria-hidden="true"></div>
+  <div id="app-banner-slot" class="app-banner-slot" aria-live="polite"></div>
+
+  <header id="app-header" class="app-header">
+    <div class="header-left">
+      <button id="btn-header-back" class="icon-btn" type="button" aria-label="Back" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-back"/></svg>
+      </button>
+      <div id="header-brand" class="header-brand">
+        <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-ember"/></svg>
+        <span id="header-title" class="header-title">Ember</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-lang-toggle" class="lang-pill" type="button" aria-label="Switch language">
+        <svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg>
+        <span id="lang-pill-label">EN</span>
+      </button>
+      <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Settings" data-i18n-aria="nav.settings">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" role="main"></main>
+
+  <nav id="app-tabbar" class="app-tabbar" aria-label="Primary navigation">
+    <button class="tab-btn is-active" type="button" data-tab="today" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="#icon-today"/></svg>
+      <span class="tab-label" data-i18n="nav.today">Today</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="feed" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-feed"/></svg>
+      <span class="tab-label" data-i18n="nav.feed">Feed</span>
+    </button>
+    <button class="tab-btn" type="button" data-tab="library">
+      <svg class="icon" aria-hidden="true"><use href="#icon-library"/></svg>
+      <span class="tab-label" data-i18n="nav.library">Library</span>
+    </button>
+  </nav>
+</div>
+<div id="overlay-root" class="overlay-root"></div>
+<!-- --- END 005 --- -->
+ <!-- --- BEGIN 008 --- -->
+<template id="tpl-overlays">
+  <div id="ui-toast" class="ui-toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="ui-modal" class="ui-overlay" role="dialog" aria-modal="true" aria-labelledby="ui-modal-title" hidden>
+    <div class="ui-backdrop" data-close="modal"></div>
+    <div class="ui-dialog ui-modal-card">
+      <div class="ui-dialog-head">
+        <h2 id="ui-modal-title" class="ui-dialog-title"></h2>
+        <button class="icon-btn" type="button" data-close="modal" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div id="ui-modal-body" class="ui-dialog-body"></div>
+      <div id="ui-modal-footer" class="ui-dialog-footer" hidden></div>
+    </div>
+  </div>
+
+  <div id="ui-sheet" class="ui-overlay ui-overlay-sheet" role="dialog" aria-modal="true" aria-labelledby="ui-sheet-title" hidden>
+    <div class="ui-backdrop" data-close="sheet"></div>
+    <div class="ui-sheet-panel">
+      <div class="ui-sheet-handle" aria-hidden="true"></div>
+      <div class="ui-dialog-head">
+        <h2 id="ui-sheet-title" class="ui-dialog-title"></h2>
+        <button class="icon-btn" type="button" data-close="sheet" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div id="ui-sheet-body" class="ui-sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="ui-confirm" class="ui-overlay" role="alertdialog" aria-modal="true" aria-labelledby="ui-confirm-title" hidden>
+    <div class="ui-backdrop" data-close="confirm"></div>
+    <div class="ui-dialog ui-confirm-card">
+      <h2 id="ui-confirm-title" class="ui-dialog-title"></h2>
+      <p id="ui-confirm-message" class="ui-confirm-msg"></p>
+      <div class="ui-confirm-actions">
+        <button id="ui-confirm-cancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="ui-confirm-ok" class="btn btn-primary" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-update-banner">
+  <button id="ui-update-banner" class="update-banner" type="button" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+    <span id="ui-update-banner-text" data-i18n="sw.updateReady">Update available - tap to refresh</span>
+  </button>
+</template>
+<!-- --- END 008 --- -->
+  <!-- --- BEGIN 014 --- -->
+<template id="tpl-settings">
+  <div class="settings-page">
+    <section class="settings-card">
+      <h2 class="settings-card-title" data-i18n="settings.reading">Reading &amp; Language</h2>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label" data-i18n="settings.language">App language</div>
+          <div class="settings-row-desc" data-i18n="settings.languageDesc">Switch between English and Bangla</div>
+        </div>
+        <div class="seg-control" role="group" aria-label="Language">
+          <button id="set-lang-en" class="seg-btn" type="button" data-set-lang="en">EN</button>
+          <button id="set-lang-bn" class="seg-btn" type="button" data-set-lang="bn">বাংলা</button>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <label for="set-daily-limit" class="settings-row-label" data-i18n="settings.dailyLimit">Daily time limit</label>
+          <div class="settings-row-desc" data-i18n="settings.dailyLimitDesc">Minutes per day (0 = off)</div>
+        </div>
+        <select id="set-daily-limit" class="settings-select">
+          <option value="0" data-i18n="settings.limitOff">Off</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+          <option value="45">45</option>
+          <option value="60">60</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="settings-extra-sections" class="settings-extra-sections"></div>
+
+    <div class="settings-foot">
+      <span id="settings-version">Ember</span>
+    </div>
+  </div>
+</template>
+<!-- --- END 014 --- -->
+  <!-- --- BEGIN 017 --- -->
+<template id="tpl-today">
+  <div class="today-view">
+    <div class="today-subnav" role="tablist" aria-label="Reading sections">
+      <button class="subnav-btn is-active" type="button" role="tab" data-today-tab="reader" aria-selected="true" data-i18n="today.title">Today's Chapter</button>
+      <button class="subnav-btn" type="button" role="tab" data-today-tab="queue" aria-selected="false" data-i18n="today.myQueue">My Queue</button>
+      <button class="subnav-btn" type="button" role="tab" data-today-tab="catalog" aria-selected="false" data-i18n="today.catalog">Browse Books</button>
+    </div>
+
+    <section id="today-panel-reader" class="today-panel" data-today-panel="reader">
+      <div id="reader-header" class="reader-header" hidden>
+        <div class="reader-meta-row">
+          <div class="reader-book-info">
+            <h2 id="reader-book-title" class="reader-book-title"></h2>
+            <div id="reader-chapter-meta" class="reader-chapter-meta"></div>
+          </div>
+          <span id="reader-card-counter" class="ember-pill ember-pill-accent"></span>
+        </div>
+        <div class="reader-progress-track" aria-hidden="true">
+          <div id="reader-progress-fill" class="reader-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="reader-stage" class="reader-stage" hidden>
+        <div id="reader-card-slot" class="reader-card-slot"></div>
+        <div class="reader-controls">
+          <button id="reader-prev" class="btn btn-secondary reader-nav-btn" type="button" aria-label="Previous card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
+          </button>
+          <button id="reader-complete-btn" class="btn btn-primary reader-complete-btn" type="button" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+            <span data-i18n="today.completeChapter">Finish chapter</span>
+          </button>
+          <button id="reader-next" class="btn btn-secondary reader-nav-btn" type="button" aria-label="Next card">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="reader-empty" class="empty-box" hidden></div>
+    </section>
+
+    <section id="today-panel-queue" class="today-panel" data-today-panel="queue" hidden>
+      <div id="queue-list" class="book-list"></div>
+    </section>
+
+    <section id="today-panel-catalog" class="today-panel" data-today-panel="catalog" hidden>
+      <div class="search-field">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <input id="catalog-search" class="search-input" type="search" autocomplete="off" placeholder="Search books..." data-i18n-placeholder="today.searchBooks">
+      </div>
+      <div id="catalog-list" class="book-list"></div>
+    </section>
+  </div>
+</template>
+<!-- --- END 017 --- -->
+  <!-- --- BEGIN 025 --- -->
+<template id="tpl-library">
+  <div class="library-view">
+    <section id="lib-streak-card" class="lib-card streak-card" aria-label="Streak">
+      <div class="streak-head">
+        <div class="streak-badge">
+          <svg class="icon streak-flame" aria-hidden="true"><use href="#icon-flame"/></svg>
+          <div>
+            <div class="streak-kicker" data-i18n="library.streak">Streak</div>
+            <div id="lib-streak-today-status" class="streak-sub"></div>
+          </div>
+        </div>
+        <div class="streak-stats">
+          <div class="streak-stat">
+            <span id="lib-streak-current" class="streak-num">0</span>
+            <span class="streak-lbl" data-i18n="library.currentStreak">Current</span>
+          </div>
+          <div class="streak-divider" aria-hidden="true"></div>
+          <div class="streak-stat">
+            <span id="lib-streak-best" class="streak-num">0</span>
+            <span class="streak-lbl" data-i18n="library.bestStreak">Best</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lib-growth-slot" class="lib-section" hidden></section>
+
+    <section id="lib-review-section" class="lib-card">
+      <div class="lib-sec-head">
+        <div class="lib-sec-title-row">
+          <h2 class="lib-sec-title" data-i18n="library.review">Review Queue</h2>
+          <span id="lib-review-due-pill" class="ember-pill ember-pill-accent">0</span>
+        </div>
+        <button id="btn-close-review" class="icon-btn" type="button" aria-label="Close review" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+
+      <div id="lib-review-idle" class="review-idle">
+        <p id="lib-review-msg" class="review-msg" data-i18n="library.nothingDue">All caught up for today.</p>
+        <button id="btn-start-review" class="btn btn-primary" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+          <span data-i18n="library.startReview">Start review</span>
+        </button>
+      </div>
+
+      <div id="lib-review-session" class="review-session" hidden>
+        <div id="review-progress" class="review-progress"></div>
+        <div id="review-card-slot" class="review-card-slot"></div>
+        <div class="srs-rate-grid" role="group" aria-label="Review rating">
+          <button class="srs-btn srs-again" type="button" data-srs-rate="0" data-i18n="review.again">Again</button>
+          <button class="srs-btn srs-hard" type="button" data-srs-rate="1" data-i18n="review.hard">Hard</button>
+          <button class="srs-btn srs-good" type="button" data-srs-rate="2" data-i18n="review.good">Good</button>
+          <button class="srs-btn srs-easy" type="button" data-srs-rate="3" data-i18n="review.easy">Easy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="lib-stashes-section" class="lib-section">
+      <div class="lib-sec-head">
+        <h2 class="lib-sec-title" data-i18n="library.stashes">Stashes</h2>
+        <button id="btn-new-stash" class="btn btn-secondary btn-sm" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+          <span data-i18n="stash.new">New stash</span>
+        </button>
+      </div>
+      <div id="lib-stash-chips" class="stash-chip-row" role="tablist" aria-label="Stashes"></div>
+      <div id="lib-stash-toolbar" class="stash-toolbar" hidden></div>
+      <div id="lib-saved-list" class="saved-card-list"></div>
+    </section>
+  </div>
+</template>
+<!-- --- END 025 --- -->
+  <!-- --- BEGIN 030 --- -->
+<template id="tpl-daily-limit">
+  <div id="ui-daily-limit" class="limit-overlay" role="dialog" aria-modal="true" aria-labelledby="daily-limit-title" hidden>
+    <div class="limit-card">
+      <div class="limit-icon-wrap" aria-hidden="true">
+        <svg class="icon limit-icon"><use href="#icon-clock"/></svg>
+      </div>
+      <h2 id="daily-limit-title" class="limit-title" data-i18n="limit.title">Done for today</h2>
+      <p class="limit-desc" data-i18n="limit.desc">You reached your daily reading limit. Great work staying intentional.</p>
+      <div id="daily-limit-stat" class="ember-pill ember-pill-accent"></div>
+      <div class="limit-actions">
+        <button id="btn-limit-override" class="btn btn-primary limit-override-btn" type="button" data-i18n="limit.override">+5 minutes</button>
+        <p id="daily-limit-override-note" class="limit-note" data-i18n="limit.overrideUsed" hidden>Daily +5 minute bonus already used. Resets at midnight.</p>
+        <button id="btn-limit-settings" class="btn btn-ghost" type="button" data-i18n="nav.settings">Settings</button>
+      </div>
+    </div>
+  </div>
+</template>
+<!-- --- END 030 --- -->
+  <!-- === MARKER 040 | V2-S1: Feed View Template (Topic Chips & Feed Stream) | HTML | TODO === -->
+  <!-- === MARKER 054 | V3-S3: Interest Tuning Screen Template | HTML | TODO === -->
+  <script>
+    // --- BEGIN 003 ---
+(() => {
+  'use strict';
+
+  const CONST = Object.freeze({
+    APP_ID: 'ember',
+    APP_NAME: 'Ember',
+    THEME_COLOR: '#F59E0B',
+    VERSION: '1.0.0',
+    GIST_FILE: 'ember.json',
+    DB_NAME: 'ember-db',
+    DB_VERSION: 1,
+    STORES: Object.freeze([
+      'cards', 'books', 'stashes', 'saved', 'srs',
+      'interest', 'daily', 'notes', 'settings', 'syncMeta'
+    ]),
+    SYNC_STORES: Object.freeze([
+      'books', 'stashes', 'saved', 'srs', 'interest', 'daily', 'notes', 'settings'
+    ]),
+    TIME_LIMIT: Object.freeze({
+      IDLE_TIMEOUT_MS: 30000,
+      OVERRIDE_SECONDS: 300,
+      MAX_OVERRIDES_PER_DAY: 1
+    }),
+    SRS: Object.freeze({
+      MIN_EASE: 1.3,
+      DEFAULT_EASE: 2.5,
+      RATINGS: Object.freeze({ AGAIN: 0, HARD: 1, GOOD: 2, EASY: 3 })
+    }),
+    INTEREST: Object.freeze({
+      KEEP: 3,
+      FINISH: 2,
+      DWELL: 1,
+      DWELL_MS: 8000,
+      SKIP: -2,
+      DAILY_DECAY: 0.98,
+      EXPLORE_RATIO: 0.2
+    }),
+    LANGUAGES: Object.freeze(['en', 'bn']),
+    CARD_TYPES: Object.freeze([
+      'idea', 'quote', 'fact', 'story', 'news', 'history', 'challenge', 'reflection'
+    ]),
+    DEFAULT_SETTINGS: Object.freeze({
+      language: 'en',
+      dailyLimitMin: 0,
+      feedEnabled: false,
+      selectedTopics: []
+    })
+  });
+
+  const listeners = new Map();
+  const modules = [];
+  const views = new Map();
+  const cardRenderers = new Map();
+  const cardActions = [];
+  const settingSections = [];
+
+  const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+  const Ember = {
+    CONST,
+    ready: false,
+    state: {
+      lang: 'en',
+      settings: { ...CONST.DEFAULT_SETTINGS },
+      activeView: 'today'
+    },
+    views,
+    cardRenderers,
+    cardActions,
+    settingSections,
+
+    on(event, fn) {
+      if (!listeners.has(event)) listeners.set(event, new Set());
+      listeners.get(event).add(fn);
+      return () => Ember.off(event, fn);
+    },
+    off(event, fn) {
+      const set = listeners.get(event);
+      if (set) set.delete(fn);
+    },
+    emit(event, payload) {
+      const set = listeners.get(event);
+      if (!set) return;
+      for (const fn of set) {
+        try { fn(payload); } catch (err) { console.error(`[Ember:${event}]`, err); }
+      }
+    },
+
+    registerModule(name, initFn, priority = 50) {
+      modules.push({ name, initFn, priority });
+    },
+    registerView(id, def) {
+      views.set(id, { id, ...def });
+      Ember.emit('view:registered', id);
+    },
+    registerCardRenderer(type, fn) {
+      cardRenderers.set(type, fn);
+    },
+    registerCardAction(def) {
+      cardActions.push(def);
+      cardActions.sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
+    },
+    registerSettingSection(def) {
+      settingSections.push(def);
+      settingSections.sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
+      Ember.emit('settings:sections-changed');
+    },
+
+    $(sel, root = document) { return root ? root.querySelector(sel) : null; },
+    $$(sel, root = document) { return root ? Array.from(root.querySelectorAll(sel)) : []; },
+    esc(str) { return String(str ?? '').replace(/[&<>"']/g, ch => escMap[ch]); },
+    icon(name, cls = '') {
+      const id = name.startsWith('icon-') ? name : `icon-${name}`;
+      return `<svg class="icon ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+    },
+    uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    },
+    todayKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    },
+    cloneTemplate(id) {
+      const tpl = document.getElementById(id);
+      return tpl && tpl.content ? tpl.content.cloneNode(true) : null;
+    },
+    t(key, fallback, vars) {
+      if (Ember.i18n && typeof Ember.i18n.t === 'function') {
+        return Ember.i18n.t(key, fallback, vars);
+      }
+      return fallback ?? key;
+    },
+
+    async boot() {
+      if (Ember.ready) return;
+      modules.sort((a, b) => a.priority - b.priority);
+      for (const mod of modules) {
+        try {
+          await mod.initFn(Ember);
+        } catch (err) {
+          console.error(`[Ember:boot:${mod.name}]`, err);
+        }
+      }
+      Ember.ready = true;
+      Ember.emit('app:ready');
+    }
+  };
+
+  window.Ember = Ember;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => Ember.boot(), { once: true });
+  } else {
+    queueMicrotask(() => Ember.boot());
+  }
+})();
+// --- END 003 ---
+    // --- BEGIN 004 ---
+(() => {
+  'use strict';
+
+  const { DB_NAME, DB_VERSION, SYNC_STORES, VERSION } = Ember.CONST;
+  let dbPromise = null;
+
+  const SCHEMA = {
+    cards:    { keyPath: 'id',     indexes: [['byType', 'type'], ['byTopic', 'topic'], ['byLanguage', 'language'], ['byBook', 'bookId']] },
+    books:    { keyPath: 'id',     indexes: [['byStatus', 'status']] },
+    stashes:  { keyPath: 'id',     indexes: [] },
+    saved:    { keyPath: 'cardId', indexes: [['byStash', 'stashId'], ['bySavedAt', 'savedAt']] },
+    srs:      { keyPath: 'cardId', indexes: [['byDue', 'due']] },
+    interest: { keyPath: 'topic',  indexes: [] },
+    daily:    { keyPath: 'date',   indexes: [] },
+    notes:    { keyPath: 'id',     indexes: [['byCard', 'cardId']] },
+    settings: { keyPath: 'key',    indexes: [] },
+    syncMeta: { keyPath: 'key',    indexes: [] }
+  };
+
+  function open() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) {
+        reject(new Error('IndexedDB unavailable'));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        for (const [name, cfg] of Object.entries(SCHEMA)) {
+          const store = db.objectStoreNames.contains(name)
+            ? req.transaction.objectStore(name)
+            : db.createObjectStore(name, { keyPath: cfg.keyPath });
+          for (const [idxName, keyPath] of cfg.indexes) {
+            if (!store.indexNames.contains(idxName)) {
+              store.createIndex(idxName, keyPath, { unique: false });
+            }
+          }
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('DB open failed'));
+      req.onblocked = () => console.warn('[Ember:db] Open blocked by another tab');
+    });
+    return dbPromise;
+  }
+
+  async function run(storeName, mode, fn) {
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, mode);
+      const store = tx.objectStore(storeName);
+      let out;
+      try {
+        out = fn(store, tx);
+      } catch (err) {
+        reject(err);
+        return;
+      }
+      if (out && typeof out === 'object' && 'onsuccess' in out) {
+        out.onsuccess = () => resolve(out.result);
+        out.onerror = () => reject(out.error);
+      } else {
+        tx.oncomplete = () => resolve(out);
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error('Transaction aborted'));
+      }
+    });
+  }
+
+  const dbApi = {
+    open,
+    get: (store, key) => run(store, 'readonly', s => s.get(key)),
+    getAll: (store) => run(store, 'readonly', s => s.getAll()),
+    getByIndex: (store, indexName, query) => run(store, 'readonly', s => s.index(indexName).getAll(query)),
+    put: (store, value) => run(store, 'readwrite', s => s.put(value)),
+    delete: (store, key) => run(store, 'readwrite', s => s.delete(key)),
+    clear: (store) => run(store, 'readwrite', s => s.clear()),
+
+    putMany(store, values) {
+      if (!Array.isArray(values) || !values.length) return Promise.resolve();
+      return run(store, 'readwrite', (s) => {
+        for (const item of values) s.put(item);
+      });
+    },
+
+    async exportUserData() {
+      const stores = {};
+      for (const name of SYNC_STORES) {
+        stores[name] = await dbApi.getAll(name);
+      }
+      return {
+        app: Ember.CONST.APP_ID,
+        version: VERSION,
+        exportedAt: new Date().toISOString(),
+        stores
+      };
+    },
+
+    async importUserData(payload, { replace = false } = {}) {
+      if (!payload || typeof payload !== 'object' || !payload.stores) {
+        throw new Error('Invalid backup payload');
+      }
+      for (const name of SYNC_STORES) {
+        const items = payload.stores[name];
+        if (!Array.isArray(items)) continue;
+        if (replace) await dbApi.clear(name);
+        await dbApi.putMany(name, items);
+      }
+      Ember.emit('db:imported', payload);
+    }
+  };
+
+  Ember.db = dbApi;
+  Ember.registerModule('db', () => dbApi.open(), 10);
+})();
+// --- END 004 ---
+    // --- BEGIN 007 ---
+(() => {
+  'use strict';
+
+  const mounted = new Map();
+  const stack = [];
+  let currentId = null;
+  let lastTab = 'today';
+
+  function getEls() {
+    return {
+      shell: Ember.$('#app-shell'),
+      main: Ember.$('#app-main'),
+      backBtn: Ember.$('#btn-header-back'),
+      settingsBtn: Ember.$('#btn-open-settings'),
+      brandIcon: Ember.$('.brand-icon'),
+      titleEl: Ember.$('#header-title'),
+      tabs: Ember.$$('.tab-btn[data-tab]')
+    };
+  }
+
+  function updateChrome(viewId) {
+    const { shell, backBtn, settingsBtn, brandIcon, titleEl, tabs } = getEls();
+    const def = Ember.views.get(viewId);
+    const isSub = !!(def && def.isTab === false);
+
+    if (shell) shell.classList.toggle('is-subview', isSub);
+    if (backBtn) backBtn.hidden = !isSub;
+    if (brandIcon) brandIcon.hidden = isSub;
+    if (settingsBtn) settingsBtn.hidden = (viewId === 'settings');
+
+    if (titleEl) {
+      titleEl.textContent = isSub
+        ? Ember.t(def.titleKey || '', def.titleFallback || Ember.CONST.APP_NAME)
+        : Ember.CONST.APP_NAME;
+    }
+
+    const activeTab = isSub ? lastTab : viewId;
+    for (const btn of tabs) {
+      const match = btn.dataset.tab === activeTab;
+      btn.classList.toggle('is-active', match);
+      if (match) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    }
+  }
+
+  function ensureMounted(def, params) {
+    if (mounted.has(def.id)) return mounted.get(def.id);
+    const { main } = getEls();
+    if (!main) return null;
+
+    const section = document.createElement('section');
+    section.className = 'app-view';
+    section.dataset.viewId = def.id;
+    section.hidden = true;
+
+    if (def.templateId) {
+      const frag = Ember.cloneTemplate(def.templateId);
+      if (frag) section.appendChild(frag);
+    }
+    main.appendChild(section);
+    mounted.set(def.id, section);
+
+    if (typeof def.mount === 'function') {
+      try { def.mount(section, params); } catch (err) { console.error(`[Router:mount:${def.id}]`, err); }
+    }
+    return section;
+  }
+
+  function go(viewId, params = {}, opts = {}) {
+    const def = Ember.views.get(viewId);
+    const isKnownTab = !!Ember.$(`.tab-btn[data-tab="${viewId}"]`);
+
+    if (!def && !isKnownTab) return false;
+    if (currentId === viewId && !opts.force) return true;
+
+    if (currentId && mounted.has(currentId)) {
+      const prevDef = Ember.views.get(currentId);
+      const prevEl = mounted.get(currentId);
+      if (prevDef && typeof prevDef.onLeave === 'function') {
+        try { prevDef.onLeave(prevEl); } catch (err) { console.error(`[Router:leave:${currentId}]`, err); }
+      }
+      prevEl.hidden = true;
+    }
+
+    const isSub = !!(def && def.isTab === false);
+    if (isSub && !opts.replace && currentId) {
+      stack.push(currentId);
+    } else if (!isSub) {
+      stack.length = 0;
+      lastTab = viewId;
+    }
+
+    currentId = viewId;
+    Ember.state.activeView = viewId;
+    updateChrome(viewId);
+
+    if (def) {
+      const el = ensureMounted(def, params);
+      if (el) {
+        el.hidden = false;
+        if (typeof def.onEnter === 'function') {
+          try { def.onEnter(el, params); } catch (err) { console.error(`[Router:enter:${viewId}]`, err); }
+        }
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    Ember.emit('route:change', { viewId, params });
+    return true;
+  }
+
+  function back() {
+    const prev = stack.pop() || lastTab || 'today';
+    go(prev, {}, { replace: true });
+  }
+
+  function setTabVisible(tabId, visible) {
+    const btn = Ember.$(`.tab-btn[data-tab="${tabId}"]`);
+    if (btn) btn.hidden = !visible;
+  }
+
+  Ember.router = {
+    go,
+    back,
+    current: () => currentId,
+    setTabVisible,
+    refreshHeader: () => { if (currentId) updateChrome(currentId); }
+  };
+
+  Ember.registerModule('router', () => {
+    const { backBtn, settingsBtn, tabs } = getEls();
+    for (const btn of tabs) {
+      btn.addEventListener('click', () => go(btn.dataset.tab));
+    }
+    if (settingsBtn) settingsBtn.addEventListener('click', () => go('settings'));
+    if (backBtn) backBtn.addEventListener('click', () => back());
+
+    Ember.on('lang:change', () => Ember.router.refreshHeader());
+    Ember.on('app:ready', () => go('today', {}, { replace: true }));
+  }, 30);
+})();
+// --- END 007 ---
+    // --- BEGIN 010 ---
+(() => {
+  'use strict';
+
+  let mounted = false;
+  let toastTimer = null;
+  let modalOnClose = null;
+  let sheetOnClose = null;
+  let confirmResolve = null;
+  let updateHandler = null;
+
+  function setContent(el, content) {
+    if (!el) return;
+    el.innerHTML = '';
+    if (content instanceof Node) el.appendChild(content);
+    else if (content != null) el.innerHTML = String(content);
+  }
+
+  function mountOnce() {
+    if (mounted) return;
+    const root = Ember.$('#overlay-root');
+    const frag = Ember.cloneTemplate('tpl-overlays');
+    if (root && frag) root.appendChild(frag);
+
+    const bannerSlot = Ember.$('#app-banner-slot');
+    const bannerFrag = Ember.cloneTemplate('tpl-update-banner');
+    if (bannerSlot && bannerFrag) bannerSlot.appendChild(bannerFrag);
+
+    mounted = true;
+
+    Ember.$$('[data-close="modal"]').forEach(el => el.addEventListener('click', closeModal));
+    Ember.$$('[data-close="sheet"]').forEach(el => el.addEventListener('click', closeSheet));
+    Ember.$$('[data-close="confirm"]').forEach(el => el.addEventListener('click', () => finishConfirm(false)));
+
+    const cancelBtn = Ember.$('#ui-confirm-cancel');
+    const okBtn = Ember.$('#ui-confirm-ok');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => finishConfirm(false));
+    if (okBtn) okBtn.addEventListener('click', () => finishConfirm(true));
+
+    const updateBtn = Ember.$('#ui-update-banner');
+    if (updateBtn) {
+      updateBtn.addEventListener('click', () => {
+        if (typeof updateHandler === 'function') updateHandler();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const c = Ember.$('#ui-confirm');
+      const s = Ember.$('#ui-sheet');
+      const m = Ember.$('#ui-modal');
+      if (c && !c.hidden) finishConfirm(false);
+      else if (s && !s.hidden) closeSheet();
+      else if (m && !m.hidden) closeModal();
+    });
+  }
+
+  function toast(message, durationMs = 2600) {
+    mountOnce();
+    const el = Ember.$('#ui-toast');
+    if (!el) return;
+    clearTimeout(toastTimer);
+    el.textContent = String(message ?? '');
+    el.hidden = false;
+    toastTimer = setTimeout(() => { el.hidden = true; }, durationMs);
+  }
+
+  function openModal({ title = '', content = '', footer = null, onClose = null } = {}) {
+    mountOnce();
+    const el = Ember.$('#ui-modal');
+    if (!el) return;
+    Ember.$('#ui-modal-title').textContent = title;
+    setContent(Ember.$('#ui-modal-body'), content);
+    const footEl = Ember.$('#ui-modal-footer');
+    if (footer) {
+      setContent(footEl, footer);
+      footEl.hidden = false;
+    } else {
+      footEl.innerHTML = '';
+      footEl.hidden = true;
+    }
+    modalOnClose = onClose;
+    el.hidden = false;
+  }
+
+  function closeModal() {
+    const el = Ember.$('#ui-modal');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    const cb = modalOnClose;
+    modalOnClose = null;
+    if (typeof cb === 'function') cb();
+  }
+
+  function openSheet({ title = '', content = '', onClose = null } = {}) {
+    mountOnce();
+    const el = Ember.$('#ui-sheet');
+    if (!el) return;
+    Ember.$('#ui-sheet-title').textContent = title;
+    setContent(Ember.$('#ui-sheet-body'), content);
+    sheetOnClose = onClose;
+    el.hidden = false;
+  }
+
+  function closeSheet() {
+    const el = Ember.$('#ui-sheet');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    const cb = sheetOnClose;
+    sheetOnClose = null;
+    if (typeof cb === 'function') cb();
+  }
+
+  function finishConfirm(result) {
+    const el = Ember.$('#ui-confirm');
+    if (el) el.hidden = true;
+    const res = confirmResolve;
+    confirmResolve = null;
+    if (typeof res === 'function') res(result);
+  }
+
+  function confirm({ title, message, okText, cancelText, danger = false } = {}) {
+    mountOnce();
+    if (confirmResolve) finishConfirm(false);
+    const el = Ember.$('#ui-confirm');
+    if (!el) return Promise.resolve(false);
+    Ember.$('#ui-confirm-title').textContent = title || Ember.t('ui.confirmTitle', 'Confirm');
+    Ember.$('#ui-confirm-message').textContent = message || '';
+    const cancelBtn = Ember.$('#ui-confirm-cancel');
+    const okBtn = Ember.$('#ui-confirm-ok');
+    cancelBtn.textContent = cancelText || Ember.t('ui.cancel', 'Cancel');
+    okBtn.textContent = okText || Ember.t('ui.confirm', 'Confirm');
+    okBtn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+    el.hidden = false;
+    return new Promise((resolve) => { confirmResolve = resolve; });
+  }
+
+  function showUpdateBanner(onClick, text) {
+    mountOnce();
+    const btn = Ember.$('#ui-update-banner');
+    if (!btn) return;
+    updateHandler = onClick;
+    if (text) Ember.$('#ui-update-banner-text').textContent = text;
+    btn.hidden = false;
+  }
+
+  function hideUpdateBanner() {
+    const btn = Ember.$('#ui-update-banner');
+    if (btn) btn.hidden = true;
+    updateHandler = null;
+  }
+
+  Ember.ui = {
+    toast, openModal, closeModal, openSheet, closeSheet,
+    confirm, showUpdateBanner, hideUpdateBanner
+  };
+  Ember.registerModule('ui', mountOnce, 20);
+})();
+// --- END 010 ---
+    // --- BEGIN 012 ---
+(() => {
+  'use strict';
+
+  const PALETTES = [
+    ['#F59E0B', '#B45309', '#FEF3C7'],
+    ['#D97706', '#78350F', '#FDE68A'],
+    ['#EA580C', '#9A3412', '#FFEDD5'],
+    ['#0D9488', '#115E59', '#CCFBF1'],
+    ['#2563EB', '#1E3A8A', '#DBEAFE'],
+    ['#4F46E5', '#312E81', '#E0E7FF'],
+    ['#059669', '#065F46', '#D1FAE5']
+  ];
+  let svgSeq = 0;
+
+  function hashStr(str) {
+    let h = 2166136261;
+    const s = String(str || 'ember');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function createSvgFallback(seed) {
+    const h = hashStr(seed);
+    const [c1, c2, c3] = PALETTES[h % PALETTES.length];
+    const gid = `emb_g_${++svgSeq}`;
+    const pat = h % 3;
+    const shapes = pat === 0
+      ? `<circle cx="290" cy="40" r="110" fill="${c3}" opacity="0.16"/><circle cx="70" cy="175" r="85" fill="${c3}" opacity="0.12"/><circle cx="290" cy="40" r="60" fill="none" stroke="${c3}" stroke-width="2" opacity="0.25"/>`
+      : pat === 1
+      ? `<path d="M0 150 Q120 75 240 135 T400 100 L400 225 L0 225 Z" fill="${c3}" opacity="0.16"/><path d="M0 180 Q150 115 280 165 T400 140 L400 225 L0 225 Z" fill="${c3}" opacity="0.12"/>`
+      : `<rect x="24" y="24" width="110" height="110" rx="22" transform="rotate(14 79 79)" fill="${c3}" opacity="0.12"/><rect x="245" y="65" width="130" height="130" rx="28" transform="rotate(-12 310 130)" fill="${c3}" opacity="0.16"/>`;
+
+    return `<svg class="ember-card-svg-fallback" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+      </linearGradient></defs>
+      <rect width="400" height="225" fill="url(#${gid})"/>${shapes}
+    </svg>`;
+  }
+
+  function renderMedia(card, { forceMedia = false } = {}) {
+    const hasImg = !!(card.image && card.image.url);
+    if (!hasImg && !forceMedia) return null;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-media';
+    const seed = card.id || card.topic || card.title || 'ember';
+
+    if (hasImg) {
+      const img = document.createElement('img');
+      img.className = 'ember-card-img';
+      img.src = card.image.url;
+      img.alt = card.title || card.topic || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        wrap.innerHTML = createSvgFallback(seed);
+      }, { once: true });
+      wrap.appendChild(img);
+
+      if (card.image.credit) {
+        const credit = document.createElement('span');
+        credit.className = 'ember-card-credit';
+        credit.textContent = card.image.credit;
+        wrap.appendChild(credit);
+      }
+    } else {
+      wrap.innerHTML = createSvgFallback(seed);
+    }
+    return wrap;
+  }
+
+  function renderDefaultBody(card, opts) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ember-card-content';
+
+    const meta = document.createElement('div');
+    meta.className = 'ember-card-meta';
+    if (card.topic) {
+      meta.innerHTML += `<span class="ember-pill">${Ember.esc(card.topic)}</span>`;
+    }
+    if (opts.exploreLabel) {
+      meta.innerHTML += `<span class="ember-pill ember-pill-accent">${Ember.icon('sparkle')}<span>${Ember.esc(opts.exploreLabel)}</span></span>`;
+    }
+    if (meta.childNodes.length) wrap.appendChild(meta);
+
+    if (card.title) {
+      const h = document.createElement('h3');
+      h.className = 'ember-card-title';
+      h.textContent = card.title;
+      wrap.appendChild(h);
+    }
+    if (card.body) {
+      const p = document.createElement('p');
+      p.className = 'ember-card-body';
+      p.textContent = card.body;
+      wrap.appendChild(p);
+    }
+    if (opts.myWords) {
+      const box = document.createElement('div');
+      box.className = 'ember-card-mywords';
+      box.innerHTML = `<span class="ember-card-mywords-label">${Ember.esc(Ember.t('card.myWords', 'In my words'))}</span><div>${Ember.esc(opts.myWords)}</div>`;
+      wrap.appendChild(box);
+    }
+    if (card.source && card.source.name) {
+      const src = document.createElement('div');
+      src.className = 'ember-card-source';
+      src.innerHTML = card.source.url
+        ? `<a href="${Ember.esc(card.source.url)}" target="_blank" rel="noopener noreferrer">${Ember.esc(card.source.name)}</a>`
+        : `<span>${Ember.esc(card.source.name)}</span>`;
+      wrap.appendChild(src);
+    }
+    return wrap;
+  }
+
+  function buildActions(cardEl, card, opts) {
+    const old = Ember.$('.ember-card-actions', cardEl);
+    if (old) old.remove();
+    if (opts.hideActions || !Ember.cardActions.length) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'ember-card-actions';
+    for (const act of Ember.cardActions) {
+      if (typeof act.visible === 'function' && !act.visible(card, opts)) continue;
+      const active = typeof act.isActive === 'function' ? !!act.isActive(card, opts) : false;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `card-action-btn${active ? ' is-active' : ''}`;
+      btn.dataset.actionId = act.id;
+      const iconName = (active && act.activeIcon) ? act.activeIcon : act.icon;
+      const label = typeof act.label === 'function' ? act.label(card, opts) : Ember.t(act.labelKey || '', act.label || '');
+      btn.innerHTML = `${Ember.icon(iconName)}<span>${Ember.esc(label)}</span>`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof act.onClick === 'function') act.onClick(card, { cardEl, opts, refresh: () => buildActions(cardEl, card, opts) });
+      });
+      bar.appendChild(btn);
+    }
+    if (bar.childNodes.length) cardEl.appendChild(bar);
+  }
+
+  function render(card, opts = {}) {
+    const el = document.createElement('article');
+    const lang = card.language || Ember.state.lang || 'en';
+    el.className = `ember-card ember-card-${card.type || 'idea'}${lang === 'bn' ? ' lang-bn' : ''}${opts.compact ? ' is-compact' : ''}`;
+    el.dataset.cardId = card.id || '';
+    el.dataset.cardType = card.type || 'idea';
+
+    const custom = Ember.cardRenderers.get(card.type);
+    if (typeof custom === 'function') {
+      custom(el, card, opts, { renderMedia, createSvgFallback, renderDefaultBody });
+    } else {
+      const media = renderMedia(card);
+      if (media) el.appendChild(media);
+      el.appendChild(renderDefaultBody(card, opts));
+    }
+
+    buildActions(el, card, opts);
+    return el;
+  }
+
+  Ember.card = { render, renderMedia, createSvgFallback, renderDefaultBody, refreshActions: buildActions };
+})();
+// --- END 012 ---
+    // --- BEGIN 013 ---
+(() => {
+  'use strict';
+
+  const DICT = {
+    en: {
+      'nav.today': 'Today',
+      'nav.feed': 'Feed',
+      'nav.library': 'Library',
+      'nav.settings': 'Settings',
+      'ui.cancel': 'Cancel',
+      'ui.confirm': 'Confirm',
+      'ui.confirmTitle': 'Confirm',
+      'ui.save': 'Save',
+      'ui.delete': 'Delete',
+      'ui.close': 'Close',
+      'ui.done': 'Done',
+      'ui.loading': 'Loading...',
+      'ui.offline': 'Offline mode - showing cached content',
+      'sw.updateReady': 'Update available - tap to refresh',
+      'settings.reading': 'Reading & Language',
+      'settings.language': 'App language',
+      'settings.languageDesc': 'Switch between English and Bangla',
+      'settings.dailyLimit': 'Daily time limit',
+      'settings.dailyLimitDesc': 'Minutes per day (0 = off)',
+      'settings.limitOff': 'Off',
+      'settings.minutes': '{n} min',
+      'settings.feedToggle': 'Enable discovery feed (v2)',
+      'settings.feedToggleDesc': 'Show the Feed tab in bottom navigation',
+      'today.title': "Today's Chapter",
+      'today.myQueue': 'My Queue',
+      'today.catalog': 'Browse Books',
+      'today.noActiveBook': 'Pick a book to start your daily chapter.',
+      'today.chapterLabel': 'Chapter {n} of {total}',
+      'today.completeChapter': 'Finish chapter',
+      'today.chapterDone': 'Chapter complete! Streak updated.',
+      'today.addToQueue': 'Add to queue',
+      'today.inQueue': 'In queue',
+      'today.startReading': 'Read chapter',
+      'today.completed': 'Completed',
+      'card.save': 'Save',
+      'card.saved': 'Saved',
+      'card.mine': 'Make it mine',
+      'card.note': 'Note',
+      'card.share': 'Share',
+      'card.myWords': 'In my words',
+      'card.tryNew': 'Try something new',
+      'stash.choose': 'Save to Stash',
+      'stash.new': 'New stash',
+      'stash.namePlaceholder': 'Stash name',
+      'stash.defaultName': 'Favorites',
+      'library.streak': 'Streak',
+      'library.currentStreak': 'Current',
+      'library.bestStreak': 'Best',
+      'library.days': '{n} days',
+      'library.review': 'Review Queue',
+      'library.dueNow': '{n} due now',
+      'library.startReview': 'Start review',
+      'library.nothingDue': 'All caught up for today.',
+      'library.stashes': 'Stashes',
+      'review.again': 'Again',
+      'review.hard': 'Hard',
+      'review.good': 'Good',
+      'review.easy': 'Easy',
+      'review.done': 'Review session complete!',
+      'limit.title': 'Done for today',
+      'limit.desc': 'You reached your daily reading limit. Great work staying intentional.',
+      'limit.override': '+5 minutes',
+      'limit.overrideUsed': 'Daily +5 minute bonus already used. Resets at midnight.'
+    },
+    bn: {
+      'nav.today': 'আজ',
+      'nav.feed': 'ফিড',
+      'nav.library': 'লাইব্রেরি',
+      'nav.settings': 'সেটিংস',
+      'ui.cancel': 'বাতিল',
+      'ui.confirm': 'নিশ্চিত করুন',
+      'ui.confirmTitle': 'নিশ্চিত করুন',
+      'ui.save': 'সংরক্ষণ',
+      'ui.delete': 'মুছুন',
+      'ui.close': 'বন্ধ করুন',
+      'ui.done': 'সম্পন্ন',
+      'ui.loading': 'লোড হচ্ছে...',
+      'ui.offline': 'অফলাইন মোড - সংরক্ষিত কনটেন্ট দেখানো হচ্ছে',
+      'sw.updateReady': 'আপডেট পাওয়া গেছে - রিফ্রেশ করতে ট্যাপ করুন',
+      'settings.reading': 'পড়া ও ভাষা',
+      'settings.language': 'অ্যাপের ভাষা',
+      'settings.languageDesc': 'ইংরেজি এবং বাংলার মধ্যে পরিবর্তন করুন',
+      'settings.dailyLimit': 'দৈনিক সময়সীমা',
+      'settings.dailyLimitDesc': 'প্রতিদিন মিনিট (০ = বন্ধ)',
+      'settings.limitOff': 'বন্ধ',
+      'settings.minutes': '{n} মিনিট',
+      'settings.feedToggle': 'ডিসকভারি ফিড চালু করুন (v2)',
+      'settings.feedToggleDesc': 'নিচের বারে ফিড ট্যাব দেখান',
+      'today.title': 'আজকের অধ্যায়',
+      'today.myQueue': 'আমার তালিকা',
+      'today.catalog': 'বই দেখুন',
+      'today.noActiveBook': 'দৈনিক অধ্যায় শুরু করতে একটি বই বেছে নিন।',
+      'today.chapterLabel': 'অধ্যায় {n} / {total}',
+      'today.completeChapter': 'অধ্যায় শেষ করুন',
+      'today.chapterDone': 'অধ্যায় সম্পন্ন! স্ট্রিক আপডেট হয়েছে।',
+      'today.addToQueue': 'তালিকায় যোগ করুন',
+      'today.inQueue': 'তালিকায় আছে',
+      'today.startReading': 'অধ্যায় পড়ুন',
+      'today.completed': 'সম্পন্ন',
+      'card.save': 'সেভ',
+      'card.saved': 'সেভড',
+      'card.mine': 'নিজের ভাষায়',
+      'card.note': 'নোট',
+      'card.share': 'শেয়ার',
+      'card.myWords': 'আমার ভাষায়',
+      'card.tryNew': 'নতুন কিছু জানুন',
+      'stash.choose': 'স্ট্যাশে সংরক্ষণ',
+      'stash.new': 'নতুন স্ট্যাশ',
+      'stash.namePlaceholder': 'স্ট্যাশের নাম',
+      'stash.defaultName': 'পছন্দের',
+      'library.streak': 'স্ট্রিক',
+      'library.currentStreak': 'বর্তমান',
+      'library.bestStreak': 'সেরা',
+      'library.days': '{n} দিন',
+      'library.review': 'রিভিউ তালিকা',
+      'library.dueNow': '{n}টি বাকি',
+      'library.startReview': 'রিভিউ শুরু করুন',
+      'library.nothingDue': 'আজকের সব রিভিউ শেষ।',
+      'library.stashes': 'স্ট্যাশসমূহ',
+      'review.again': 'আবার',
+      'review.hard': 'কঠিন',
+      'review.good': 'ভালো',
+      'review.easy': 'সহজ',
+      'review.done': 'রিভিউ সেশন সম্পন্ন!',
+      'limit.title': 'আজকের পড়া শেষ',
+      'limit.desc': 'আপনার দৈনিক পড়ার সময়সীমা পূর্ণ হয়েছে। সচেতনভাবে পড়ার জন্য অভিনন্দন।',
+      'limit.override': '+৫ মিনিট',
+      'limit.overrideUsed': 'আজকের +৫ মিনিট বোনাস ব্যবহৃত হয়েছে। মধ্যরাতে রিসেট হবে।'
+    }
+  };
+
+  function t(key, fallback, vars) {
+    const lang = Ember.state.lang || 'en';
+    let str = (DICT[lang] && DICT[lang][key]) || (DICT.en && DICT.en[key]) || fallback || key;
+    if (vars && typeof vars === 'object') {
+      str = str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : `{${k}}`));
+    }
+    return str;
+  }
+
+  function applyDom(root = document) {
+    Ember.$$('[data-i18n]', root).forEach((el) => {
+      el.textContent = t(el.dataset.i18n, el.textContent);
+    });
+    Ember.$$('[data-i18n-placeholder]', root).forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder, el.placeholder);
+    });
+    Ember.$$('[data-i18n-aria]', root).forEach((el) => {
+      el.setAttribute('aria-label', t(el.dataset.i18nAria, el.getAttribute('aria-label') || ''));
+    });
+  }
+
+  async function setLang(lang, { persist = true } = {}) {
+    if (!Ember.CONST.LANGUAGES.includes(lang)) lang = 'en';
+    Ember.state.lang = lang;
+    Ember.state.settings.language = lang;
+    document.documentElement.lang = lang;
+    const pill = Ember.$('#lang-pill-label');
+    if (pill) pill.textContent = lang === 'bn' ? 'বাংলা' : 'EN';
+    applyDom(document);
+    if (persist && Ember.db) {
+      try { await Ember.db.put('settings', { key: 'language', value: lang }); } catch (e) { console.error(e); }
+    }
+    Ember.emit('lang:change', lang);
+  }
+
+  function extend(lang, entries) {
+    if (!DICT[lang]) DICT[lang] = {};
+    Object.assign(DICT[lang], entries);
+  }
+
+  Ember.i18n = {
+    t,
+    applyDom,
+    setLang,
+    extend,
+    toggle: () => setLang(Ember.state.lang === 'en' ? 'bn' : 'en')
+  };
+
+  Ember.registerModule('i18n', async () => {
+    let saved = 'en';
+    try {
+      const rec = Ember.db ? await Ember.db.get('settings', 'language') : null;
+      if (rec && Ember.CONST.LANGUAGES.includes(rec.value)) saved = rec.value;
+    } catch (e) { console.error(e); }
+    await setLang(saved, { persist: false });
+
+    const btn = Ember.$('#btn-lang-toggle');
+    if (btn) btn.addEventListener('click', () => Ember.i18n.toggle());
+    Ember.on('route:change', () => applyDom(Ember.$('#app-main')));
+    Ember.on('db:imported', async () => {
+      const rec = await Ember.db.get('settings', 'language');
+      if (rec && rec.value) setLang(rec.value, { persist: false });
+    });
+  }, 15);
+})();
+// --- END 013 ---
+    // --- BEGIN 016 ---
+(() => {
+  'use strict';
+
+  let viewEl = null;
+
+  async function loadAll() {
+    const merged = { ...Ember.CONST.DEFAULT_SETTINGS };
+    try {
+      const rows = await Ember.db.getAll('settings');
+      for (const row of rows) {
+        if (row && row.key) merged[row.key] = row.value;
+      }
+    } catch (err) {
+      console.error('[Settings:load]', err);
+    }
+    Ember.state.settings = merged;
+    return merged;
+  }
+
+  async function set(key, value) {
+    Ember.state.settings[key] = value;
+    try {
+      await Ember.db.put('settings', { key, value });
+    } catch (err) {
+      console.error('[Settings:set]', err);
+    }
+    Ember.emit('settings:change', { key, value });
+  }
+
+  function formatLimitOptions(selectEl) {
+    if (!selectEl) return;
+    for (const opt of selectEl.options) {
+      const n = Number(opt.value);
+      opt.textContent = n === 0
+        ? Ember.t('settings.limitOff', 'Off')
+        : Ember.t('settings.minutes', '{n} min', { n });
+    }
+  }
+
+  function renderExtraSections() {
+    if (!viewEl) return;
+    const host = Ember.$('#settings-extra-sections', viewEl);
+    if (!host) return;
+    host.innerHTML = '';
+    for (const sec of Ember.settingSections) {
+      const card = document.createElement('section');
+      card.className = 'settings-card';
+      card.dataset.sectionId = sec.id || '';
+      if (sec.titleKey || sec.title) {
+        const h = document.createElement('h2');
+        h.className = 'settings-card-title';
+        h.textContent = Ember.t(sec.titleKey || '', sec.title || '');
+        card.appendChild(h);
+      }
+      if (typeof sec.render === 'function') {
+        try { sec.render(card); } catch (err) { console.error(`[Settings:sec:${sec.id}]`, err); }
+      }
+      host.appendChild(card);
+    }
+  }
+
+  function syncControls() {
+    if (!viewEl) return;
+    const lang = Ember.state.lang || 'en';
+    Ember.$$('[data-set-lang]', viewEl).forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.setLang === lang);
+    });
+
+    const limitEl = Ember.$('#set-daily-limit', viewEl);
+    if (limitEl) {
+      formatLimitOptions(limitEl);
+      limitEl.value = String(Ember.state.settings.dailyLimitMin || 0);
+    }
+
+    const verEl = Ember.$('#settings-version', viewEl);
+    if (verEl) verEl.textContent = `${Ember.CONST.APP_NAME} v${Ember.CONST.VERSION}`;
+    Ember.i18n.applyDom(viewEl);
+  }
+
+  function mountView(el) {
+    viewEl = el;
+    Ember.$$('[data-set-lang]', el).forEach((btn) => {
+      btn.addEventListener('click', () => Ember.i18n.setLang(btn.dataset.setLang));
+    });
+
+    const limitEl = Ember.$('#set-daily-limit', el);
+    if (limitEl) {
+      limitEl.addEventListener('change', async () => {
+        const mins = Math.max(0, Number(limitEl.value) || 0);
+        await set('dailyLimitMin', mins);
+        const msg = mins === 0
+          ? Ember.t('settings.limitOff', 'Off')
+          : Ember.t('settings.minutes', '{n} min', { n: mins });
+        if (Ember.ui) Ember.ui.toast(`${Ember.t('settings.dailyLimit', 'Daily time limit')}: ${msg}`);
+      });
+    }
+
+    renderExtraSections();
+    syncControls();
+  }
+
+  Ember.settings = {
+    loadAll,
+    get: (key) => Ember.state.settings[key],
+    set,
+    getAll: () => ({ ...Ember.state.settings }),
+    refresh: () => { renderExtraSections(); syncControls(); }
+  };
+
+  Ember.registerView('settings', {
+    isTab: false,
+    templateId: 'tpl-settings',
+    titleKey: 'nav.settings',
+    titleFallback: 'Settings',
+    mount: mountView,
+    onEnter: () => { renderExtraSections(); syncControls(); }
+  });
+
+  Ember.registerModule('settings', async () => {
+    await loadAll();
+    Ember.on('lang:change', () => { renderExtraSections(); syncControls(); });
+    Ember.on('settings:sections-changed', renderExtraSections);
+    Ember.on('db:imported', async () => { await loadAll(); renderExtraSections(); syncControls(); });
+  }, 18);
+})();
+// --- END 016 ---
+    // --- BEGIN 019 ---
+(() => {
+  'use strict';
+
+  let catalogCache = null;
+  const contentCache = new Map();
+
+  function normalizeBookMeta(raw) {
+    return {
+      id: String(raw.id || ''),
+      title: raw.title || '',
+      titleBn: raw.titleBn || raw.title_bn || '',
+      author: raw.author || '',
+      authorBn: raw.authorBn || raw.author_bn || '',
+      languages: Array.isArray(raw.languages) && raw.languages.length ? raw.languages : ['en'],
+      chapterCount: Number(raw.chapterCount || raw.chapters || 0),
+      publicDomain: !!raw.publicDomain
+    };
+  }
+
+  function normalizeChapters(data, bookId, lang) {
+    if (!data) return [];
+    let rawCh = data.chapters;
+    if (rawCh && !Array.isArray(rawCh) && typeof rawCh === 'object') {
+      rawCh = rawCh[lang] || rawCh.en || Object.values(rawCh)[0] || [];
+    }
+    if (Array.isArray(rawCh)) {
+      return rawCh.map((ch, idx) => {
+        const cards = (Array.isArray(ch.cards) ? ch.cards : Array.isArray(ch) ? ch : [])
+          .filter(c => !c.language || !lang || c.language === lang || rawCh.every(x => !(x.cards || []).some(k => k.language === lang)))
+          .map((c, ci) => ({
+            ...c,
+            id: c.id || `${bookId}_ch${idx}_c${ci}`,
+            type: c.type || 'idea',
+            language: c.language || lang || 'en',
+            bookId,
+            chapterIndex: ch.index != null ? Number(ch.index) : idx
+          }));
+        return { index: ch.index != null ? Number(ch.index) : idx, title: ch.title || '', cards };
+      }).filter(ch => ch.cards.length > 0);
+    }
+    if (Array.isArray(data.cards || data)) {
+      const list = Array.isArray(data) ? data : data.cards;
+      const byIdx = new Map();
+      for (const c of list) {
+        const idx = Number(c.chapterIndex || 0);
+        if (!byIdx.has(idx)) byIdx.set(idx, []);
+        byIdx.get(idx).push({ ...c, bookId, chapterIndex: idx, type: c.type || 'idea' });
+      }
+      return Array.from(byIdx.entries()).sort((a, b) => a[0] - b[0])
+        .map(([index, cards]) => ({ index, title: '', cards }));
+    }
+    return [];
+  }
+
+  async function fetchJsonSafe(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function fetchIndex(force = false) {
+    if (catalogCache && !force) return { items: catalogCache, source: 'memory' };
+    const data = await fetchJsonSafe('books/index.json');
+    const rawList = Array.isArray(data) ? data : (data && Array.isArray(data.books) ? data.books : null);
+    if (rawList) {
+      catalogCache = rawList.map(normalizeBookMeta).filter(b => b.id);
+      return { items: catalogCache, source: 'network' };
+    }
+    const local = await Ember.db.getAll('books');
+    return { items: local.map(normalizeBookMeta), source: 'cache', missing: !local.length };
+  }
+
+  async function fetchBookContent(bookId, lang = Ember.state.lang || 'en') {
+    const key = `${bookId}:${lang}`;
+    if (contentCache.has(key)) return contentCache.get(key);
+
+    let data = await fetchJsonSafe(`books/${encodeURIComponent(bookId)}-${encodeURIComponent(lang)}.json`);
+    if (!data) data = await fetchJsonSafe(`books/${encodeURIComponent(bookId)}.json`);
+
+    let chapters = normalizeChapters(data, bookId, lang);
+    if (chapters.length) {
+      const allCards = chapters.flatMap(ch => ch.cards);
+      try { await Ember.db.putMany('cards', allCards); } catch (e) { console.error(e); }
+      contentCache.set(key, chapters);
+      return chapters;
+    }
+
+    const cached = await Ember.db.getByIndex('cards', 'byBook', bookId);
+    const filtered = cached.filter(c => !c.language || c.language === lang);
+    const useCards = filtered.length ? filtered : cached;
+    chapters = normalizeChapters(useCards, bookId, lang);
+    if (chapters.length) contentCache.set(key, chapters);
+    return chapters;
+  }
+
+  async function getUserBooks() {
+    return Ember.db.getAll('books');
+  }
+
+  async function getActiveBook() {
+    const all = await getUserBooks();
+    return all.find(b => b.status === 'reading') || all.find(b => b.status === 'queued') || null;
+  }
+
+  async function addToQueue(meta) {
+    const existing = await Ember.db.get('books', meta.id);
+    if (existing) return existing;
+    const all = await getUserBooks();
+    const hasActive = all.some(b => b.status === 'reading');
+    const rec = {
+      ...normalizeBookMeta(meta),
+      status: hasActive ? 'queued' : 'reading',
+      currentChapter: 0,
+      completedChapters: []
+    };
+    await Ember.db.put('books', rec);
+    Ember.emit('books:change', rec);
+    return rec;
+  }
+
+  async function setActiveBook(bookId) {
+    const all = await getUserBooks();
+    for (const b of all) {
+      if (b.id === bookId) {
+        b.status = 'reading';
+        await Ember.db.put('books', b);
+      } else if (b.status === 'reading') {
+        b.status = 'queued';
+        await Ember.db.put('books', b);
+      }
+    }
+    Ember.emit('books:change', { activeId: bookId });
+  }
+
+  async function removeFromQueue(bookId) {
+    await Ember.db.delete('books', bookId);
+    Ember.emit('books:change', { removedId: bookId });
+  }
+
+  async function completeChapter(bookId, chapterIndex) {
+    const book = await Ember.db.get('books', bookId);
+    if (!book) return null;
+    const done = new Set(Array.isArray(book.completedChapters) ? book.completedChapters : []);
+    done.add(Number(chapterIndex));
+    book.completedChapters = Array.from(done).sort((a, b) => a - b);
+    const total = Math.max(book.chapterCount || 0, book.completedChapters.length);
+    const nextIdx = Number(chapterIndex) + 1;
+    if (total > 0 && nextIdx >= total) {
+      book.status = 'completed';
+      book.currentChapter = total - 1;
+    } else {
+      book.currentChapter = nextIdx;
+    }
+    await Ember.db.put('books', book);
+    Ember.emit('chapter:completed', { bookId, chapterIndex, book });
+    Ember.emit('books:change', book);
+    return book;
+  }
+
+  Ember.books = {
+    fetchIndex, fetchBookContent, getUserBooks, getActiveBook,
+    addToQueue, setActiveBook, removeFromQueue, completeChapter
+  };
+})();
+// --- END 019 ---
+    // --- BEGIN 020 ---
+(() => {
+  'use strict';
+
+  let viewEl = null;
+  let activeSub = 'reader';
+  let catalogItems = [];
+
+  function bookTitle(b) {
+    return (Ember.state.lang === 'bn' && b.titleBn) ? b.titleBn : (b.title || b.id);
+  }
+  function bookAuthor(b) {
+    return (Ember.state.lang === 'bn' && b.authorBn) ? b.authorBn : (b.author || '');
+  }
+
+  function switchSubTab(name) {
+    if (!viewEl) return;
+    activeSub = name;
+    Ember.$$('[data-today-tab]', viewEl).forEach((btn) => {
+      const on = btn.dataset.todayTab === name;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Ember.$$('[data-today-panel]', viewEl).forEach((p) => {
+      p.hidden = p.dataset.todayPanel !== name;
+    });
+    if (name === 'queue') renderQueue();
+    if (name === 'catalog') renderCatalog();
+    Ember.emit('today:subtab', name);
+  }
+
+  async function renderQueue() {
+    if (!viewEl) return;
+    const host = Ember.$('#queue-list', viewEl);
+    if (!host) return;
+    const books = await Ember.books.getUserBooks();
+    const order = { reading: 0, queued: 1, completed: 2 };
+    books.sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+
+    host.innerHTML = '';
+    if (!books.length) {
+      host.innerHTML = `<div class="empty-box"><p>${Ember.esc(Ember.t('today.emptyQueue', 'Your reading queue is empty.'))}</p><button class="btn btn-primary" type="button" data-go-catalog>${Ember.esc(Ember.t('today.catalog', 'Browse Books'))}</button></div>`;
+      const btn = Ember.$('[data-go-catalog]', host);
+      if (btn) btn.addEventListener('click', () => switchSubTab('catalog'));
+      return;
+    }
+
+    for (const b of books) {
+      const doneCount = Array.isArray(b.completedChapters) ? b.completedChapters.length : 0;
+      const total = b.chapterCount || doneCount;
+      const statusLabel = b.status === 'reading'
+        ? Ember.t('today.reading', 'Reading')
+        : b.status === 'completed'
+        ? Ember.t('today.completed', 'Completed')
+        : Ember.t('today.queued', 'Queued');
+
+      const card = document.createElement('article');
+      card.className = `book-item${b.status === 'reading' ? ' is-active-book' : ''}`;
+      card.innerHTML = `
+        <div>
+          <h3 class="book-title">${Ember.esc(bookTitle(b))}</h3>
+          <div class="book-author">${Ember.esc(bookAuthor(b))}</div>
+        </div>
+        <div class="book-meta-row">
+          <span class="ember-pill${b.status === 'reading' ? ' ember-pill-accent' : ''}">${Ember.esc(statusLabel)}</span>
+          <span class="ember-pill">${doneCount}/${total} ${Ember.esc(Ember.t('today.chaptersUnit', 'ch'))}</span>
+          ${(b.languages || []).map(l => `<span class="ember-pill">${Ember.esc(l.toUpperCase())}</span>`).join('')}
+        </div>
+        <div class="book-item-actions">
+          <button class="btn btn-primary" type="button" data-act="read">${Ember.esc(Ember.t('today.startReading', 'Read chapter'))}</button>
+          <button class="btn btn-secondary" type="button" data-act="remove" aria-label="${Ember.esc(Ember.t('ui.delete', 'Delete'))}">${Ember.icon('trash')}</button>
+        </div>`;
+      Ember.$('[data-act="read"]', card).addEventListener('click', async () => {
+        await Ember.books.setActiveBook(b.id);
+        switchSubTab('reader');
+      });
+      Ember.$('[data-act="remove"]', card).addEventListener('click', async () => {
+        const ok = await Ember.ui.confirm({
+          title: Ember.t('today.removeBook', 'Remove book?'),
+          message: Ember.t('today.removeBookConfirm', 'Remove this book and its chapter progress from your queue?'),
+          okText: Ember.t('ui.delete', 'Delete'),
+          danger: true
+        });
+        if (ok) await Ember.books.removeFromQueue(b.id);
+      });
+      host.appendChild(card);
+    }
+  }
+
+  async function renderCatalog(force = false) {
+    if (!viewEl) return;
+    const host = Ember.$('#catalog-list', viewEl);
+    if (!host) return;
+    if (!catalogItems.length || force) {
+      host.innerHTML = `<div class="empty-box">${Ember.esc(Ember.t('ui.loading', 'Loading...'))}</div>`;
+      const res = await Ember.books.fetchIndex(force);
+      catalogItems = res.items || [];
+    }
+
+    const q = (Ember.$('#catalog-search', viewEl)?.value || '').trim().toLowerCase();
+    const filtered = q
+      ? catalogItems.filter(b => `${b.title} ${b.titleBn} ${b.author} ${b.authorBn}`.toLowerCase().includes(q))
+      : catalogItems;
+
+    const userBooks = await Ember.books.getUserBooks();
+    const userIds = new Set(userBooks.map(b => b.id));
+
+    host.innerHTML = '';
+    if (!filtered.length) {
+      host.innerHTML = `<div class="empty-box"><p>${Ember.esc(Ember.t('today.noCatalog', 'No books found. Add books/index.json to your repo to browse books.'))}</p></div>`;
+      return;
+    }
+
+    for (const b of filtered) {
+      const inQ = userIds.has(b.id);
+      const card = document.createElement('article');
+      card.className = 'book-item';
+      card.innerHTML = `
+        <div>
+          <h3 class="book-title">${Ember.esc(bookTitle(b))}</h3>
+          <div class="book-author">${Ember.esc(bookAuthor(b))}</div>
+        </div>
+        <div class="book-meta-row">
+          <span class="ember-pill">${b.chapterCount || 0} ${Ember.esc(Ember.t('today.chaptersUnit', 'ch'))}</span>
+          ${(b.languages || []).map(l => `<span class="ember-pill">${Ember.esc(l.toUpperCase())}</span>`).join('')}
+        </div>
+        <div class="book-item-actions">
+          <button class="btn ${inQ ? 'btn-secondary' : 'btn-primary'}" type="button" data-act="queue">
+            ${Ember.icon(inQ ? 'check' : 'plus')}
+            <span>${Ember.esc(inQ ? Ember.t('today.inQueue', 'In queue') : Ember.t('today.addToQueue', 'Add to queue'))}</span>
+          </button>
+        </div>`;
+      Ember.$('[data-act="queue"]', card).addEventListener('click', async () => {
+        if (inQ) {
+          await Ember.books.setActiveBook(b.id);
+          switchSubTab('reader');
+        } else {
+          await Ember.books.addToQueue(b);
+          Ember.ui.toast(Ember.t('today.addedToQueue', 'Added to My Queue'));
+          renderCatalog();
+        }
+      });
+      host.appendChild(card);
+    }
+  }
+
+  function mountToday(el) {
+    viewEl = el;
+    Ember.$$('[data-today-tab]', el).forEach((btn) => {
+      btn.addEventListener('click', () => switchSubTab(btn.dataset.todayTab));
+    });
+    const search = Ember.$('#catalog-search', el);
+    if (search) search.addEventListener('input', () => renderCatalog(false));
+    Ember.emit('today:mounted', el);
+  }
+
+  Ember.today = {
+    switchSubTab,
+    getViewEl: () => viewEl,
+    getActiveSubTab: () => activeSub,
+    refreshQueue: renderQueue,
+    refreshCatalog: renderCatalog,
+    bookTitle,
+    bookAuthor
+  };
+
+  Ember.registerView('today', {
+    isTab: true,
+    templateId: 'tpl-today',
+    mount: mountToday,
+    onEnter: () => {
+      if (activeSub === 'queue') renderQueue();
+      if (activeSub === 'catalog') renderCatalog();
+      Ember.emit('today:enter', viewEl);
+    }
+  });
+
+  Ember.registerModule('today-books', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'today.searchBooks': 'Search books...',
+        'today.emptyQueue': 'Your reading queue is empty.',
+        'today.noCatalog': 'No books found yet. Add books/index.json to your repo.',
+        'today.removeBook': 'Remove book?',
+        'today.removeBookConfirm': 'Remove this book and its chapter progress from your queue?',
+        'today.reading': 'Reading',
+        'today.queued': 'Queued',
+        'today.chaptersUnit': 'ch',
+        'today.addedToQueue': 'Added to My Queue'
+      });
+      Ember.i18n.extend('bn', {
+        'today.searchBooks': 'বই খুঁজুন...',
+        'today.emptyQueue': 'আপনার পড়ার তালিকা এখনো খালি।',
+        'today.noCatalog': 'কোনো বই পাওয়া যায়নি। রিপোতে books/index.json যোগ করুন।',
+        'today.removeBook': 'বই সরাবেন?',
+        'today.removeBookConfirm': 'আপনার তালিকা থেকে এই বই ও অগ্রগতি মুছে ফেলবেন?',
+        'today.reading': 'পড়ছেন',
+        'today.queued': 'তালিকায়',
+        'today.chaptersUnit': 'অধ্যায়',
+        'today.addedToQueue': 'তালিকায় যোগ হয়েছে'
+      });
+    }
+    Ember.on('books:change', () => {
+      if (activeSub === 'queue') renderQueue();
+      if (activeSub === 'catalog') renderCatalog();
+    });
+    Ember.on('lang:change', () => {
+      if (activeSub === 'queue') renderQueue();
+      if (activeSub === 'catalog') renderCatalog();
+    });
+  }, 40);
+})();
+// --- END 020 ---
+    // --- BEGIN 021 ---
+(() => {
+  'use strict';
+
+  let boundEl = null;
+  let activeBook = null;
+  let activeChapters = [];
+  let chapterIdx = 0;
+  let cardIdx = 0;
+  let loadSeq = 0;
+
+  function showEmpty(msg, actionLabel, onAction) {
+    if (!boundEl) return;
+    Ember.$('#reader-header', boundEl).hidden = true;
+    Ember.$('#reader-stage', boundEl).hidden = true;
+    const box = Ember.$('#reader-empty', boundEl);
+    box.hidden = false;
+    box.innerHTML = `<p>${Ember.esc(msg)}</p>${actionLabel ? `<button class="btn btn-primary" type="button" data-empty-act>${Ember.esc(actionLabel)}</button>` : ''}`;
+    const btn = Ember.$('[data-empty-act]', box);
+    if (btn && typeof onAction === 'function') btn.addEventListener('click', onAction);
+  }
+
+  function renderCurrentCard() {
+    if (!boundEl || !activeBook || !activeChapters.length) return;
+    const ch = activeChapters[chapterIdx];
+    const cards = ch ? ch.cards : [];
+    if (!cards.length) return;
+
+    cardIdx = Math.max(0, Math.min(cardIdx, cards.length - 1));
+    const card = cards[cardIdx];
+
+    Ember.$('#reader-empty', boundEl).hidden = true;
+    Ember.$('#reader-header', boundEl).hidden = false;
+    Ember.$('#reader-stage', boundEl).hidden = false;
+
+    Ember.$('#reader-book-title', boundEl).textContent = Ember.today.bookTitle(activeBook);
+    const totalCh = Math.max(activeBook.chapterCount || 0, activeChapters.length);
+    const chLabel = Ember.t('today.chapterLabel', 'Chapter {n} of {total}', { n: chapterIdx + 1, total: totalCh });
+    Ember.$('#reader-chapter-meta', boundEl).textContent = ch.title ? `${chLabel} · ${ch.title}` : chLabel;
+    Ember.$('#reader-card-counter', boundEl).textContent = `${cardIdx + 1} / ${cards.length}`;
+    Ember.$('#reader-progress-fill', boundEl).style.width = `${Math.round(((cardIdx + 1) / cards.length) * 100)}%`;
+
+    const slot = Ember.$('#reader-card-slot', boundEl);
+    slot.style.transform = '';
+    slot.style.opacity = '';
+    slot.innerHTML = '';
+
+    const savedRec = Ember.stash && Ember.stash.getSavedSync ? Ember.stash.getSavedSync(card.id) : null;
+    const cardEl = Ember.card.render(card, { myWords: savedRec ? savedRec.myWords : '' });
+    slot.appendChild(cardEl);
+
+    const isLast = cardIdx >= cards.length - 1;
+    Ember.$('#reader-prev', boundEl).disabled = cardIdx <= 0;
+    Ember.$('#reader-next', boundEl).disabled = isLast;
+    Ember.$('#reader-complete-btn', boundEl).hidden = !isLast;
+    Ember.emit('reader:card-shown', { card, book: activeBook, chapterIdx, cardIdx });
+  }
+
+  function stepCard(delta) {
+    const ch = activeChapters[chapterIdx];
+    if (!ch || !ch.cards.length) return;
+    const next = cardIdx + delta;
+    if (next < 0 || next >= ch.cards.length) return;
+    cardIdx = next;
+    renderCurrentCard();
+  }
+
+  async function loadReader(resetCard = false) {
+    if (!boundEl) return;
+    const seq = ++loadSeq;
+    const book = await Ember.books.getActiveBook();
+    if (seq !== loadSeq) return;
+
+    if (!book) {
+      activeBook = null;
+      activeChapters = [];
+      showEmpty(
+        Ember.t('today.noActiveBook', 'Pick a book to start your daily chapter.'),
+        Ember.t('today.catalog', 'Browse Books'),
+        () => Ember.today.switchSubTab('catalog')
+      );
+      return;
+    }
+
+    const sameBook = activeBook && activeBook.id === book.id;
+    activeBook = book;
+    showEmpty(Ember.t('ui.loading', 'Loading...'));
+    const chapters = await Ember.books.fetchBookContent(book.id, Ember.state.lang);
+    if (seq !== loadSeq) return;
+
+    if (!chapters.length) {
+      activeChapters = [];
+      showEmpty(
+        Ember.t('today.chapterMissing', 'Chapter content is not available yet for this book.'),
+        Ember.t('today.myQueue', 'My Queue'),
+        () => Ember.today.switchSubTab('queue')
+      );
+      return;
+    }
+
+    activeChapters = chapters;
+    const targetCh = Math.max(0, Math.min(book.currentChapter || 0, chapters.length - 1));
+    if (!sameBook || resetCard || chapterIdx !== targetCh) {
+      chapterIdx = targetCh;
+      cardIdx = 0;
+    }
+    renderCurrentCard();
+  }
+
+  function attachSwipe(slot) {
+    let startX = 0, startY = 0, dx = 0, tracking = false, lockedH = false;
+    slot.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      dx = 0;
+      tracking = true;
+      lockedH = false;
+    }, { passive: true });
+
+    slot.addEventListener('touchmove', (e) => {
+      if (!tracking) return;
+      const curX = e.touches[0].clientX - startX;
+      const curY = e.touches[0].clientY - startY;
+      if (!lockedH) {
+        if (Math.abs(curY) > Math.abs(curX) && Math.abs(curY) > 10) { tracking = false; return; }
+        if (Math.abs(curX) > 12) { lockedH = true; slot.classList.add('is-swiping'); }
+      }
+      if (lockedH) {
+        dx = curX;
+        slot.style.transform = `translateX(${dx}px) rotate(${(dx * 0.02).toFixed(2)}deg)`;
+        slot.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 360));
+      }
+    }, { passive: true });
+
+    const finish = () => {
+      if (!tracking) return;
+      tracking = false;
+      slot.classList.remove('is-swiping');
+      if (lockedH && dx < -64) stepCard(1);
+      else if (lockedH && dx > 64) stepCard(-1);
+      else { slot.style.transform = ''; slot.style.opacity = ''; }
+    };
+    slot.addEventListener('touchend', finish, { passive: true });
+    slot.addEventListener('touchcancel', finish, { passive: true });
+  }
+
+  function bindReader(el) {
+    if (!el || boundEl === el) return;
+    boundEl = el;
+    Ember.$('#reader-prev', el).addEventListener('click', () => stepCard(-1));
+    Ember.$('#reader-next', el).addEventListener('click', () => stepCard(1));
+    Ember.$('#reader-complete-btn', el).addEventListener('click', async () => {
+      if (!activeBook || !activeChapters[chapterIdx]) return;
+      await Ember.books.completeChapter(activeBook.id, activeChapters[chapterIdx].index);
+      Ember.ui.toast(Ember.t('today.chapterDone', 'Chapter complete! Streak updated.'));
+      loadReader(true);
+    });
+    attachSwipe(Ember.$('#reader-card-slot', el));
+    loadReader(true);
+  }
+
+  Ember.reader = {
+    refresh: () => loadReader(false),
+    renderCurrentCard,
+    next: () => stepCard(1),
+    prev: () => stepCard(-1),
+    getCurrentCard: () => (activeChapters[chapterIdx] ? activeChapters[chapterIdx].cards[cardIdx] || null : null)
+  };
+
+  Ember.registerModule('today-reader', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', { 'today.chapterMissing': 'Chapter content is not available yet for this book.' });
+      Ember.i18n.extend('bn', { 'today.chapterMissing': 'এই বইয়ের অধ্যায়ের কনটেন্ট এখনো পাওয়া যায়নি।' });
+    }
+    Ember.on('today:mounted', bindReader);
+    Ember.on('today:enter', () => { if (Ember.today.getActiveSubTab() === 'reader') loadReader(false); });
+    Ember.on('today:subtab', (tab) => { if (tab === 'reader') loadReader(false); });
+    Ember.on('books:change', () => { if (Ember.today.getActiveSubTab() === 'reader') loadReader(false); });
+    Ember.on('lang:change', () => { if (Ember.today.getActiveSubTab() === 'reader') loadReader(false); });
+    Ember.on('saved:change', renderCurrentCard);
+    const existing = Ember.today && Ember.today.getViewEl();
+    if (existing) bindReader(existing);
+  }, 45);
+})();
+// --- END 021 ---
+    // --- BEGIN 023 ---
+(() => {
+  'use strict';
+
+  const COLORS = ['amber', 'teal', 'blue', 'rose', 'emerald', 'violet', 'slate'];
+  const savedMap = new Map();
+  const noteCountMap = new Map();
+
+  function makeSnapshot(card) {
+    if (!card) return null;
+    return {
+      id: card.id,
+      type: card.type || 'idea',
+      topic: card.topic || '',
+      tags: Array.isArray(card.tags) ? card.tags.slice(0, 8) : [],
+      language: card.language || 'en',
+      title: card.title || '',
+      body: card.body || '',
+      source: card.source || null,
+      image: card.image || null,
+      bookId: card.bookId || null,
+      chapterIndex: card.chapterIndex ?? null,
+      createdAt: card.createdAt || null
+    };
+  }
+
+  async function ensureDefaultStash() {
+    const all = await Ember.db.getAll('stashes');
+    if (!all.length) {
+      await Ember.db.put('stashes', { id: 'default', name: 'Favorites', colorKey: 'amber' });
+    }
+  }
+
+  async function loadCache() {
+    await ensureDefaultStash();
+    savedMap.clear();
+    noteCountMap.clear();
+    const saved = await Ember.db.getAll('saved');
+    for (const s of saved) savedMap.set(s.cardId, s);
+    const notes = await Ember.db.getAll('notes');
+    for (const n of notes) {
+      if (!n.cardId) continue;
+      noteCountMap.set(n.cardId, (noteCountMap.get(n.cardId) || 0) + 1);
+    }
+  }
+
+  async function getStashes() {
+    await ensureDefaultStash();
+    return Ember.db.getAll('stashes');
+  }
+
+  async function createStash(name, colorKey = 'amber') {
+    const clean = String(name || '').trim();
+    if (!clean) throw new Error('Stash name required');
+    const rec = {
+      id: Ember.uid('st'),
+      name: clean,
+      colorKey: COLORS.includes(colorKey) ? colorKey : 'amber'
+    };
+    await Ember.db.put('stashes', rec);
+    Ember.emit('stashes:change', rec);
+    return rec;
+  }
+
+  async function renameStash(id, name, colorKey) {
+    const st = await Ember.db.get('stashes', id);
+    if (!st) return null;
+    st.name = String(name || st.name).trim() || st.name;
+    if (COLORS.includes(colorKey)) st.colorKey = colorKey;
+    await Ember.db.put('stashes', st);
+    Ember.emit('stashes:change', st);
+    return st;
+  }
+
+  async function deleteStash(id) {
+    if (id === 'default') return false;
+    await ensureDefaultStash();
+    const items = await Ember.db.getByIndex('saved', 'byStash', id);
+    for (const item of items) {
+      item.stashId = 'default';
+      await Ember.db.put('saved', item);
+      savedMap.set(item.cardId, item);
+    }
+    await Ember.db.delete('stashes', id);
+    Ember.emit('stashes:change', { deletedId: id });
+    Ember.emit('saved:change');
+    return true;
+  }
+
+  async function saveCard(card, stashId = 'default', myWords) {
+    if (!card || !card.id) return null;
+    const prev = savedMap.get(card.id) || (await Ember.db.get('saved', card.id));
+    const rec = {
+      cardId: card.id,
+      stashId: stashId || (prev && prev.stashId) || 'default',
+      myWords: myWords !== undefined ? String(myWords || '').trim() : (prev ? prev.myWords || '' : ''),
+      savedAt: prev ? prev.savedAt : Date.now(),
+      cardSnapshot: makeSnapshot(card) || (prev ? prev.cardSnapshot : null)
+    };
+    await Ember.db.put('saved', rec);
+    savedMap.set(card.id, rec);
+
+    const existingSrs = await Ember.db.get('srs', card.id);
+    if (!existingSrs) {
+      await Ember.db.put('srs', {
+        cardId: card.id,
+        ease: Ember.CONST.SRS.DEFAULT_EASE,
+        interval: 0,
+        reps: 0,
+        due: Date.now()
+      });
+    }
+    Ember.emit('saved:change', rec);
+    if (!prev) Ember.emit('card:kept', card);
+    return rec;
+  }
+
+  async function unsaveCard(cardId) {
+    await Ember.db.delete('saved', cardId);
+    await Ember.db.delete('srs', cardId);
+    savedMap.delete(cardId);
+    Ember.emit('saved:change', { removedId: cardId });
+  }
+
+  async function setMyWords(card, text) {
+    const prev = savedMap.get(card.id);
+    return saveCard(card, prev ? prev.stashId : 'default', text);
+  }
+
+  async function getNotes(cardId) {
+    const list = await Ember.db.getByIndex('notes', 'byCard', cardId);
+    return list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  }
+
+  async function addNote(card, text) {
+    const clean = String(text || '').trim();
+    if (!clean || !card || !card.id) return null;
+    const rec = {
+      id: Ember.uid('nt'),
+      cardId: card.id,
+      bookId: card.bookId || null,
+      text: clean,
+      updatedAt: Date.now()
+    };
+    await Ember.db.put('notes', rec);
+    noteCountMap.set(card.id, (noteCountMap.get(card.id) || 0) + 1);
+    Ember.emit('notes:change', rec);
+    return rec;
+  }
+
+  async function deleteNote(noteId, cardId) {
+    await Ember.db.delete('notes', noteId);
+    if (cardId) {
+      const next = Math.max(0, (noteCountMap.get(cardId) || 1) - 1);
+      if (next === 0) noteCountMap.delete(cardId);
+      else noteCountMap.set(cardId, next);
+    }
+    Ember.emit('notes:change', { deletedId: noteId, cardId });
+  }
+
+  Ember.stash = {
+    COLORS,
+    loadCache,
+    getStashes,
+    createStash,
+    renameStash,
+    deleteStash,
+    isSaved: (cardId) => savedMap.has(cardId),
+    getSavedSync: (cardId) => savedMap.get(cardId) || null,
+    getAllSaved: () => Array.from(savedMap.values()).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)),
+    getSavedByStash: (stashId) => Array.from(savedMap.values()).filter(s => s.stashId === stashId).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)),
+    saveCard,
+    unsaveCard,
+    setMyWords,
+    getNoteCountSync: (cardId) => noteCountMap.get(cardId) || 0,
+    getNotes,
+    addNote,
+    deleteNote
+  };
+
+  Ember.registerModule('stash-data', async () => {
+    await loadCache();
+    Ember.on('db:imported', loadCache);
+  }, 25);
+})();
+// --- END 023 ---
+    // --- BEGIN 024 ---
+(() => {
+  'use strict';
+
+  async function openSaveSheet(card, onDone) {
+    const stashes = await Ember.stash.getStashes();
+    const saved = Ember.stash.getSavedSync(card.id);
+    let pickedColor = 'amber';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'field-stack';
+
+    const list = document.createElement('div');
+    list.className = 'stash-picker-list';
+    for (const st of stashes) {
+      const selected = saved && saved.stashId === st.id;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `stash-pick-row${selected ? ' is-selected' : ''}`;
+      row.innerHTML = `
+        <span class="stash-pick-left">
+          <span class="stash-dot" data-color="${Ember.esc(st.colorKey || 'amber')}"></span>
+          <span class="stash-pick-name">${Ember.esc(st.id === 'default' && st.name === 'Favorites' ? Ember.t('stash.defaultName', 'Favorites') : st.name)}</span>
+        </span>
+        ${selected ? Ember.icon('check') : ''}`;
+      row.addEventListener('click', async () => {
+        await Ember.stash.saveCard(card, st.id);
+        Ember.ui.closeSheet();
+        Ember.ui.toast(Ember.t('stash.savedTo', 'Saved to {name}', { name: st.name }));
+        if (typeof onDone === 'function') onDone();
+      });
+      list.appendChild(row);
+    }
+    wrap.appendChild(list);
+
+    const createBox = document.createElement('div');
+    createBox.className = 'field-stack';
+    createBox.innerHTML = `
+      <input class="field-input" type="text" maxlength="40" placeholder="${Ember.esc(Ember.t('stash.namePlaceholder', 'Stash name'))}">
+      <div class="color-swatches">${Ember.stash.COLORS.map(c =>
+        `<button class="color-swatch-btn${c === pickedColor ? ' is-active' : ''}" type="button" data-pick-color="${c}" aria-label="${c}"><span class="stash-dot" data-color="${c}"></span></button>`
+      ).join('')}</div>
+      <div class="field-actions">
+        ${saved ? `<button class="btn btn-secondary" type="button" data-unsave>${Ember.esc(Ember.t('stash.unsave', 'Remove'))}</button>` : ''}
+        <button class="btn btn-primary" type="button" data-create>${Ember.icon('plus')}<span>${Ember.esc(Ember.t('stash.new', 'New stash'))}</span></button>
+      </div>`;
+
+    Ember.$$('[data-pick-color]', createBox).forEach((b) => {
+      b.addEventListener('click', () => {
+        pickedColor = b.dataset.pickColor;
+        Ember.$$('[data-pick-color]', createBox).forEach(x => x.classList.toggle('is-active', x === b));
+      });
+    });
+
+    const unsaveBtn = Ember.$('[data-unsave]', createBox);
+    if (unsaveBtn) {
+      unsaveBtn.addEventListener('click', async () => {
+        await Ember.stash.unsaveCard(card.id);
+        Ember.ui.closeSheet();
+        Ember.ui.toast(Ember.t('stash.removed', 'Removed from saved'));
+        if (typeof onDone === 'function') onDone();
+      });
+    }
+
+    Ember.$('[data-create]', createBox).addEventListener('click', async () => {
+      const name = Ember.$('.field-input', createBox).value.trim();
+      if (!name) return;
+      const st = await Ember.stash.createStash(name, pickedColor);
+      await Ember.stash.saveCard(card, st.id);
+      Ember.ui.closeSheet();
+      Ember.ui.toast(Ember.t('stash.savedTo', 'Saved to {name}', { name: st.name }));
+      if (typeof onDone === 'function') onDone();
+    });
+
+    wrap.appendChild(createBox);
+    Ember.ui.openSheet({ title: Ember.t('stash.choose', 'Save to Stash'), content: wrap });
+  }
+
+  function openMyWordsSheet(card, onDone) {
+    const saved = Ember.stash.getSavedSync(card.id);
+    const wrap = document.createElement('div');
+    wrap.className = 'field-stack';
+    wrap.innerHTML = `
+      <p class="field-hint">${Ember.esc(Ember.t('mine.hint', 'Rewrite this idea in your own words to remember it better.'))}</p>
+      <textarea class="field-textarea" placeholder="${Ember.esc(Ember.t('mine.placeholder', 'In my own words...'))}">${Ember.esc(saved ? saved.myWords || '' : '')}</textarea>
+      <div class="field-actions">
+        <button class="btn btn-secondary" type="button" data-cancel>${Ember.esc(Ember.t('ui.cancel', 'Cancel'))}</button>
+        <button class="btn btn-primary" type="button" data-save>${Ember.esc(Ember.t('ui.save', 'Save'))}</button>
+      </div>`;
+
+    Ember.$('[data-cancel]', wrap).addEventListener('click', () => Ember.ui.closeSheet());
+    Ember.$('[data-save]', wrap).addEventListener('click', async () => {
+      const val = Ember.$('textarea', wrap).value.trim();
+      await Ember.stash.setMyWords(card, val);
+      Ember.ui.closeSheet();
+      Ember.ui.toast(Ember.t('mine.saved', 'Saved in your words'));
+      if (typeof onDone === 'function') onDone();
+    });
+
+    Ember.ui.openSheet({ title: Ember.t('card.mine', 'Make it mine'), content: wrap });
+  }
+
+  async function openNotesSheet(card, onDone) {
+    const wrap = document.createElement('div');
+    wrap.className = 'field-stack';
+    const list = document.createElement('div');
+    list.className = 'notes-list';
+
+    async function paintNotes() {
+      const notes = await Ember.stash.getNotes(card.id);
+      list.innerHTML = '';
+      for (const n of notes) {
+        const row = document.createElement('div');
+        row.className = 'note-item';
+        const dt = n.updatedAt ? new Date(n.updatedAt).toLocaleDateString() : '';
+        row.innerHTML = `
+          <div class="note-item-body">${Ember.esc(n.text)}<span class="note-item-date">${Ember.esc(dt)}</span></div>
+          <button class="icon-btn" type="button" aria-label="${Ember.esc(Ember.t('ui.delete', 'Delete'))}">${Ember.icon('trash')}</button>`;
+        Ember.$('button', row).addEventListener('click', async () => {
+          await Ember.stash.deleteNote(n.id, card.id);
+          await paintNotes();
+          if (typeof onDone === 'function') onDone();
+        });
+        list.appendChild(row);
+      }
+    }
+
+    const form = document.createElement('div');
+    form.className = 'field-stack';
+    form.innerHTML = `
+      <textarea class="field-textarea" placeholder="${Ember.esc(Ember.t('notes.placeholder', 'Add a quick note...'))}"></textarea>
+      <div class="field-actions">
+        <button class="btn btn-primary" type="button" data-add>${Ember.esc(Ember.t('notes.add', 'Add note'))}</button>
+      </div>`;
+
+    Ember.$('[data-add]', form).addEventListener('click', async () => {
+      const ta = Ember.$('textarea', form);
+      const val = ta.value.trim();
+      if (!val) return;
+      await Ember.stash.addNote(card, val);
+      ta.value = '';
+      await paintNotes();
+      Ember.ui.toast(Ember.t('notes.saved', 'Note added'));
+      if (typeof onDone === 'function') onDone();
+    });
+
+    wrap.appendChild(list);
+    wrap.appendChild(form);
+    await paintNotes();
+    Ember.ui.openSheet({ title: Ember.t('card.note', 'Note'), content: wrap });
+  }
+
+  Ember.stashUi = { openSaveSheet, openMyWordsSheet, openNotesSheet };
+
+  Ember.registerModule('stash-ui', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'stash.savedTo': 'Saved to {name}',
+        'stash.unsave': 'Remove',
+        'stash.removed': 'Removed from saved',
+        'mine.hint': 'Rewrite this idea in your own words to remember it better.',
+        'mine.placeholder': 'In my own words...',
+        'mine.saved': 'Saved in your words',
+        'notes.placeholder': 'Add a quick note...',
+        'notes.add': 'Add note',
+        'notes.saved': 'Note added'
+      });
+      Ember.i18n.extend('bn', {
+        'stash.savedTo': '{name} স্ট্যাশে সংরক্ষিত হয়েছে',
+        'stash.unsave': 'সরিয়ে ফেলুন',
+        'stash.removed': 'সংরক্ষিত তালিকা থেকে সরানো হয়েছে',
+        'mine.hint': 'ভালোভাবে মনে রাখতে ধারণাটি নিজের ভাষায় লিখুন।',
+        'mine.placeholder': 'আমার নিজের ভাষায়...',
+        'mine.saved': 'আপনার ভাষায় সংরক্ষিত হয়েছে',
+        'notes.placeholder': 'একটি নোট লিখুন...',
+        'notes.add': 'নোট যোগ করুন',
+        'notes.saved': 'নোট যোগ হয়েছে'
+      });
+    }
+
+    Ember.registerCardAction({
+      id: 'save', order: 10, icon: 'bookmark', activeIcon: 'bookmark-fill',
+      isActive: (c) => Ember.stash.isSaved(c.id),
+      label: (c) => Ember.stash.isSaved(c.id) ? Ember.t('card.saved', 'Saved') : Ember.t('card.save', 'Save'),
+      onClick: (c, ctx) => openSaveSheet(c, ctx.refresh)
+    });
+
+    Ember.registerCardAction({
+      id: 'mine', order: 20, icon: 'edit',
+      isActive: (c) => !!(Ember.stash.getSavedSync(c.id)?.myWords),
+      labelKey: 'card.mine', label: 'Make it mine',
+      onClick: (c, ctx) => openMyWordsSheet(c, ctx.refresh)
+    });
+
+    Ember.registerCardAction({
+      id: 'note', order: 30, icon: 'note',
+      isActive: (c) => Ember.stash.getNoteCountSync(c.id) > 0,
+      label: (c) => {
+        const n = Ember.stash.getNoteCountSync(c.id);
+        return n > 0 ? `${Ember.t('card.note', 'Note')} (${n})` : Ember.t('card.note', 'Note');
+      },
+      onClick: (c, ctx) => openNotesSheet(c, ctx.refresh)
+    });
+  }, 42);
+})();
+// --- END 024 ---
+    // --- BEGIN 027 ---
+(() => {
+  'use strict';
+
+  const DAY_MS = 86400000;
+
+  function stepDateKey(dateKey, deltaDays) {
+    const [y, m, d] = dateKey.split('-').map(Number);
+    return Ember.todayKey(new Date(y, m - 1, d + deltaDays));
+  }
+
+  async function markTodayComplete() {
+    const date = Ember.todayKey();
+    const existing = await Ember.db.get('daily', date);
+    const rec = {
+      date,
+      secondsUsed: existing ? Number(existing.secondsUsed || 0) : 0,
+      overrideUsed: existing ? !!existing.overrideUsed : false,
+      streakCounted: true
+    };
+    await Ember.db.put('daily', rec);
+    Ember.emit('streak:change', rec);
+    return rec;
+  }
+
+  async function getStreakStats() {
+    const rows = await Ember.db.getAll('daily');
+    const doneSet = new Set(rows.filter(r => r && r.streakCounted && r.date).map(r => r.date));
+    const sorted = Array.from(doneSet).sort();
+    const today = Ember.todayKey();
+    const yesterday = stepDateKey(today, -1);
+    const countedToday = doneSet.has(today);
+
+    let current = 0;
+    let cursor = countedToday ? today : (doneSet.has(yesterday) ? yesterday : null);
+    while (cursor && doneSet.has(cursor)) {
+      current += 1;
+      cursor = stepDateKey(cursor, -1);
+    }
+
+    let best = 0;
+    let run = 0;
+    let prev = null;
+    for (const dt of sorted) {
+      run = (prev && stepDateKey(prev, 1) === dt) ? run + 1 : 1;
+      if (run > best) best = run;
+      prev = dt;
+    }
+    return { current, best, countedToday, totalDays: doneSet.size };
+  }
+
+  async function getDueItems(now = Date.now()) {
+    const [srsRows, savedRows] = await Promise.all([
+      Ember.db.getAll('srs'),
+      Ember.db.getAll('saved')
+    ]);
+    const savedById = new Map(savedRows.map(s => [s.cardId, s]));
+    const due = [];
+
+    for (const row of srsRows) {
+      if ((row.due || 0) > now) continue;
+      const saved = savedById.get(row.cardId);
+      if (!saved) continue;
+      let card = saved.cardSnapshot || null;
+      if (!card) card = await Ember.db.get('cards', row.cardId);
+      if (!card) continue;
+      due.push({ srs: row, saved, card });
+    }
+    due.sort((a, b) => (a.srs.due || 0) - (b.srs.due || 0));
+    return due;
+  }
+
+  async function rateCard(cardId, rating) {
+    const { MIN_EASE, DEFAULT_EASE, RATINGS } = Ember.CONST.SRS;
+    const now = Date.now();
+    const cur = (await Ember.db.get('srs', cardId)) || {
+      cardId, ease: DEFAULT_EASE, interval: 0, reps: 0, due: now
+    };
+
+    let ease = Number(cur.ease || DEFAULT_EASE);
+    let interval = Number(cur.interval || 0);
+    let reps = Number(cur.reps || 0);
+    let due = now;
+
+    if (rating === RATINGS.AGAIN) {
+      reps = 0;
+      interval = 0;
+      ease = Math.max(MIN_EASE, ease - 0.2);
+      due = now + 10 * 60 * 1000;
+    } else if (rating === RATINGS.HARD) {
+      ease = Math.max(MIN_EASE, ease - 0.15);
+      interval = reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
+      reps += 1;
+      due = now + interval * DAY_MS;
+    } else if (rating === RATINGS.GOOD) {
+      interval = reps === 0 ? 1 : reps === 1 ? 3 : Math.max(1, Math.round(interval * ease));
+      reps += 1;
+      due = now + interval * DAY_MS;
+    } else {
+      ease = Math.min(3.5, ease + 0.15);
+      interval = reps === 0 ? 4 : Math.max(4, Math.round(interval * ease * 1.3));
+      reps += 1;
+      due = now + interval * DAY_MS;
+    }
+
+    const updated = {
+      cardId,
+      ease: Math.round(ease * 100) / 100,
+      interval,
+      reps,
+      due
+    };
+    await Ember.db.put('srs', updated);
+    Ember.emit('srs:change', updated);
+    return updated;
+  }
+
+  Ember.streak = { markTodayComplete, getStats: getStreakStats };
+  Ember.srs = { getDueItems, rateCard };
+
+  Ember.registerModule('streak-srs', () => {
+    Ember.on('chapter:completed', () => markTodayComplete());
+    Ember.on('review:completed', () => markTodayComplete());
+  }, 35);
+})();
+// --- END 027 ---
+    // --- BEGIN 028 ---
+(() => {
+  'use strict';
+
+  let viewEl = null;
+  let selectedStash = 'all';
+
+  function stashLabel(st) {
+    return (st.id === 'default' && st.name === 'Favorites')
+      ? Ember.t('stash.defaultName', 'Favorites')
+      : st.name;
+  }
+
+  async function renderStreak() {
+    if (!viewEl || !Ember.streak) return;
+    const stats = await Ember.streak.getStats();
+    Ember.$('#lib-streak-current', viewEl).textContent = String(stats.current);
+    Ember.$('#lib-streak-best', viewEl).textContent = String(stats.best);
+    Ember.$('#lib-streak-today-status', viewEl).textContent = stats.countedToday
+      ? Ember.t('library.todayDone', 'Counted for today')
+      : Ember.t('library.todayPending', 'Finish a chapter or review today');
+  }
+
+  function openStashForm(existing) {
+    let pickedColor = existing ? (existing.colorKey || 'amber') : 'amber';
+    const wrap = document.createElement('div');
+    wrap.className = 'field-stack';
+    wrap.innerHTML = `
+      <input class="field-input" type="text" maxlength="40" value="${Ember.esc(existing ? existing.name : '')}" placeholder="${Ember.esc(Ember.t('stash.namePlaceholder', 'Stash name'))}">
+      <div class="color-swatches">${Ember.stash.COLORS.map(c =>
+        `<button class="color-swatch-btn${c === pickedColor ? ' is-active' : ''}" type="button" data-c="${c}" aria-label="${c}"><span class="stash-dot" data-color="${c}"></span></button>`
+      ).join('')}</div>
+      <div class="field-actions">
+        <button class="btn btn-secondary" type="button" data-cancel>${Ember.esc(Ember.t('ui.cancel', 'Cancel'))}</button>
+        <button class="btn btn-primary" type="button" data-save>${Ember.esc(Ember.t('ui.save', 'Save'))}</button>
+      </div>`;
+
+    Ember.$$('[data-c]', wrap).forEach((b) => {
+      b.addEventListener('click', () => {
+        pickedColor = b.dataset.c;
+        Ember.$$('[data-c]', wrap).forEach(x => x.classList.toggle('is-active', x === b));
+      });
+    });
+    Ember.$('[data-cancel]', wrap).addEventListener('click', () => Ember.ui.closeSheet());
+    Ember.$('[data-save]', wrap).addEventListener('click', async () => {
+      const name = Ember.$('.field-input', wrap).value.trim();
+      if (!name) return;
+      if (existing) await Ember.stash.renameStash(existing.id, name, pickedColor);
+      else await Ember.stash.createStash(name, pickedColor);
+      Ember.ui.closeSheet();
+      renderStashes();
+    });
+
+    Ember.ui.openSheet({
+      title: existing ? Ember.t('stash.rename', 'Edit stash') : Ember.t('stash.new', 'New stash'),
+      content: wrap
+    });
+  }
+
+  async function renderStashes() {
+    if (!viewEl || !Ember.stash) return;
+    const stashes = await Ember.stash.getStashes();
+    const allSaved = Ember.stash.getAllSaved();
+    if (selectedStash !== 'all' && !stashes.some(s => s.id === selectedStash)) {
+      selectedStash = 'all';
+    }
+
+    const chipsEl = Ember.$('#lib-stash-chips', viewEl);
+    chipsEl.innerHTML = '';
+
+    const makeChip = (id, label, count, colorKey) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `stash-chip${selectedStash === id ? ' is-active' : ''}`;
+      btn.innerHTML = `${colorKey ? `<span class="stash-dot" data-color="${Ember.esc(colorKey)}"></span>` : ''}<span>${Ember.esc(label)}</span><span>(${count})</span>`;
+      btn.addEventListener('click', () => { selectedStash = id; renderStashes(); });
+      return btn;
+    };
+
+    chipsEl.appendChild(makeChip('all', Ember.t('library.allSaved', 'All'), allSaved.length, null));
+    for (const st of stashes) {
+      const cnt = allSaved.filter(s => s.stashId === st.id).length;
+      chipsEl.appendChild(makeChip(st.id, stashLabel(st), cnt, st.colorKey || 'amber'));
+    }
+
+    const toolbar = Ember.$('#lib-stash-toolbar', viewEl);
+    const activeSt = stashes.find(s => s.id === selectedStash);
+    if (activeSt && activeSt.id !== 'default') {
+      toolbar.hidden = false;
+      toolbar.innerHTML = `
+        <button class="btn btn-secondary btn-sm" type="button" data-act="rename">${Ember.icon('edit')}<span>${Ember.esc(Ember.t('stash.rename', 'Edit stash'))}</span></button>
+        <button class="btn btn-secondary btn-sm" type="button" data-act="delete">${Ember.icon('trash')}<span>${Ember.esc(Ember.t('ui.delete', 'Delete'))}</span></button>`;
+      Ember.$('[data-act="rename"]', toolbar).addEventListener('click', () => openStashForm(activeSt));
+      Ember.$('[data-act="delete"]', toolbar).addEventListener('click', async () => {
+        const ok = await Ember.ui.confirm({
+          title: Ember.t('stash.deleteTitle', 'Delete stash?'),
+          message: Ember.t('stash.deleteMsg', 'Saved ideas in this stash will be moved to Favorites.'),
+          okText: Ember.t('ui.delete', 'Delete'),
+          danger: true
+        });
+        if (ok) {
+          await Ember.stash.deleteStash(activeSt.id);
+          selectedStash = 'all';
+          renderStashes();
+        }
+      });
+    } else {
+      toolbar.hidden = true;
+      toolbar.innerHTML = '';
+    }
+
+    const listEl = Ember.$('#lib-saved-list', viewEl);
+    const items = selectedStash === 'all' ? allSaved : allSaved.filter(s => s.stashId === selectedStash);
+    listEl.innerHTML = '';
+    if (!items.length) {
+      listEl.innerHTML = `<div class="empty-box">${Ember.esc(Ember.t('library.emptyStash', 'No saved ideas here yet. Save any card while reading.'))}</div>`;
+      return;
+    }
+
+    for (const rec of items) {
+      const card = rec.cardSnapshot || (await Ember.db.get('cards', rec.cardId));
+      if (!card) continue;
+      listEl.appendChild(Ember.card.render(card, { compact: true, myWords: rec.myWords || '' }));
+    }
+  }
+
+  function refreshAll() {
+    renderStreak();
+    renderStashes();
+  }
+
+  function mountLibrary(el) {
+    viewEl = el;
+    const newBtn = Ember.$('#btn-new-stash', el);
+    if (newBtn) newBtn.addEventListener('click', () => openStashForm(null));
+    Ember.emit('library:mounted', el);
+  }
+
+  Ember.library = {
+    getViewEl: () => viewEl,
+    refresh: refreshAll,
+    refreshStreak: renderStreak,
+    refreshStashes: renderStashes
+  };
+
+  Ember.registerView('library', {
+    isTab: true,
+    templateId: 'tpl-library',
+    mount: mountLibrary,
+    onEnter: () => {
+      refreshAll();
+      Ember.emit('library:enter', viewEl);
+    }
+  });
+
+  Ember.registerModule('library-ui', () => {
+    if (Ember.i18n) {
+      Ember.i18n.extend('en', {
+        'library.todayDone': 'Counted for today',
+        'library.todayPending': 'Finish a chapter or review today',
+        'library.allSaved': 'All',
+        'library.emptyStash': 'No saved ideas here yet. Save any card while reading.',
+        'stash.rename': 'Edit stash',
+        'stash.deleteTitle': 'Delete stash?',
+        'stash.deleteMsg': 'Saved ideas in this stash will be moved to Favorites.'
+      });
+      Ember.i18n.extend('bn', {
+        'library.todayDone': 'আজকের জন্য গণনা হয়েছে',
+        'library.todayPending': 'আজ একটি অধ্যায় বা রিভিউ শেষ করুন',
+        'library.allSaved': 'সব',
+        'library.emptyStash': 'এখনো কোনো আইডিয়া সংরক্ষণ করা হয়নি। পড়ার সময় যেকোনো কার্ড সেভ করুন।',
+        'stash.rename': 'স্ট্যাশ সম্পাদনা',
+        'stash.deleteTitle': 'স্ট্যাশ মুছবেন?',
+        'stash.deleteMsg': 'এই স্ট্যাশের সংরক্ষিত আইডিয়াগুলো পছন্দের তালিকায় চলে যাবে।'
+      });
+    }
+    Ember.on('streak:change', renderStreak);
+    Ember.on('saved:change', renderStashes);
+    Ember.on('stashes:change', renderStashes);
+    Ember.on('lang:change', refreshAll);
+    Ember.on('db:imported', refreshAll);
+  }, 46);
+})();
+// --- END 028 ---
+    // --- BEGIN 029 ---
+(() => {
+  'use strict';
+
+  let boundEl = null;
+  let sessionActive = false;
+  let sessionQueue = [];
+  let sessionIdx = 0;
+
+  async function refreshSummary() {
+    if (!boundEl || !Ember.srs) return;
+    const due = await Ember.srs.getDueItems();
+    const pill = Ember.$('#lib-review-due-pill', boundEl);
+    if (pill) pill.textContent = String(due.length);
+
+    if (sessionActive) return;
+
+    const msgEl = Ember.$('#lib-review-msg', boundEl);
+    const startBtn = Ember.$('#btn-start-review', boundEl);
+    Ember.$('#lib-review-idle', boundEl).hidden = false;
+    Ember.$('#lib-review-session', boundEl).hidden = true;
+    Ember.$('#btn-close-review', boundEl).hidden = true;
+
+    if (due.length > 0) {
+      msgEl.textContent = Ember.t('library.dueNow', '{n} due now', { n: due.length });
+      startBtn.hidden = false;
+    } else {
+      msgEl.textContent = Ember.t('library.nothingDue', 'All caught up for today.');
+      startBtn.hidden = true;
+    }
+  }
+
+  function renderSessionCard() {
+    if (!boundEl || !sessionActive) return;
+    const item = sessionQueue[sessionIdx];
+    if (!item) {
+      finishSession(true);
+      return;
+    }
+    Ember.$('#review-progress', boundEl).textContent = `${sessionIdx + 1} / ${sessionQueue.length}`;
+    const slot = Ember.$('#review-card-slot', boundEl);
+    slot.innerHTML = '';
+    slot.appendChild(Ember.card.render(item.card, {
+      myWords: item.saved ? item.saved.myWords || '' : '',
+      hideActions: true
+    }));
+  }
+
+  async function startSession() {
+    if (!boundEl || !Ember.srs) return;
+    const due = await Ember.srs.getDueItems();
+    if (!due.length) {
+      refreshSummary();
+      return;
+    }
+    sessionQueue = due.slice();
+    sessionIdx = 0;
+    sessionActive = true;
+    Ember.$('#lib-review-idle', boundEl).hidden = true;
+    Ember.$('#lib-review-session', boundEl).hidden = false;
+    Ember.$('#btn-close-review', boundEl).hidden = false;
+    renderSessionCard();
+  }
+
+  async function finishSession(completed) {
+    sessionActive = false;
+    sessionQueue = [];
+    sessionIdx = 0;
+    if (completed) {
+      Ember.emit('review:completed');
+      if (Ember.ui) Ember.ui.toast(Ember.t('review.done', 'Review session complete!'));
+    }
+    await refreshSummary();
+  }
+
+  async function handleRate(rating) {
+    if (!sessionActive) return;
+    const item = sessionQueue[sessionIdx];
+    if (!item) return;
+    await Ember.srs.rateCard(item.card.id, rating);
+    if (rating === Ember.CONST.SRS.RATINGS.AGAIN) {
+      sessionQueue.push(item);
+    }
+    sessionIdx += 1;
+    if (sessionIdx >= sessionQueue.length) {
+      await finishSession(true);
+    } else {
+      renderSessionCard();
+    }
+  }
+
+  function bindReview(el) {
+    if (!el || boundEl === el) return;
+    boundEl = el;
+    Ember.$('#btn-start-review', el).addEventListener('click', startSession);
+    Ember.$('#btn-close-review', el).addEventListener('click', () => finishSession(false));
+    Ember.$$('[data-srs-rate]', el).forEach((btn) => {
+      btn.addEventListener('click', () => handleRate(Number(btn.dataset.srsRate)));
+    });
+    refreshSummary();
+  }
+
+  Ember.reviewUi = { refresh: refreshSummary, start: startSession };
+
+  Ember.registerModule('library-review-ui', () => {
+    Ember.on('library:mounted', bindReview);
+    Ember.on('library:enter', refreshSummary);
+    Ember.on('saved:change', refreshSummary);
+    Ember.on('srs:change', refreshSummary);
+    Ember.on('lang:change', () => {
+      refreshSummary();
+      if (sessionActive) renderSessionCard();
+    });
+    Ember.on('db:imported', refreshSummary);
+    const existing = Ember.library && Ember.library.getViewEl();
+    if (existing) bindReview(existing);
+  }, 48);
+})();
+// --- END 029 ---
+    // === MARKER 032 | V1-S5: Active-Time Tracker (30s idle, midnight reset) & +5 Override Logic | JS | TODO ===
+    // === MARKER 034 | V1-S6: PortalBridge Safe Wrapper & Error Code Fallbacks | JS | TODO ===
+    // === MARKER 035 | V1-S6: DataSync Integration (ember.json), Autosync & dataSyncComplete | JS | TODO ===
+    // === MARKER 036 | V1-S6: Manual JSON Backup Export / Import & Sync Settings UI | JS | TODO ===
+    // === MARKER 037 | V1-S6: Service Worker Registration, Update Banner & Force-Update Listener | JS | TODO ===
+    // === MARKER 039 | V1-S7: Offline Detection, Keyboard/A11y Support & Edge-Case Guards | JS | TODO ===
+    // === MARKER 042 | V2-S1: Feed Content Loader (feed) & Feed Tab Activation | JS | TODO ===
+    // === MARKER 043 | V2-S1: Interest Topic Picker in Settings | JS | TODO ===
+    // === MARKER 044 | V2-S2: Interest Engine Module (Scoring, 0.98 Decay, 20% Adjacent Mix) | JS | TODO ===
+    // === MARKER 045 | V2-S2: Feed Stream Controller (Dwell >8s, Finish, Keep, Skip Tracking) | JS | TODO ===
+    // === MARKER 047 | V2-S3: Quote (Photo + SVG Fallback) & Fact Card Renderers | JS | TODO ===
+    // === MARKER 048 | V2-S3: Story, News & History Card Renderers | JS | TODO ===
+    // === MARKER 049 | V2-S4: Card Share Action (PortalBridge + Web Share + Clipboard Fallback) | JS | TODO ===
+    // === MARKER 051 | V3-S1: Challenge & Reflection Card Renderers & Completion Logic | JS | TODO ===
+    // === MARKER 053 | V3-S2: Library Today Growth Strip Controller | JS | TODO ===
+    // === MARKER 056 | V3-S3: Interest Tuning Controls & Expanded Bangla Source Registry | JS | TODO ===
+  </script>
+</body>
+</html>
