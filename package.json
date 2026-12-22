@@ -1,0 +1,18 @@
+{
+  "name": "ember-content",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-content.mjs",
+    "check-sources": "node scripts/check-sources.mjs",
+    "build-feed": "node pipeline/build-feed.mjs",
+    "build-feed:dry": "node pipeline/build-feed.mjs --dry",
+    "build-books": "node pipeline/build-books.mjs",
+    "build-books:dry": "node pipeline/build-books.mjs --dry",
+    "make-icons": "node scripts/make-icons.mjs"
+  }
+}
