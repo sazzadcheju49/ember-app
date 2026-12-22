@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "id": "quote_en_001",
+      "type": "quote",
+      "topic": "quotes",
+      "tags": [
+        "perseverance"
+      ],
+      "language": "en",
+      "title": "",
+      "body": "A journey of a thousand miles begins with a single step.",
+      "source": {
+        "name": "Lao Tzu",
+        "url": "",
+        "license": "Public Domain"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "quote_en_002",
+      "type": "quote",
+      "topic": "quotes",
+      "tags": [
+        "self"
+      ],
+      "language": "en",
+      "title": "",
+      "body": "Know thyself.",
+      "source": {
+        "name": "Delphic maxim, attributed to Socrates",
+        "url": "",
+        "license": "Public Domain"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "quote_en_003",
+      "type": "quote",
+      "topic": "quotes",
+      "tags": [
+        "time"
+      ],
+      "language": "en",
+      "title": "",
+      "body": "It is not that we have a short time to live, but that we waste a lot of it.",
+      "source": {
+        "name": "Seneca",
+        "url": "",
+        "license": "Public Domain"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    }
+  ]
+}

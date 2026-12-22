@@ -1,0 +1,238 @@
+{
+  "chapters": [
+    {
+      "index": 0,
+      "title": "Debts and Lessons",
+      "cards": [
+        {
+          "id": "meditations_en_ch0_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "gratitude"
+          ],
+          "language": "en",
+          "title": "Everyone you admire is a teacher",
+          "body": "Marcus opens the book with thanks, not advice. He lists what he learned from his grandfather, father, mother, tutors and friends: patience, modesty, generosity, plain living.\nTry it: name one person and the one trait you took from them.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch0_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "learning"
+          ],
+          "language": "en",
+          "title": "Borrow one virtue per person",
+          "body": "Instead of judging people as good or bad overall, he picks each person's best trait and copies it. Almost everyone you meet has at least one trait worth borrowing.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch0_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "simplicity"
+          ],
+          "language": "en",
+          "title": "Plain living is a skill",
+          "body": "He credits his teachers for showing him how to sleep on a simple bed, work with his own hands and want little. The less you need, the harder you are to push around.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch0_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "gratitude"
+          ],
+          "language": "en",
+          "title": "Gratitude is where discipline starts",
+          "body": "An emperor with every comfort still begins by counting what he was given. Starting the day from thanks instead of complaint changes how you handle what follows.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Rising at Dawn",
+      "cards": [
+        {
+          "id": "meditations_en_ch1_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "resilience"
+          ],
+          "language": "en",
+          "title": "Expect difficult people before breakfast",
+          "body": "Each morning he reminds himself he will meet meddling, ungrateful, rude people. This is preparation, not pessimism: knowing in advance removes the shock.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch1_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "empathy"
+          ],
+          "language": "en",
+          "title": "People who wrong you are usually confused",
+          "body": "His reasoning: people act badly because they do not understand what is good. Seeing it as a mistake rather than malice makes a calm reply easier.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch1_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "community"
+          ],
+          "language": "en",
+          "title": "We are built to work together",
+          "body": "Like hands, feet and eyes, people are made to cooperate. Working against one another goes against our nature.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch1_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "presence"
+          ],
+          "language": "en",
+          "title": "You only ever live this moment",
+          "body": "He says that even a three-thousand-year life would be lived only in the present. The past and the future are not in your hands, so they cannot be taken from you.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Using Your Time",
+      "cards": [
+        {
+          "id": "meditations_en_ch2_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "focus"
+          ],
+          "language": "en",
+          "title": "Do not spend life guessing what others think",
+          "body": "He warns against wasting what is left of life on thoughts about other people, unless it serves the common good. Those thoughts pull your attention from your own mind.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch2_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "focus"
+          ],
+          "language": "en",
+          "title": "Do the task in front of you properly",
+          "body": "Again and again he asks for the present job to be done with seriousness and honesty. One task at a time, with full attention.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch2_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "perspective"
+          ],
+          "language": "en",
+          "title": "Ordinary things have their own beauty",
+          "body": "Bread cracks as it bakes and ripe figs split open, yet those flaws make them more appealing. Imperfect things carry beauty if you know how to look.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_en_ch2_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "urgency"
+          ],
+          "language": "en",
+          "title": "Use your mind while it is sharp",
+          "body": "Life runs out, and clear thinking may fade before the body does. So do not postpone the work that matters.",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

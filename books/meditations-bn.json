@@ -1,0 +1,238 @@
+{
+  "chapters": [
+    {
+      "index": 0,
+      "title": "ঋণ ও শিক্ষা",
+      "cards": [
+        {
+          "id": "meditations_bn_ch0_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "gratitude"
+          ],
+          "language": "bn",
+          "title": "যাঁদের প্রশংসা করো, তাঁরাই তোমার শিক্ষক",
+          "body": "মার্কাস অরেলিয়াস বই শুরু করেন উপদেশ দিয়ে নয়, কৃতজ্ঞতা দিয়ে। দাদা, বাবা, মা, শিক্ষক ও বন্ধুদের কাছ থেকে তিনি কী শিখেছেন, ধৈর্য, বিনয়, উদারতা, সাদাসিধে জীবন, তার তালিকা করেন।\nচেষ্টা করে দেখো: একজন মানুষের কথা ভাবো এবং তাঁর কাছ থেকে কোন গুণটি নিয়েছ তা লেখো।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch0_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "learning"
+          ],
+          "language": "bn",
+          "title": "প্রত্যেকের কাছ থেকে একটি গুণ ধার করো",
+          "body": "কাউকে পুরোপুরি ভালো বা খারাপ বলার বদলে তিনি প্রত্যেকের সেরা গুণটি বেছে নিয়ে অনুসরণ করতেন। যার সঙ্গেই দেখা হোক, তাঁর কাছে অন্তত একটি শেখার মতো গুণ থাকে।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch0_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "simplicity"
+          ],
+          "language": "bn",
+          "title": "সাদাসিধে জীবন একটি দক্ষতা",
+          "body": "সম্রাট হয়েও তিনি শিক্ষকদের কাছে শিখেছেন সাধারণ বিছানায় ঘুমাতে, নিজের হাতে কাজ করতে, কম চাইতে। যার চাহিদা কম, তাকে চাপে ফেলা কঠিন।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch0_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "gratitude"
+          ],
+          "language": "bn",
+          "title": "কৃতজ্ঞতা থেকেই শৃঙ্খলার শুরু",
+          "body": "সব আরামের মধ্যে থেকেও একজন সম্রাট শুরু করেন পাওয়া জিনিসের হিসাব দিয়ে। অভিযোগ নয়, কৃতজ্ঞতা দিয়ে দিন শুরু করলে পরের সবকিছু সামলানোর ধরনটাই বদলে যায়।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "title": "ভোরে ওঠার পর",
+      "cards": [
+        {
+          "id": "meditations_bn_ch1_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "resilience"
+          ],
+          "language": "bn",
+          "title": "সকালের নাস্তার আগেই কঠিন মানুষের জন্য তৈরি হও",
+          "body": "প্রতি সকালে তিনি নিজেকে মনে করিয়ে দিতেন, আজ নাক-গলানো, অকৃতজ্ঞ, রুক্ষ মানুষের সঙ্গে দেখা হবে। এটা হতাশাবাদ নয়, প্রস্তুতি; আগে থেকে জানা থাকলে ধাক্কাটা কমে যায়।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch1_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "empathy"
+          ],
+          "language": "bn",
+          "title": "যে ক্ষতি করে, সে প্রায়ই বিভ্রান্ত",
+          "body": "তাঁর যুক্তি ছিল, মানুষ খারাপ কাজ করে কারণ কোনটি ভালো তা সে বোঝে না। একে শত্রুতা না ভেবে ভুল বোঝাবুঝি হিসেবে দেখলে শান্তভাবে সাড়া দেওয়া সহজ হয়।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch1_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "community"
+          ],
+          "language": "bn",
+          "title": "আমরা একসঙ্গে কাজ করার জন্যই তৈরি",
+          "body": "হাত, পা ও চোখ যেমন পরস্পরের সহযোগী, মানুষও তেমনি একসঙ্গে কাজ করার জন্য জন্মেছে। একে অপরের বিরুদ্ধে দাঁড়ানো আমাদের স্বভাবের বিপরীত।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch1_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "presence"
+          ],
+          "language": "bn",
+          "title": "তুমি শুধু এই মুহূর্তেই বাঁচো",
+          "body": "তিনি বলেন, তিন হাজার বছর বাঁচলেও মানুষ কেবল বর্তমানটুকুই বাঁচে। অতীত আর ভবিষ্যৎ তোমার হাতে নেই, তাই সেগুলো হারিয়েও যায় না।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "সময়ের সদ্ব্যবহার",
+      "cards": [
+        {
+          "id": "meditations_bn_ch2_c0",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "focus"
+          ],
+          "language": "bn",
+          "title": "অন্যে কী ভাবছে তা আন্দাজ করে জীবন কাটিয়ো না",
+          "body": "তিনি সাবধান করেন, বাকি জীবন অন্যের চিন্তা নিয়ে নষ্ট কোরো না, যদি না তা সবার কল্যাণে লাগে। এসব ভাবনা নিজের মনের ওপর থেকে মনোযোগ সরিয়ে দেয়।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch2_c1",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "focus"
+          ],
+          "language": "bn",
+          "title": "সামনের কাজটি ঠিকভাবে করো",
+          "body": "হাতের কাজটি গাম্ভীর্য ও সততার সঙ্গে করার কথা তিনি বারবার বলেন। একবারে একটি কাজ, পুরো মনোযোগ দিয়ে।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch2_c2",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "perspective"
+          ],
+          "language": "bn",
+          "title": "সাধারণ জিনিসেরও নিজস্ব সৌন্দর্য আছে",
+          "body": "রুটি সেঁকার সময় ফাটল ধরে, পাকা ডুমুর ফেটে যায়, তবু এই ত্রুটিগুলোই সেগুলোকে আরও লোভনীয় করে। দেখতে জানলে অসম্পূর্ণ জিনিসেও সৌন্দর্য থাকে।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        },
+        {
+          "id": "meditations_bn_ch2_c3",
+          "type": "idea",
+          "topic": "growth",
+          "tags": [
+            "urgency"
+          ],
+          "language": "bn",
+          "title": "মন ধারালো থাকতে থাকতেই কাজ করো",
+          "body": "জীবন ফুরিয়ে আসে, আর শরীরের আগেই চিন্তার স্পষ্টতা কমে যেতে পারে। তাই জরুরি কাজ ফেলে রেখো না।",
+          "source": {
+            "name": "Meditations (tr. George Long)",
+            "url": "https://www.gutenberg.org/ebooks/2680",
+            "license": "Public Domain (source text); card wording is original"
+          },
+          "image": null,
+          "createdAt": "2026-12-22T00:00:00Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "id": "fact_en_001",
+      "type": "fact",
+      "topic": "facts",
+      "tags": [
+        "space"
+      ],
+      "language": "en",
+      "title": "A Venus day is longer than its year",
+      "body": "Venus spins so slowly that one rotation takes about 243 Earth days, while its trip around the Sun takes about 225.",
+      "source": {
+        "name": "NASA",
+        "url": "https://science.nasa.gov/venus/",
+        "license": "Public Domain"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "fact_en_002",
+      "type": "fact",
+      "topic": "facts",
+      "tags": [
+        "biology"
+      ],
+      "language": "en",
+      "title": "Octopuses have three hearts",
+      "body": "Two hearts pump blood through the gills and one circulates it to the rest of the body.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Octopus",
+        "license": "CC BY-SA 4.0"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    },
+    {
+      "id": "fact_en_003",
+      "type": "fact",
+      "topic": "facts",
+      "tags": [
+        "food"
+      ],
+      "language": "en",
+      "title": "Honey resists spoiling",
+      "body": "Its low water content and natural acidity make it hard for microbes to grow, so sealed honey can last for a very long time.",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Honey",
+        "license": "CC BY-SA 4.0"
+      },
+      "image": null,
+      "createdAt": "2026-12-22T00:00:00Z"
+    }
+  ]
+}
