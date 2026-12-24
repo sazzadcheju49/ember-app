@@ -214,8 +214,14 @@ function validateCard(relPath, card, label) {
     addError(relPath, `${label}: Missing or empty "body".`);
   }
 
-  if (!card.source || typeof card.source !== 'object' || Array.isArray(card.source)) {
-    addError(relPath, `${label}: Missing "source" object ({ name, url, license }).`);
+  if (card.source === null) {
+    // Allowed by Ember Card schema: source is { name, url, license } | null
+  } else if (card.source === undefined) {
+    if (card.type !== 'challenge' && card.type !== 'reflection') {
+      addError(relPath, `${label}: Missing "source" (use { name, url, license } or null).`);
+    }
+  } else if (typeof card.source !== 'object' || Array.isArray(card.source)) {
+    addError(relPath, `${label}: "source" must be an object ({ name, url, license }) or null.`);
   } else {
     if (typeof card.source.name !== 'string') {
       addError(relPath, `${label}: "source.name" must be a string.`);
