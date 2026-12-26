@@ -46,7 +46,10 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F59E0B">
   <title>Ember</title>
-  <!-- === MARKER 035 | S7 Manifest & Icon Links | HTML | TODO === -->
+  <!-- --- BEGIN 035 --- -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<!-- --- END 035 --- -->
   <script src="https://sazzadcheju49.github.io/portal-app/portalBridge.js?v=1"></script>
   <script src="https://sazzadcheju49.github.io/portal-app/dataSync.js?v=1"></script>
   <style>
@@ -734,10 +737,429 @@ button, input, textarea, select {
   padding: 28px 20px;
 }
 /* --- END 014 --- */
-    /* === MARKER 018 | E3 Save & Make It Mine | CSS | TODO === */
-    /* === MARKER 022 | E4 Library & Review | CSS | TODO === */
-    /* === MARKER 027 | E5 Books & Reader | CSS | TODO === */
-    /* === MARKER 036 | S7 Update Banner | CSS | TODO === */
+    /* --- BEGIN 018 --- */
+.stash-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stash-pick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--raise-1);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.stash-pick-item.is-selected {
+  transform: translateY(var(--motion-press));
+  box-shadow: var(--sunk);
+  background: var(--accent-soft);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.stash-pick-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stash-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.stash-create-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+}
+
+.stash-create-row {
+  display: flex;
+  gap: 8px;
+}
+
+.color-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: var(--raise-1);
+  transition: transform var(--t-fast);
+}
+
+.color-swatch.is-selected {
+  border-color: var(--text);
+  transform: scale(1.1);
+}
+
+.rewrite-original {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rewrite-original-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.rewrite-original-body {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.rewrite-textarea {
+  min-height: 130px;
+}
+/* --- END 018 --- */
+    /* --- BEGIN 022 --- */
+.lib-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1100px) {
+  .lib-layout {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+.lib-left-pane, .lib-right-pane { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.lib-stats-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 520px) and (max-width: 1099px) {
+  .lib-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.streak-card { display: flex; align-items: center; gap: 16px; }
+
+.streak-flame {
+  width: 54px; height: 54px;
+  border-radius: var(--radius-md);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--accent-glow);
+}
+
+.streak-flame .ico { width: 28px; height: 28px; }
+.streak-meta { display: flex; flex-direction: column; }
+.streak-num, .review-num { font-size: var(--text-2xl); font-weight: 800; line-height: 1.1; }
+.streak-lbl { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); }
+
+.review-card { display: flex; flex-direction: column; gap: 10px; }
+.review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.lib-stashes-card { display: flex; flex-direction: column; gap: 12px; }
+.lib-stash-list { display: flex; flex-direction: column; gap: 8px; }
+
+.lib-stash-row { display: flex; align-items: center; gap: 6px; }
+
+.lib-stash-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: var(--tap-min); padding: 8px 12px;
+  border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+  background: var(--surface-raised); color: var(--text);
+  font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  box-shadow: var(--raise-1);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.lib-stash-btn.is-active {
+  transform: translateY(var(--motion-press));
+  box-shadow: var(--sunk);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.lib-stash-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.lib-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lib-detail-title { font-size: var(--text-lg); font-weight: 800; }
+
+.lib-saved-list { display: flex; flex-direction: column; gap: 14px; }
+
+.saved-item-card { display: flex; flex-direction: column; gap: 10px; }
+.saved-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+.saved-note-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+  border-left: 3px solid var(--accent);
+}
+
+.saved-note-lbl { font-size: var(--text-xs); font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.saved-note-text { font-size: var(--text-sm); white-space: pre-line; }
+
+.saved-item-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+.lib-more-wrap { display: flex; justify-content: center; margin-top: 6px; }
+.lib-empty { text-align: center; color: var(--text-muted); padding: 28px 18px; }
+
+.rev-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rev-card-box {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+  margin: 14px 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.rev-reveal-btn { width: 100%; min-height: 52px; }
+
+.rev-ratings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 520px) {
+  .rev-ratings { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.rev-rate-btn {
+  min-height: 56px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 6px;
+}
+
+.rev-rate-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+.rev-kbd-tag { display: none; font-size: 0.7rem; opacity: 0.75; }
+@media (min-width: 1100px) { .rev-kbd-tag { display: inline; } }
+/* --- END 022 --- */
+    /* --- BEGIN 027 --- */
+.book-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.book-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.book-hero-title { font-size: var(--text-xl); font-weight: 800; line-height: 1.25; }
+.book-hero-author { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+
+.book-ai-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.chapter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: var(--raise-1);
+}
+
+.chapter-row.is-current {
+  background: var(--surface-raised);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: var(--raise-2);
+}
+
+.chapter-row.is-locked { opacity: 0.62; box-shadow: none; background: var(--surface-sunk); }
+.chapter-row-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+
+.chapter-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+  color: var(--text-muted);
+}
+
+.chapter-row.is-current .chapter-num { background: var(--accent-soft); color: var(--accent-text); }
+.chapter-row.is-done .chapter-num { background: var(--success-soft); color: var(--success); }
+
+.chapter-info { min-width: 0; }
+.chapter-title { font-size: var(--text-base); font-weight: 700; line-height: 1.3; }
+.chapter-focus { font-size: var(--text-xs); color: var(--text-muted); margin-top: 3px; }
+
+.books-lists-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .books-lists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.books-side-card { display: flex; flex-direction: column; gap: 12px; }
+.books-mini-list { display: flex; flex-direction: column; gap: 8px; }
+
+.book-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
+}
+
+.book-mini-title { font-size: var(--text-sm); font-weight: 700; }
+.book-mini-author { font-size: var(--text-xs); color: var(--text-muted); }
+
+.books-reader {
+  max-width: 65ch;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reader-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reader-top-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.reader-ch-label { font-size: var(--text-sm); font-weight: 700; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+.reader-progress { margin-bottom: 4px; }
+
+.reader-stage { touch-action: pan-y; user-select: text; }
+.reader-stage .idea-card { content-visibility: visible; min-height: 300px; }
+
+.reader-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.reader-nav-bar .btn { flex: 1 1 0; }
+/* --- END 027 --- */
+    /* --- BEGIN 036 --- */
+.update-banner {
+  position: fixed;
+  z-index: 950;
+  left: 50%;
+  bottom: calc(82px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(92vw, 400px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: var(--raise-3), var(--accent-glow);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+@media (min-width: 700px) {
+  .update-banner {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    transform: none;
+  }
+}
+
+.update-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.update-banner-left .ico {
+  color: var(--accent);
+}
+/* --- END 036 --- */
   </style>
 </head>
 <body>
@@ -977,9 +1399,163 @@ button, input, textarea, select {
   </div>
 </template>
 <!-- --- END 013 --- -->
-  <!-- === MARKER 021 | E4 Library Screen | HTML | TODO === -->
-  <!-- === MARKER 026 | E5 Books Screen | HTML | TODO === -->
-  <!-- === MARKER 031 | S4 Backup & Import | HTML | TODO === -->
+  <!-- --- BEGIN 021 --- -->
+<template id="tpl-screen-library">
+  <div class="screen-head">
+    <h1 class="screen-title">Library</h1>
+    <button class="btn btn-sm" type="button" id="lib-new-stash">
+      <svg class="ico" aria-hidden="true"><use href="#ico-plus"></use></svg>
+      <span>New stash</span>
+    </button>
+  </div>
+
+  <div class="lib-layout">
+    <aside class="lib-left-pane">
+      <div class="lib-stats-row">
+        <section class="surface-card streak-card" aria-label="Reading streak">
+          <span class="streak-flame" aria-hidden="true">
+            <svg class="ico ico-fill"><use href="#ico-flame"></use></svg>
+          </span>
+          <div class="streak-meta">
+            <span class="streak-num" id="lib-streak-current">0</span>
+            <span class="streak-lbl">Day streak</span>
+            <span class="field-help" id="lib-streak-best">Best: 0 days</span>
+          </div>
+        </section>
+
+        <section class="surface-card review-card" aria-label="Spaced repetition review">
+          <div class="review-card-top">
+            <div>
+              <span class="review-num" id="lib-review-due">0</span>
+              <span class="streak-lbl">Due for review</span>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="lib-start-review">
+              <svg class="ico" aria-hidden="true"><use href="#ico-play"></use></svg>
+              <span>Start</span>
+            </button>
+          </div>
+          <p class="field-help" id="lib-review-sub">Complete a review session or book chapter each day to keep your streak.</p>
+        </section>
+      </div>
+
+      <section class="surface-card lib-stashes-card">
+        <div class="settings-card-head">
+          <h2 class="settings-card-title">
+            <svg class="ico" aria-hidden="true"><use href="#ico-folder"></use></svg>
+            <span>Stashes</span>
+          </h2>
+          <span class="badge" id="lib-total-saved">0 saved</span>
+        </div>
+        <div class="lib-stash-list" id="lib-stash-list"></div>
+      </section>
+    </aside>
+
+    <section class="lib-right-pane">
+      <div class="lib-detail-head">
+        <h2 class="lib-detail-title" id="lib-filter-title">All Saved</h2>
+        <span class="badge" id="lib-filter-count">0</span>
+      </div>
+      <div class="lib-saved-list" id="lib-saved-list"></div>
+      <div class="lib-more-wrap hidden" id="lib-more-wrap">
+        <button class="btn" type="button" id="lib-load-more">Show more</button>
+      </div>
+      <div class="surface-card lib-empty hidden" id="lib-empty">
+        <p id="lib-empty-text">No saved ideas yet. Save cards from your Feed or Books to build your Library.</p>
+      </div>
+    </section>
+  </div>
+</template>
+<!-- --- END 021 --- -->
+  <!-- --- BEGIN 026 --- -->
+<template id="tpl-screen-books">
+  <div id="books-overview">
+    <div class="screen-head">
+      <h1 class="screen-title">Books</h1>
+      <button class="btn btn-primary btn-sm" type="button" id="books-add-btn">
+        <svg class="ico" aria-hidden="true"><use href="#ico-plus"></use></svg>
+        <span>Add book</span>
+      </button>
+    </div>
+
+    <div id="books-active-wrap"></div>
+
+    <div class="books-lists-grid">
+      <section class="surface-card books-side-card">
+        <div class="settings-card-head">
+          <h2 class="settings-card-title">Up Next Queue</h2>
+          <span class="badge" id="books-queue-count">0</span>
+        </div>
+        <div class="books-mini-list" id="books-queue-list"></div>
+      </section>
+
+      <section class="surface-card books-side-card">
+        <div class="settings-card-head">
+          <h2 class="settings-card-title">Finished</h2>
+          <span class="badge" id="books-done-count">0</span>
+        </div>
+        <div class="books-mini-list" id="books-finished-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="books-reader" class="books-reader hidden">
+    <div class="reader-top-bar">
+      <button class="btn btn-sm" type="button" id="reader-back-btn">
+        <svg class="ico" aria-hidden="true"><use href="#ico-chevron-left"></use></svg>
+        <span>Outline</span>
+      </button>
+      <div class="reader-top-meta">
+        <span class="reader-ch-label" id="reader-ch-title"></span>
+        <span class="badge" id="reader-card-pos">1 / 1</span>
+      </div>
+    </div>
+    <div class="progress-track reader-progress" aria-hidden="true">
+      <div class="progress-fill" id="reader-progress-fill"></div>
+    </div>
+    <div class="reader-stage" id="reader-stage"></div>
+    <div class="reader-nav-bar">
+      <button class="btn" type="button" id="reader-prev-btn">
+        <svg class="ico" aria-hidden="true"><use href="#ico-chevron-left"></use></svg>
+        <span>Previous</span>
+      </button>
+      <button class="btn btn-primary" type="button" id="reader-next-btn">
+        <span id="reader-next-label">Next</span>
+        <svg class="ico" aria-hidden="true"><use href="#ico-chevron-right"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="books-celebrate" class="surface-card feed-end hidden">
+    <span class="streak-flame" aria-hidden="true">
+      <svg class="ico ico-fill"><use href="#ico-flame"></use></svg>
+    </span>
+    <h2>Book finished!</h2>
+    <p class="field-help" id="books-celebrate-msg"></p>
+    <div class="settings-row">
+      <button class="btn btn-primary" type="button" id="books-celebrate-ok">Continue</button>
+    </div>
+  </div>
+</template>
+<!-- --- END 026 --- -->
+  <!-- --- BEGIN 031 --- -->
+<template id="tpl-settings-backup">
+  <section class="surface-card settings-card">
+    <h2 class="settings-card-title">Backup &amp; Import</h2>
+    <p class="field-help">Save or restore your preferences, stashes, saved ideas, review schedule, streak, and book progress as a JSON file. Works offline. Your Gemini API key is never included.</p>
+    <div class="settings-row">
+      <button class="btn" type="button" id="set-backup-export">
+        <svg class="ico" aria-hidden="true"><use href="#ico-download"></use></svg>
+        <span>Download Backup (.json)</span>
+      </button>
+      <button class="btn" type="button" id="set-backup-import">
+        <svg class="ico" aria-hidden="true"><use href="#ico-upload"></use></svg>
+        <span>Import Backup (.json)</span>
+      </button>
+      <input class="hidden" type="file" id="set-backup-file" accept=".json,application/json">
+    </div>
+  </section>
+</template>
+<!-- --- END 031 --- -->
   <script>
     // --- BEGIN 001 ---
 (function () {
@@ -1525,7 +2101,8 @@ button, input, textarea, select {
 (function () {
   'use strict';
 
-  const GEMINI_MODEL = 'gemini-3.8-flash';
+  const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+  const FALLBACK_MODELS = ['gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
   const API_KEY_STORAGE = 'ember:apiKey';
   const REQ_COUNT_STORAGE = 'ember:reqCount';
   const REQUEST_TIMEOUT_MS = 45000;
@@ -1625,13 +2202,7 @@ button, input, textarea, select {
       throw makeError('CAP_REACHED', 'Daily AI request cap reached (' + cap + '). Adjust it in Settings or try tomorrow.');
     }
 
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-      encodeURIComponent(GEMINI_MODEL) + ':generateContent';
-
-    const genCfg = {
-      responseMimeType: 'application/json',
-      temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.8
-    };
+    const genCfg = { responseMimeType: 'application/json' };
     if (opts.responseSchema) genCfg.responseSchema = opts.responseSchema;
 
     const body = {
@@ -1639,27 +2210,46 @@ button, input, textarea, select {
       generationConfig: genCfg
     };
 
-    const ctrl = new AbortController();
-    const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || REQUEST_TIMEOUT_MS);
+    const modelsToTry = [GEMINI_MODEL].concat(FALLBACK_MODELS);
+    let res = null;
 
-    let res;
-    try {
-      res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': key
-        },
-        body: JSON.stringify(body),
-        signal: ctrl.signal
-      });
-    } catch (err) {
-      if (err && err.name === 'AbortError') {
-        throw makeError('NETWORK', 'Request timed out. Check your connection and try again.');
+    for (let m = 0; m < modelsToTry.length; m++) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+        encodeURIComponent(modelsToTry[m]) + ':generateContent';
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || REQUEST_TIMEOUT_MS);
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key
+            },
+            body: JSON.stringify(body),
+            signal: ctrl.signal
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            throw makeError('NETWORK', 'Request timed out. Check your connection and try again.');
+          }
+          throw makeError('NETWORK', 'Network unavailable. Check your internet connection.');
+        } finally {
+          clearTimeout(timer);
+        }
+
+        if (res.status === 503 || res.status === 504) {
+          if (attempt === 0) {
+            await new Promise(function (r) { setTimeout(r, 1500); });
+            continue;
+          }
+          break;
+        }
+        break;
       }
-      throw makeError('NETWORK', 'Network unavailable. Check your internet connection.');
-    } finally {
-      clearTimeout(timer);
+
+      if (res && res.status !== 503 && res.status !== 504 && res.status !== 404) break;
     }
 
     if (!opts.bypassCap) incrementRequestCount();
@@ -1669,6 +2259,9 @@ button, input, textarea, select {
     }
     if (res.status === 429) {
       throw makeError('RATE_LIMIT', 'Gemini rate limit reached (429). Generation paused until later.', 429);
+    }
+    if (res.status === 503 || res.status === 504) {
+      throw makeError('API_ERROR', 'Gemini servers are temporarily busy (HTTP ' + res.status + '). Tap Try again in a moment.', res.status);
     }
     if (!res.ok) {
       throw makeError('API_ERROR', 'Gemini API error (HTTP ' + res.status + '). Please try again.', res.status);
@@ -2057,20 +2650,2007 @@ button, input, textarea, select {
   };
 })();
 // --- END 015 ---
-    // === MARKER 016 | E2 Feed Generation Engine | JS | TODO ===
-    // === MARKER 017 | E2 Feed UI & Keyboard Nav | JS | TODO ===
-    // === MARKER 019 | E3 Stashes & Saved Data Logic | JS | TODO ===
-    // === MARKER 020 | E3 Save & Make It Mine UI | JS | TODO ===
-    // === MARKER 023 | E4 Streak & SM-2 Engine | JS | TODO ===
-    // === MARKER 024 | E4 Library Screen UI | JS | TODO ===
-    // === MARKER 025 | E4 Review Session UI | JS | TODO ===
-    // === MARKER 028 | E5 Books AI & State Logic | JS | TODO ===
-    // === MARKER 029 | E5 Books Overview & Queue UI | JS | TODO ===
-    // === MARKER 030 | E5 Chapter Reader UI | JS | TODO ===
-    // === MARKER 032 | S4 Backup & Import | JS | TODO ===
-    // === MARKER 033 | S5 PortalBridge & Haptics | JS | TODO ===
-    // === MARKER 034 | S6 Sync Contract | JS | TODO ===
-    // === MARKER 037 | S7 Service Worker & Force Update | JS | TODO ===
+    // --- BEGIN 016 ---
+(function () {
+  'use strict';
+
+  const BATCH_SIZE = 25;
+  const BATCH_PAUSE_MS = 1400;
+  const MAX_FAILS = 3;
+
+  let dayKey = '';
+  let cards = [];
+  let cardIdSet = new Set();
+  let skippedSet = new Set();
+  let status = 'idle';
+  let error = null;
+  let running = false;
+  let paused = false;
+  let nextTimer = null;
+  let fails = 0;
+  let initialized = false;
+
+  function getTarget() { return Ember.getState().prefs.cardsPerDay || 300; }
+  function getVisible() { return cards.filter(function (c) { return !skippedSet.has(c.id); }); }
+  function getSnapshot() {
+    return {
+      day: dayKey, cards: cards, visibleCards: getVisible(),
+      skippedCount: skippedSet.size, totalGenerated: cards.length,
+      target: getTarget(), status: status, error: error, paused: paused
+    };
+  }
+  function notify() { Ember.emit('feedUpdated', getSnapshot()); }
+  function clearTimer() { if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; } }
+  function persistDay() {
+    if (!dayKey || Ember.isAutoSync) return;
+    Ember.idb.saveFeedDay(dayKey, cards, Array.from(skippedSet)).catch(function () {});
+  }
+
+  function scheduleNext() {
+    clearTimer();
+    if (paused || Ember.isAutoSync) return;
+    if (cards.length >= getTarget()) { status = 'done'; running = false; notify(); return; }
+    nextTimer = setTimeout(runBatch, BATCH_PAUSE_MS);
+  }
+
+  async function runBatch() {
+    clearTimer();
+    if (paused || Ember.isAutoSync) { running = false; status = 'paused'; notify(); return; }
+    if (Ember.todayKey() !== dayKey) await loadToday();
+    const target = getTarget();
+    if (cards.length >= target) { running = false; status = 'done'; notify(); return; }
+
+    running = true; status = 'generating'; error = null; notify();
+    const want = Math.min(BATCH_SIZE, target - cards.length);
+    const prompt = Ember.cards.buildFeedPrompt(want, cards.map(function (c) { return c.title; }));
+
+    try {
+      const res = await Ember.ai.generateJSON(prompt, { temperature: 0.85 });
+      const rawList = Array.isArray(res) ? res : (res && Array.isArray(res.cards) ? res.cards : null);
+      if (!rawList) {
+        const bad = new Error('Received malformed JSON batch from Gemini.');
+        bad.code = 'BAD_JSON';
+        throw bad;
+      }
+      let added = 0;
+      for (let i = 0; i < rawList.length && cards.length < target; i++) {
+        const valid = Ember.cards.validateCard(rawList[i], 'feed');
+        if (valid && !cardIdSet.has(valid.id)) {
+          cardIdSet.add(valid.id);
+          cards.push(valid);
+          added++;
+        }
+      }
+      if (added === 0) {
+        if (++fails >= MAX_FAILS) {
+          running = false; status = 'error';
+          error = { code: 'BAD_JSON', message: 'Several batches returned no valid cards. Stopped automatically.' };
+          notify(); return;
+        }
+      } else {
+        fails = 0;
+        persistDay();
+      }
+      if (cards.length >= target) { running = false; status = 'done'; notify(); }
+      else if (paused) { running = false; status = 'paused'; notify(); }
+      else { notify(); scheduleNext(); }
+    } catch (err) {
+      const code = (err && err.code) || 'API_ERROR';
+      if (code === 'BAD_JSON' && ++fails < MAX_FAILS && !paused) {
+        notify(); scheduleNext(); return;
+      }
+      running = false; status = 'error';
+      error = { code: code, message: (err && err.message) || 'Failed to generate feed cards.' };
+      notify();
+    }
+  }
+
+  async function loadToday() {
+    dayKey = Ember.todayKey();
+    cards = []; cardIdSet = new Set(); skippedSet = new Set();
+    try {
+      await Ember.idb.purgeOldFeedDays(dayKey);
+      const rec = await Ember.idb.getFeedDay(dayKey);
+      cards = rec.cards || [];
+      cards.forEach(function (c) { cardIdSet.add(c.id); });
+      skippedSet = new Set(rec.skippedIds || []);
+    } catch (e) {}
+  }
+
+  async function init() {
+    if (Ember.isAutoSync || initialized) return;
+    initialized = true;
+    await loadToday();
+    if (cards.length >= getTarget()) { status = 'done'; notify(); return; }
+    if (!Ember.ai.hasKey()) {
+      status = 'error';
+      error = { code: 'NO_KEY', message: 'Add your free Gemini API key in Settings to generate today\'s feed.' };
+      notify(); return;
+    }
+    notify();
+    runBatch();
+  }
+
+  function pause() {
+    paused = true; clearTimer();
+    if (status === 'generating' || running) status = 'paused';
+    notify();
+  }
+
+  function resume() {
+    if (Ember.isAutoSync) return;
+    paused = false; fails = 0; error = null;
+    if (!running) runBatch();
+  }
+
+  function skipCard(id) {
+    if (!id || skippedSet.has(id)) return;
+    skippedSet.add(id); persistDay(); notify();
+  }
+
+  Ember.on('apiKeyChanged', function (hasKey) {
+    if (!Ember.isAutoSync && initialized && hasKey && error && (error.code === 'NO_KEY' || error.code === 'INVALID_KEY')) {
+      resume();
+    }
+  });
+  window.addEventListener('pagehide', clearTimer);
+
+  Ember.feed = {
+    init: init, pause: pause, resume: resume, skipCard: skipCard, getSnapshot: getSnapshot,
+    getCardById: function (id) { return cards.find(function (c) { return c.id === id; }) || null; }
+  };
+})();
+// --- END 016 ---
+    // --- BEGIN 017 ---
+(function () {
+  'use strict';
+
+  const PAGE_SIZE = 20;
+  let rootEl = null;
+  let observer = null;
+  let keyHandler = null;
+  let renderedCount = 0;
+  let renderedIds = [];
+  let visibleCards = [];
+  let focusIdx = -1;
+
+  function q(id) { return rootEl ? rootEl.querySelector('#' + id) : null; }
+
+  function buildCardNode(card) {
+    const ui = Ember.ui;
+    const art = ui.el('div', { class: 'idea-card-art' }, [
+      Ember.cards.createCardArt(card.type, card.topic, card.id),
+      ui.el('div', { class: 'idea-card-art-badges' }, [
+        ui.el('span', { class: 'idea-type-pill', text: card.type }),
+        ui.el('span', { class: 'idea-ai-pill' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-written' })])
+      ])
+    ]);
+    const bodyKids = [
+      ui.el('span', { class: 'idea-topic', text: card.topic }),
+      ui.el('h2', { class: 'idea-title', text: card.title }),
+      ui.el('p', { class: 'idea-body', text: card.body })
+    ];
+    if (card.attribution) bodyKids.push(ui.el('p', { class: 'idea-attr', text: '— ' + card.attribution }));
+    if (card.tags && card.tags.length) {
+      bodyKids.push(ui.el('div', { class: 'idea-tags' }, card.tags.map(function (t) {
+        return ui.el('span', { class: 'idea-tag', text: t });
+      })));
+    }
+    const leftBtns = [];
+    if (Ember.cardActions) {
+      const isSaved = Ember.cardActions.isSaved(card.id);
+      leftBtns.push(ui.el('button', {
+        class: 'btn btn-sm' + (isSaved ? ' is-active' : ''), type: 'button',
+        'aria-pressed': isSaved ? 'true' : 'false', dataset: { saveBtn: card.id },
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(card); }
+      }, [ui.icon('bookmark'), ui.el('span', { text: isSaved ? 'Saved' : 'Save' })]));
+      leftBtns.push(ui.el('button', {
+        class: 'btn btn-sm', type: 'button',
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(card); }
+      }, [ui.icon('pen'), ui.el('span', { text: 'Make it mine' })]));
+    }
+    const skipBtn = ui.el('button', {
+      class: 'btn btn-sm', type: 'button', 'aria-label': 'Skip card',
+      onclick: function () { Ember.emit('tap'); Ember.feed.skipCard(card.id); }
+    }, [ui.icon('x'), ui.el('span', { text: 'Skip' })]);
+
+    return ui.el('article', { class: 'idea-card', lang: card.language || 'en', dataset: { cardId: card.id } }, [
+      art,
+      ui.el('div', { class: 'idea-card-content' }, bodyKids),
+      ui.el('div', { class: 'idea-actions' }, [ui.el('div', { class: 'idea-actions-left' }, leftBtns), skipBtn])
+    ]);
+  }
+
+  function appendPage(limit) {
+    const grid = q('feed-grid');
+    if (!grid) return;
+    const end = Math.min(limit, visibleCards.length);
+    const frag = document.createDocumentFragment();
+    while (renderedCount < end) {
+      const c = visibleCards[renderedCount];
+      frag.appendChild(buildCardNode(c));
+      renderedIds.push(c.id);
+      renderedCount++;
+    }
+    grid.appendChild(frag);
+    updateCounter();
+  }
+
+  function rebuildGrid(targetCount) {
+    const grid = q('feed-grid');
+    if (!grid) return;
+    grid.textContent = '';
+    renderedCount = 0;
+    renderedIds = [];
+    appendPage(Math.max(PAGE_SIZE, targetCount || PAGE_SIZE));
+    applyFocus();
+  }
+
+  function syncSavedButtons() {
+    if (!rootEl || !Ember.cardActions) return;
+    rootEl.querySelectorAll('[data-save-btn]').forEach(function (btn) {
+      const saved = Ember.cardActions.isSaved(btn.dataset.saveBtn);
+      btn.classList.toggle('is-active', saved);
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const lbl = btn.querySelector('span');
+      if (lbl) lbl.textContent = saved ? 'Saved' : 'Save';
+    });
+  }
+
+  function updateCounter() {
+    const snap = Ember.feed.getSnapshot();
+    const shown = visibleCards.length ? Math.min(Math.max(focusIdx + 1, renderedCount), visibleCards.length) : 0;
+    q('feed-counter').textContent = shown + ' of ' + snap.target + ' today';
+    const done = snap.status === 'done' && (visibleCards.length === 0 || renderedCount >= visibleCards.length);
+    q('feed-end').classList.toggle('hidden', !done);
+  }
+
+  function applyFocus() {
+    const grid = q('feed-grid');
+    if (!grid) return;
+    grid.querySelectorAll('.idea-card.is-kbd-focus').forEach(function (n) { n.classList.remove('is-kbd-focus'); });
+    if (focusIdx < 0 || focusIdx >= visibleCards.length) return;
+    if (focusIdx >= renderedCount) appendPage(focusIdx + PAGE_SIZE);
+    const node = grid.children[focusIdx];
+    if (node) {
+      node.classList.add('is-kbd-focus');
+      node.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    updateCounter();
+  }
+
+  function syncFeed(snap) {
+    if (!rootEl) return;
+    visibleCards = snap.visibleCards;
+    const pct = snap.target ? Math.min(100, Math.round((snap.totalGenerated / snap.target) * 100)) : 0;
+    const showProg = snap.status === 'generating' || snap.status === 'paused';
+    q('feed-progress-box').classList.toggle('hidden', !showProg);
+    q('feed-progress-text').textContent = snap.status === 'paused'
+      ? 'Generation paused (' + snap.totalGenerated + ' of ' + snap.target + ' ready)'
+      : snap.totalGenerated + ' of ' + snap.target + ' ready';
+    q('feed-progress-badge').textContent = snap.totalGenerated + ' / ' + snap.target;
+    q('feed-progress-fill').style.width = pct + '%';
+
+    q('feed-pause-btn').classList.toggle('hidden', snap.status !== 'generating');
+    const canResume = snap.status === 'paused' || (snap.status === 'error' && snap.error && snap.error.code !== 'NO_KEY' && snap.error.code !== 'INVALID_KEY');
+    q('feed-resume-btn').classList.toggle('hidden', !canResume);
+
+    const hasErr = Boolean(snap.error);
+    q('feed-error-box').classList.toggle('hidden', !hasErr);
+    if (hasErr) {
+      q('feed-error-text').textContent = snap.error.message;
+      const needsSettings = snap.error.code === 'NO_KEY' || snap.error.code === 'INVALID_KEY' || snap.error.code === 'CAP_REACHED';
+      q('feed-open-settings').classList.toggle('hidden', !needsSettings);
+      q('feed-retry-btn').classList.toggle('hidden', snap.error.code === 'NO_KEY' || snap.error.code === 'INVALID_KEY');
+    }
+
+    const prefixOk = renderedIds.every(function (id, idx) { return visibleCards[idx] && visibleCards[idx].id === id; });
+    if (prefixOk && renderedCount > 0) {
+      if (renderedCount < PAGE_SIZE && visibleCards.length > renderedCount) appendPage(PAGE_SIZE);
+      else updateCounter();
+    } else {
+      if (focusIdx >= visibleCards.length) focusIdx = visibleCards.length - 1;
+      rebuildGrid(Math.max(PAGE_SIZE, renderedCount));
+    }
+  }
+
+  function startObserver() {
+    stopObserver();
+    const sent = q('feed-sentinel');
+    if (!sent || !('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver(function (entries) {
+      if (entries[0] && entries[0].isIntersecting && renderedCount < visibleCards.length) {
+        appendPage(renderedCount + PAGE_SIZE);
+      }
+    }, { rootMargin: '240px' });
+    observer.observe(sent);
+  }
+
+  function stopObserver() { if (observer) { observer.disconnect(); observer = null; } }
+
+  function startKeyboard() {
+    stopKeyboard();
+    keyHandler = function (e) {
+      if (Ember.ui.hasOpenModal()) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'j' || e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        if (!visibleCards.length) return;
+        e.preventDefault();
+        focusIdx = Math.min(visibleCards.length - 1, focusIdx + 1);
+        applyFocus();
+      } else if (e.key === 'k' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        if (!visibleCards.length) return;
+        e.preventDefault();
+        focusIdx = Math.max(0, focusIdx - 1);
+        applyFocus();
+      } else if (e.key === 'x' && focusIdx >= 0 && visibleCards[focusIdx]) {
+        e.preventDefault();
+        Ember.emit('tap');
+        Ember.feed.skipCard(visibleCards[focusIdx].id);
+      } else if (e.key === 's' && focusIdx >= 0 && visibleCards[focusIdx] && Ember.cardActions) {
+        e.preventDefault();
+        Ember.emit('tap');
+        Ember.cardActions.openSave(visibleCards[focusIdx]);
+      } else if (e.key === 'Escape' && focusIdx >= 0) {
+        focusIdx = -1;
+        applyFocus();
+      }
+    };
+    document.addEventListener('keydown', keyHandler);
+  }
+
+  function stopKeyboard() {
+    if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  }
+
+  function onMount(sec) {
+    rootEl = sec;
+    q('feed-pause-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.pause(); });
+    q('feed-resume-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.resume(); });
+    q('feed-retry-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.resume(); });
+    q('feed-open-settings').addEventListener('click', function () { Ember.emit('tap'); Ember.navigate('settings'); });
+    Ember.on('feedUpdated', syncFeed);
+    Ember.on('cardActionsReady', function () { rebuildGrid(renderedCount); });
+    Ember.on('savedChanged', syncSavedButtons);
+  }
+
+  Ember.registerScreen('feed', {
+    title: 'Feed',
+    icon: 'feed',
+    order: 1,
+    kbdHint: 'Keys: J/K or Arrows move, S save, X skip, Esc close',
+    templateId: 'tpl-screen-feed',
+    onMount: onMount,
+    onEnter: function () {
+      Ember.feed.init();
+      syncFeed(Ember.feed.getSnapshot());
+      startObserver();
+      startKeyboard();
+    },
+    onLeave: function () {
+      stopObserver();
+      stopKeyboard();
+    }
+  });
+})();
+// --- END 017 ---
+    // --- BEGIN 019 ---
+(function () {
+  'use strict';
+
+  const STASH_COLORS = [
+    '#F59E0B', '#0D9488', '#2563EB', '#7C3AED',
+    '#DB2777', '#EA580C', '#16A34A', '#64748B'
+  ];
+
+  function validColor(c) {
+    return STASH_COLORS.indexOf(c) !== -1 ? c : STASH_COLORS[0];
+  }
+
+  function getStashes() {
+    return Ember.getState().stashes;
+  }
+
+  function ensureStashInState(s) {
+    if (!s.stashes.length) {
+      s.stashes.push({
+        id: 'stash_general',
+        name: 'General',
+        color: STASH_COLORS[0],
+        createdAt: Date.now()
+      });
+    }
+    return s.stashes[0].id;
+  }
+
+  function createStash(name, color) {
+    const clean = String(name || '').trim().slice(0, 40);
+    if (!clean) return null;
+    const item = {
+      id: Ember.uid('st'),
+      name: clean,
+      color: validColor(color),
+      createdAt: Date.now()
+    };
+    Ember.mutateState(function (s) { s.stashes.push(item); });
+    Ember.emit('savedChanged');
+    return item;
+  }
+
+  function updateStash(id, name, color) {
+    const clean = String(name || '').trim().slice(0, 40);
+    if (!clean) return false;
+    let found = false;
+    Ember.mutateState(function (s) {
+      const st = s.stashes.find(function (x) { return x.id === id; });
+      if (!st) return;
+      st.name = clean;
+      if (color) st.color = validColor(color);
+      found = true;
+    });
+    if (found) Ember.emit('savedChanged');
+    return found;
+  }
+
+  function deleteStash(id) {
+    let removed = false;
+    Ember.mutateState(function (s) {
+      const idx = s.stashes.findIndex(function (x) { return x.id === id; });
+      if (idx === -1) return;
+      s.stashes.splice(idx, 1);
+      const fallback = s.stashes.length ? s.stashes[0].id : '';
+      s.saved.forEach(function (item) {
+        if (item.stashId === id) item.stashId = fallback;
+      });
+      removed = true;
+    });
+    if (removed) Ember.emit('savedChanged');
+    return removed;
+  }
+
+  function isSaved(cardId) {
+    return Ember.getState().saved.some(function (x) { return x.id === cardId; });
+  }
+
+  function getSaved(cardId) {
+    return Ember.getState().saved.find(function (x) { return x.id === cardId; }) || null;
+  }
+
+  function getAllSaved(stashId) {
+    const list = Ember.getState().saved.filter(function (x) {
+      if (!stashId || stashId === 'all') return true;
+      return x.stashId === stashId;
+    });
+    return list.slice().sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+  }
+
+  function countInStash(stashId) {
+    const saved = Ember.getState().saved;
+    if (!stashId || stashId === 'all') return saved.length;
+    let n = 0;
+    for (let i = 0; i < saved.length; i++) {
+      if (saved[i].stashId === stashId) n++;
+    }
+    return n;
+  }
+
+  function saveCard(card, stashId, note) {
+    if (!card || !card.id) return null;
+    let result = null;
+    Ember.mutateState(function (s) {
+      const targetStash = stashId && s.stashes.some(function (st) { return st.id === stashId; })
+        ? stashId
+        : ensureStashInState(s);
+      const existing = s.saved.find(function (x) { return x.id === card.id; });
+      if (existing) {
+        existing.stashId = targetStash;
+        if (typeof note === 'string') existing.note = note.trim().slice(0, 1500);
+        existing.savedAt = Date.now();
+        result = existing;
+      } else {
+        const entry = {
+          id: card.id,
+          stashId: targetStash,
+          note: typeof note === 'string' ? note.trim().slice(0, 1500) : '',
+          type: card.type || 'idea',
+          language: card.language || 'en',
+          topic: card.topic || '',
+          title: card.title || '',
+          body: card.body || '',
+          attribution: card.attribution || '',
+          tags: Array.isArray(card.tags) ? card.tags.slice(0, 4) : [],
+          origin: card.origin || 'feed',
+          createdAt: card.createdAt || Date.now(),
+          savedAt: Date.now()
+        };
+        s.saved.push(entry);
+        result = entry;
+      }
+      if (!s.srs[card.id]) {
+        s.srs[card.id] = {
+          interval: 0,
+          ease: 2.5,
+          reps: 0,
+          dueDay: Ember.todayKey()
+        };
+      }
+    });
+    Ember.emit('savedChanged', result);
+    return result;
+  }
+
+  function updateNote(card, noteText) {
+    if (!card || !card.id) return null;
+    const existing = getSaved(card.id);
+    const stashId = existing ? existing.stashId : (getStashes()[0] && getStashes()[0].id);
+    return saveCard(card, stashId, String(noteText || ''));
+  }
+
+  function removeSaved(cardId) {
+    let removed = false;
+    Ember.mutateState(function (s) {
+      const idx = s.saved.findIndex(function (x) { return x.id === cardId; });
+      if (idx === -1) return;
+      s.saved.splice(idx, 1);
+      delete s.srs[cardId];
+      removed = true;
+    });
+    if (removed) Ember.emit('savedChanged');
+    return removed;
+  }
+
+  Ember.saved = {
+    COLORS: STASH_COLORS,
+    getStashes: getStashes,
+    createStash: createStash,
+    updateStash: updateStash,
+    deleteStash: deleteStash,
+    isSaved: isSaved,
+    getSaved: getSaved,
+    getAllSaved: getAllSaved,
+    countInStash: countInStash,
+    saveCard: saveCard,
+    updateNote: updateNote,
+    removeSaved: removeSaved
+  };
+})();
+// --- END 019 ---
+    // --- BEGIN 020 ---
+(function () {
+  'use strict';
+
+  function buildColorSwatches(selected, onPick) {
+    const ui = Ember.ui;
+    let current = selected || Ember.saved.COLORS[0];
+    const row = ui.el('div', { class: 'color-swatch-row', role: 'radiogroup', 'aria-label': 'Stash color' });
+    Ember.saved.COLORS.forEach(function (hex) {
+      const btn = ui.el('button', {
+        class: 'color-swatch' + (hex === current ? ' is-selected' : ''),
+        type: 'button',
+        'aria-label': 'Color ' + hex,
+        onclick: function () {
+          current = hex;
+          row.querySelectorAll('.color-swatch').forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          onPick(hex);
+        }
+      });
+      btn.style.background = hex;
+      row.appendChild(btn);
+    });
+    return row;
+  }
+
+  function openSave(card) {
+    if (!card || !card.id) return;
+    const ui = Ember.ui;
+    const existing = Ember.saved.getSaved(card.id);
+    const listWrap = ui.el('div', { class: 'stash-pick-list' });
+    let pickedColor = Ember.saved.COLORS[0];
+    let modal = null;
+
+    function pickAndSave(stashId, stashName) {
+      Ember.saved.saveCard(card, stashId);
+      Ember.emit('success');
+      if (modal) modal.close();
+      ui.toast('Saved to ' + stashName, 'ok');
+    }
+
+    function renderList() {
+      listWrap.textContent = '';
+      const stashes = Ember.saved.getStashes();
+      const rows = stashes.length ? stashes : [{ id: '', name: 'General', color: Ember.saved.COLORS[0] }];
+      rows.forEach(function (st) {
+        const isCur = existing && existing.stashId === st.id;
+        const dot = ui.el('span', { class: 'stash-dot' });
+        dot.style.background = st.color || Ember.saved.COLORS[0];
+        const count = st.id ? Ember.saved.countInStash(st.id) : 0;
+        const item = ui.el('button', {
+          class: 'stash-pick-item' + (isCur ? ' is-selected' : ''),
+          type: 'button',
+          onclick: function () { pickAndSave(st.id, st.name); }
+        }, [
+          ui.el('span', { class: 'stash-pick-left' }, [dot, ui.el('span', { text: st.name })]),
+          ui.el('span', { class: 'badge', text: isCur ? 'Saved' : String(count) })
+        ]);
+        listWrap.appendChild(item);
+      });
+    }
+
+    const nameInput = ui.el('input', {
+      class: 'field-input', type: 'text', maxlength: '40', placeholder: 'New stash name...'
+    });
+    const createBtn = ui.el('button', {
+      class: 'btn btn-primary btn-sm', type: 'button', text: 'Add',
+      onclick: function () {
+        const name = nameInput.value.trim();
+        if (!name) { ui.toast('Enter a stash name.', 'error'); return; }
+        const created = Ember.saved.createStash(name, pickedColor);
+        if (created) {
+          nameInput.value = '';
+          pickAndSave(created.id, created.name);
+        }
+      }
+    });
+    const createBox = ui.el('div', { class: 'stash-create-box' }, [
+      ui.el('span', { class: 'field-label', text: 'Or create a new stash' }),
+      ui.el('div', { class: 'stash-create-row' }, [nameInput, createBtn]),
+      buildColorSwatches(pickedColor, function (hex) { pickedColor = hex; })
+    ]);
+
+    renderList();
+    const actions = [];
+    if (existing) {
+      actions.push(ui.el('button', {
+        class: 'btn btn-danger', type: 'button', text: 'Remove from saved',
+        onclick: function () {
+          Ember.saved.removeSaved(card.id);
+          if (modal) modal.close();
+          ui.toast('Removed from Library.');
+        }
+      }));
+    }
+    actions.push(ui.el('button', {
+      class: 'btn', type: 'button', text: 'Cancel',
+      onclick: function () { if (modal) modal.close(); }
+    }));
+
+    modal = ui.openModal({
+      title: existing ? 'Saved — choose stash' : 'Save to stash',
+      content: ui.el('div', null, [listWrap, createBox]),
+      actions: actions
+    });
+  }
+
+  function openRewrite(card) {
+    if (!card || !card.id) return;
+    const ui = Ember.ui;
+    const existing = Ember.saved.getSaved(card.id);
+    const orig = ui.el('div', { class: 'rewrite-original', lang: card.language || 'en' }, [
+      ui.el('div', { class: 'rewrite-original-title', text: card.title }),
+      ui.el('p', { class: 'rewrite-original-body', text: card.body })
+    ]);
+    const area = ui.el('textarea', {
+      class: 'field-textarea rewrite-textarea',
+      maxlength: '1500',
+      placeholder: 'Rewrite this idea in your own words so it sticks...'
+    });
+    area.value = existing && existing.note ? existing.note : '';
+
+    let modal = null;
+    const saveBtn = ui.el('button', {
+      class: 'btn btn-primary', type: 'button', text: 'Save my version',
+      onclick: function () {
+        Ember.saved.updateNote(card, area.value);
+        Ember.emit('success');
+        if (modal) modal.close();
+        ui.toast('Saved in your own words.', 'ok');
+      }
+    });
+    modal = ui.openModal({
+      title: 'Make it mine',
+      content: ui.el('div', null, [
+        orig,
+        ui.el('label', { class: 'field-label', text: 'Your version' }),
+        area
+      ]),
+      actions: [
+        ui.el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: function () { if (modal) modal.close(); } }),
+        saveBtn
+      ]
+    });
+    area.focus();
+  }
+
+  function openStashEditor(stash) {
+    const ui = Ember.ui;
+    let color = (stash && stash.color) || Ember.saved.COLORS[0];
+    const input = ui.el('input', {
+      class: 'field-input', type: 'text', maxlength: '40', placeholder: 'Stash name...'
+    });
+    if (stash) input.value = stash.name;
+    let modal = null;
+    const content = ui.el('div', { class: 'settings-stack' }, [
+      ui.el('label', { class: 'field-label', text: 'Name' }),
+      input,
+      ui.el('label', { class: 'field-label', text: 'Color' }),
+      buildColorSwatches(color, function (hex) { color = hex; })
+    ]);
+    modal = ui.openModal({
+      title: stash ? 'Edit stash' : 'New stash',
+      content: content,
+      actions: [
+        ui.el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: function () { if (modal) modal.close(); } }),
+        ui.el('button', {
+          class: 'btn btn-primary', type: 'button', text: stash ? 'Save changes' : 'Create stash',
+          onclick: function () {
+            const name = input.value.trim();
+            if (!name) { ui.toast('Enter a stash name.', 'error'); return; }
+            if (stash) Ember.saved.updateStash(stash.id, name, color);
+            else Ember.saved.createStash(name, color);
+            Ember.emit('success');
+            if (modal) modal.close();
+          }
+        })
+      ]
+    });
+    input.focus();
+  }
+
+  if (!Ember.isAutoSync) {
+    Ember.cardActions = {
+      isSaved: Ember.saved.isSaved,
+      openSave: openSave,
+      openRewrite: openRewrite,
+      openStashEditor: openStashEditor
+    };
+    Ember.emit('cardActionsReady');
+  }
+})();
+// --- END 020 ---
+    // --- BEGIN 023 ---
+(function () {
+  'use strict';
+
+  function addDays(dayStr, delta) {
+    const parts = String(dayStr || Ember.todayKey()).split('-');
+    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+    dt.setDate(dt.getDate() + delta);
+    return Ember.todayKey(dt);
+  }
+
+  function getStreakStatus() {
+    const st = Ember.getState().streak;
+    const today = Ember.todayKey();
+    const yesterday = addDays(today, -1);
+    const active = st.lastDay === today || st.lastDay === yesterday;
+    return {
+      current: active ? st.current : 0,
+      best: st.best || 0,
+      lastDay: st.lastDay || '',
+      doneToday: st.lastDay === today
+    };
+  }
+
+  function recordActivity() {
+    const today = Ember.todayKey();
+    const yesterday = addDays(today, -1);
+    let updated = false;
+    Ember.mutateState(function (s) {
+      if (s.streak.lastDay === today) return;
+      if (s.streak.lastDay === yesterday) {
+        s.streak.current = (s.streak.current || 0) + 1;
+      } else {
+        s.streak.current = 1;
+      }
+      if (s.streak.current > (s.streak.best || 0)) {
+        s.streak.best = s.streak.current;
+      }
+      s.streak.lastDay = today;
+      updated = true;
+    });
+    const status = getStreakStatus();
+    if (updated) Ember.emit('streakUpdated', status);
+    return status;
+  }
+
+  function computeNext(entry, grade) {
+    const e = entry || {};
+    let interval = typeof e.interval === 'number' ? e.interval : 0;
+    let ease = typeof e.ease === 'number' ? e.ease : 2.5;
+    let reps = typeof e.reps === 'number' ? e.reps : 0;
+
+    if (grade === 1) {
+      reps = 0;
+      interval = 1;
+      ease = Math.max(1.3, Number((ease - 0.2).toFixed(2)));
+    } else if (grade === 2) {
+      reps = Math.max(1, reps);
+      interval = interval <= 1 ? 1 : Math.max(2, Math.round(interval * 1.2));
+      ease = Math.max(1.3, Number((ease - 0.15).toFixed(2)));
+    } else if (grade === 3) {
+      reps += 1;
+      if (reps === 1) interval = 1;
+      else if (reps === 2) interval = 6;
+      else interval = Math.max(2, Math.round(interval * ease));
+    } else {
+      reps += 1;
+      if (reps === 1) interval = 4;
+      else interval = Math.max(2, Math.round(interval * ease * 1.3));
+      ease = Math.min(3.2, Number((ease + 0.15).toFixed(2)));
+    }
+
+    return {
+      interval: interval,
+      ease: ease,
+      reps: reps,
+      dueDay: addDays(Ember.todayKey(), interval)
+    };
+  }
+
+  function getDueCards() {
+    const state = Ember.getState();
+    const today = Ember.todayKey();
+    return state.saved.filter(function (item) {
+      const rec = state.srs[item.id];
+      return !rec || !rec.dueDay || rec.dueDay <= today;
+    }).sort(function (a, b) {
+      const da = (state.srs[a.id] && state.srs[a.id].dueDay) || '';
+      const db = (state.srs[b.id] && state.srs[b.id].dueDay) || '';
+      return da.localeCompare(db);
+    });
+  }
+
+  function gradeCard(cardId, grade) {
+    const g = Math.min(4, Math.max(1, parseInt(grade, 10) || 3));
+    let next = null;
+    Ember.mutateState(function (s) {
+      next = computeNext(s.srs[cardId], g);
+      s.srs[cardId] = next;
+    });
+    Ember.emit('srsUpdated', { cardId: cardId, next: next });
+    return next;
+  }
+
+  Ember.streak = {
+    addDays: addDays,
+    getStatus: getStreakStatus,
+    recordActivity: recordActivity
+  };
+
+  Ember.srs = {
+    computeNext: computeNext,
+    getDueCards: getDueCards,
+    gradeCard: gradeCard,
+    getRecord: function (cardId) { return Ember.getState().srs[cardId] || null; }
+  };
+})();
+// --- END 023 ---
+    // --- BEGIN 024 ---
+(function () {
+  'use strict';
+
+  const PAGE_SIZE = 20;
+  let rootEl = null;
+  let activeStash = 'all';
+  let pageLimit = PAGE_SIZE;
+
+  function q(id) { return rootEl ? rootEl.querySelector('#' + id) : null; }
+
+  function stashById(id) {
+    return Ember.saved.getStashes().find(function (s) { return s.id === id; }) || null;
+  }
+
+  function renderStats() {
+    const st = Ember.streak.getStatus();
+    q('lib-streak-current').textContent = String(st.current);
+    q('lib-streak-best').textContent = 'Best: ' + st.best + (st.best === 1 ? ' day' : ' days') + (st.doneToday ? ' · Done today' : '');
+
+    const due = Ember.srs.getDueCards().length;
+    q('lib-review-due').textContent = String(due);
+    const startBtn = q('lib-start-review');
+    startBtn.disabled = due === 0 || !Ember.review;
+    q('lib-review-sub').textContent = due > 0
+      ? due + (due === 1 ? ' idea is' : ' ideas are') + ' ready to review today.'
+      : 'All caught up for today. Save more ideas or check back tomorrow.';
+  }
+
+  function renderStashes() {
+    const ui = Ember.ui;
+    const list = q('lib-stash-list');
+    list.textContent = '';
+    const stashes = Ember.saved.getStashes();
+    if (activeStash !== 'all' && !stashById(activeStash)) activeStash = 'all';
+    q('lib-total-saved').textContent = Ember.saved.countInStash('all') + ' saved';
+
+    const allBtn = ui.el('button', {
+      class: 'lib-stash-btn' + (activeStash === 'all' ? ' is-active' : ''),
+      type: 'button',
+      onclick: function () { Ember.emit('tap'); activeStash = 'all'; pageLimit = PAGE_SIZE; renderAll(); }
+    }, [
+      ui.el('span', { class: 'stash-pick-left' }, [ui.icon('library'), ui.el('span', { class: 'lib-stash-name', text: 'All Saved' })]),
+      ui.el('span', { class: 'badge', text: String(Ember.saved.countInStash('all')) })
+    ]);
+    list.appendChild(allBtn);
+
+    stashes.forEach(function (st) {
+      const dot = ui.el('span', { class: 'stash-dot' });
+      dot.style.background = st.color || Ember.saved.COLORS[0];
+      const pickBtn = ui.el('button', {
+        class: 'lib-stash-btn' + (activeStash === st.id ? ' is-active' : ''),
+        type: 'button',
+        onclick: function () { Ember.emit('tap'); activeStash = st.id; pageLimit = PAGE_SIZE; renderAll(); }
+      }, [
+        ui.el('span', { class: 'stash-pick-left' }, [dot, ui.el('span', { class: 'lib-stash-name', text: st.name })]),
+        ui.el('span', { class: 'badge', text: String(Ember.saved.countInStash(st.id)) })
+      ]);
+      const editBtn = ui.el('button', {
+        class: 'btn btn-icon btn-sm', type: 'button', 'aria-label': 'Edit ' + st.name,
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openStashEditor(st); }
+      }, ui.icon('pen'));
+      const delBtn = ui.el('button', {
+        class: 'btn btn-icon btn-sm btn-danger', type: 'button', 'aria-label': 'Delete ' + st.name,
+        onclick: async function () {
+          const ok = await ui.confirm({
+            title: 'Delete stash "' + st.name + '"?',
+            message: 'Saved ideas in this stash will be kept and moved to another stash.',
+            confirmLabel: 'Delete',
+            danger: true
+          });
+          if (!ok) return;
+          Ember.saved.deleteStash(st.id);
+          ui.toast('Stash deleted.');
+        }
+      }, ui.icon('trash'));
+      list.appendChild(ui.el('div', { class: 'lib-stash-row' }, [pickBtn, editBtn, delBtn]));
+    });
+  }
+
+  function buildSavedCard(item) {
+    const ui = Ember.ui;
+    const st = stashById(item.stashId);
+    const metaBadges = [ui.el('span', { class: 'idea-type-pill', text: item.type || 'idea' })];
+    if (st) {
+      const dot = ui.el('span', { class: 'stash-dot' });
+      dot.style.background = st.color;
+      metaBadges.push(ui.el('span', { class: 'badge' }, [dot, ui.el('span', { text: st.name })]));
+    }
+    const kids = [
+      ui.el('div', { class: 'saved-item-top' }, [
+        ui.el('div', { class: 'idea-actions-left' }, metaBadges),
+        ui.el('span', { class: 'idea-ai-pill', text: item.origin === 'book' ? 'Book card' : 'AI-written' })
+      ]),
+      ui.el('h3', { class: 'idea-title', text: item.title }),
+      ui.el('p', { class: 'idea-body', text: item.body })
+    ];
+    if (item.attribution) kids.push(ui.el('p', { class: 'idea-attr', text: '— ' + item.attribution }));
+    if (item.note) {
+      kids.push(ui.el('div', { class: 'saved-note-box' }, [
+        ui.el('div', { class: 'saved-note-lbl', text: 'Your words' }),
+        ui.el('p', { class: 'saved-note-text', text: item.note })
+      ]));
+    }
+    kids.push(ui.el('div', { class: 'saved-item-actions' }, [
+      ui.el('button', {
+        class: 'btn btn-sm', type: 'button',
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(item); }
+      }, [ui.icon('pen'), ui.el('span', { text: item.note ? 'Edit my words' : 'Make it mine' })]),
+      ui.el('button', {
+        class: 'btn btn-sm', type: 'button',
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(item); }
+      }, [ui.icon('folder'), ui.el('span', { text: 'Move stash' })]),
+      ui.el('button', {
+        class: 'btn btn-sm btn-danger', type: 'button',
+        onclick: async function () {
+          const ok = await ui.confirm({
+            title: 'Remove saved idea?',
+            message: 'This will remove it from your Library and review schedule.',
+            confirmLabel: 'Remove',
+            danger: true
+          });
+          if (ok) { Ember.saved.removeSaved(item.id); ui.toast('Removed from Library.'); }
+        }
+      }, [ui.icon('trash'), ui.el('span', { text: 'Remove' })])
+    ]));
+    return ui.el('article', { class: 'surface-card saved-item-card', lang: item.language || 'en' }, kids);
+  }
+
+  function renderSavedList() {
+    const items = Ember.saved.getAllSaved(activeStash);
+    const curStash = activeStash === 'all' ? null : stashById(activeStash);
+    q('lib-filter-title').textContent = curStash ? curStash.name : 'All Saved';
+    q('lib-filter-count').textContent = String(items.length);
+
+    const list = q('lib-saved-list');
+    list.textContent = '';
+    const slice = items.slice(0, pageLimit);
+    const frag = document.createDocumentFragment();
+    slice.forEach(function (it) { frag.appendChild(buildSavedCard(it)); });
+    list.appendChild(frag);
+
+    q('lib-more-wrap').classList.toggle('hidden', items.length <= pageLimit);
+    q('lib-empty').classList.toggle('hidden', items.length > 0);
+    q('lib-empty-text').textContent = activeStash === 'all'
+      ? 'No saved ideas yet. Save cards from your Feed or Books to build your Library.'
+      : 'No saved ideas in this stash yet.';
+  }
+
+  function renderAll() {
+    if (!rootEl) return;
+    renderStats();
+    renderStashes();
+    renderSavedList();
+  }
+
+  function onMount(sec) {
+    rootEl = sec;
+    q('lib-new-stash').addEventListener('click', function () {
+      Ember.emit('tap');
+      Ember.cardActions.openStashEditor(null);
+    });
+    q('lib-start-review').addEventListener('click', function () {
+      Ember.emit('tap');
+      if (Ember.review) Ember.review.start();
+    });
+    q('lib-load-more').addEventListener('click', function () {
+      pageLimit += PAGE_SIZE;
+      renderSavedList();
+    });
+    ['savedChanged', 'streakUpdated', 'srsUpdated', 'stateChanged', 'reviewReady'].forEach(function (ev) {
+      Ember.on(ev, renderAll);
+    });
+    renderAll();
+  }
+
+  Ember.registerScreen('library', {
+    title: 'Library',
+    icon: 'library',
+    order: 3,
+    templateId: 'tpl-screen-library',
+    onMount: onMount,
+    onEnter: renderAll
+  });
+})();
+// --- END 024 ---
+    // --- BEGIN 025 ---
+(function () {
+  'use strict';
+
+  const GRADES = [
+    { grade: 1, label: 'Again', key: '1', cls: 'btn-danger' },
+    { grade: 2, label: 'Hard', key: '2', cls: '' },
+    { grade: 3, label: 'Good', key: '3', cls: 'btn-primary' },
+    { grade: 4, label: 'Easy', key: '4', cls: '' }
+  ];
+
+  function fmtInterval(days) {
+    return days === 1 ? '1 day' : days + ' days';
+  }
+
+  function startReview() {
+    const queue = Ember.srs.getDueCards();
+    if (!queue.length) {
+      Ember.ui.toast('No cards due for review right now.');
+      return;
+    }
+
+    const ui = Ember.ui;
+    const total = queue.length;
+    let idx = 0;
+    let revealed = false;
+    let finished = false;
+    let modal = null;
+
+    const wrap = ui.el('div', { class: 'rev-wrap' });
+
+    function onKey(e) {
+      if (finished) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (modal) modal.close();
+        }
+        return;
+      }
+      if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        revealed = true;
+        renderStep();
+      } else if (revealed && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) {
+        e.preventDefault();
+        rateCurrent(parseInt(e.key, 10));
+      }
+    }
+
+    function rateCurrent(grade) {
+      const card = queue[idx];
+      if (!card) return;
+      Ember.srs.gradeCard(card.id, grade);
+      Ember.emit('tap');
+      idx++;
+      revealed = false;
+      if (idx >= total) {
+        finished = true;
+        Ember.streak.recordActivity();
+        Ember.emit('success');
+      }
+      renderStep();
+    }
+
+    function renderStep() {
+      wrap.textContent = '';
+
+      if (finished) {
+        const st = Ember.streak.getStatus();
+        wrap.appendChild(ui.el('div', { class: 'feed-end' }, [
+          ui.el('span', { class: 'streak-flame', 'aria-hidden': 'true' }, ui.icon('flame', 'ico-fill')),
+          ui.el('h3', { text: 'Review complete' }),
+          ui.el('p', { class: 'field-help', text: 'Reviewed ' + total + (total === 1 ? ' idea' : ' ideas') + '. Current streak: ' + st.current + (st.current === 1 ? ' day.' : ' days.') }),
+          ui.el('button', {
+            class: 'btn btn-primary', type: 'button', text: 'Done',
+            onclick: function () { if (modal) modal.close(); }
+          })
+        ]));
+        return;
+      }
+
+      const card = queue[idx];
+      const pct = Math.round((idx / total) * 100);
+      const fill = ui.el('div', { class: 'progress-fill' });
+      fill.style.width = pct + '%';
+
+      wrap.appendChild(ui.el('div', { class: 'rev-head-row' }, [
+        ui.el('span', { class: 'badge', text: (idx + 1) + ' of ' + total }),
+        ui.el('span', { class: 'idea-type-pill', text: card.type || 'idea' })
+      ]));
+      wrap.appendChild(ui.el('div', { class: 'progress-track', 'aria-hidden': 'true' }, fill));
+
+      const cardKids = [
+        ui.el('span', { class: 'idea-topic', text: card.topic || card.type || 'Idea' }),
+        ui.el('h3', { class: 'idea-title', text: card.title })
+      ];
+      if (!revealed) {
+        cardKids.push(ui.el('p', { class: 'field-help', text: 'Try to recall the key idea before revealing.' }));
+      } else {
+        cardKids.push(ui.el('p', { class: 'idea-body', text: card.body }));
+        if (card.attribution) cardKids.push(ui.el('p', { class: 'idea-attr', text: '— ' + card.attribution }));
+        if (card.note) {
+          cardKids.push(ui.el('div', { class: 'saved-note-box' }, [
+            ui.el('div', { class: 'saved-note-lbl', text: 'Your words' }),
+            ui.el('p', { class: 'saved-note-text', text: card.note })
+          ]));
+        }
+      }
+      wrap.appendChild(ui.el('div', { class: 'rev-card-box', lang: card.language || 'en' }, cardKids));
+
+      if (!revealed) {
+        wrap.appendChild(ui.el('button', {
+          class: 'btn btn-primary rev-reveal-btn', type: 'button', text: 'Show answer',
+          onclick: function () { Ember.emit('tap'); revealed = true; renderStep(); }
+        }));
+      } else {
+        const rec = Ember.srs.getRecord(card.id);
+        const grid = ui.el('div', { class: 'rev-ratings' }, GRADES.map(function (g) {
+          const preview = Ember.srs.computeNext(rec, g.grade);
+          return ui.el('button', {
+            class: 'btn rev-rate-btn ' + g.cls,
+            type: 'button',
+            onclick: function () { rateCurrent(g.grade); }
+          }, [
+            ui.el('span', { text: g.label }),
+            ui.el('span', { class: 'rev-rate-sub', text: fmtInterval(preview.interval) }),
+            ui.el('span', { class: 'rev-kbd-tag', text: '[' + g.key + ']' })
+          ]);
+        }));
+        wrap.appendChild(grid);
+      }
+    }
+
+    document.addEventListener('keydown', onKey);
+    modal = ui.openModal({
+      title: 'Spaced Review',
+      content: wrap,
+      onClose: function () { document.removeEventListener('keydown', onKey); }
+    });
+    renderStep();
+  }
+
+  if (!Ember.isAutoSync) {
+    Ember.review = { start: startReview };
+    Ember.emit('reviewReady');
+  }
+})();
+// --- END 025 ---
+    // --- BEGIN 028 ---
+(function () {
+  'use strict';
+
+  function langDirective() {
+    const lang = Ember.getState().prefs.language;
+    if (lang === 'bn') return 'Write all titles, focus lines, and card text in natural, idiomatic Bangla (language: "bn").';
+    if (lang === 'both') return 'Write in clear English (language: "en") or natural Bangla (language: "bn") to match the book.';
+    return 'Write in clear English (language: "en").';
+  }
+
+  function prefsLine() {
+    const p = Ember.getState().prefs.preferencesText;
+    return p ? 'Reader preferences: ' + p : '';
+  }
+
+  async function fetchOutline(title, author) {
+    const prompt = [
+      'Create a structured chapter-by-chapter reading outline for this book:',
+      'Title: ' + title,
+      'Author: ' + (author || 'Unknown'),
+      'Return JSON: {"chapters": [{"title": "...", "focus": "..."}]}',
+      'Include 8 to 30 chapters matching the book. Each item needs a title (<=100 chars) and one-line focus (<=160 chars) in original words.',
+      langDirective(),
+      prefsLine()
+    ].filter(Boolean).join('\n');
+
+    const res = await Ember.ai.generateJSON(prompt, { temperature: 0.6 });
+    const raw = Array.isArray(res) ? res : (res && Array.isArray(res.chapters) ? res.chapters : null);
+    if (!raw || !raw.length) throw new Error('Could not read a chapter outline from Gemini.');
+    const chapters = [];
+    for (let i = 0; i < raw.length && chapters.length < 30; i++) {
+      const it = raw[i];
+      if (!it || typeof it !== 'object') continue;
+      const t = typeof it.title === 'string' ? it.title.trim().slice(0, 100) : '';
+      const f = typeof it.focus === 'string' ? it.focus.trim().slice(0, 180) : '';
+      if (t) chapters.push({ title: t, focus: f || 'Key ideas from this chapter.' });
+    }
+    if (chapters.length < 4) throw new Error('Outline had too few valid chapters. Please try again.');
+    return chapters;
+  }
+
+  async function generateOutlineForActive() {
+    const active = Ember.getState().books.active;
+    if (!active) return null;
+    const chapters = await fetchOutline(active.title, active.author);
+    Ember.mutateState(function (s) {
+      if (s.books.active && s.books.active.id === active.id) s.books.active.outline = chapters;
+    });
+    Ember.emit('booksUpdated');
+    return chapters;
+  }
+
+  async function addBook(title, author) {
+    const t = String(title || '').trim().slice(0, 140);
+    const a = String(author || '').trim().slice(0, 100);
+    if (!t) throw new Error('Enter a book title.');
+    const entry = { id: Ember.uid('bk'), title: t, author: a || 'Unknown', addedAt: Date.now() };
+    if (Ember.getState().books.active) {
+      Ember.mutateState(function (s) { s.books.queue.push(entry); });
+      Ember.emit('booksUpdated');
+      return { queued: true, book: entry };
+    }
+    const outline = await fetchOutline(entry.title, entry.author);
+    const active = {
+      id: entry.id, title: entry.title, author: entry.author,
+      outline: outline, currentChapter: 0, completedChapters: [], startedAt: Date.now()
+    };
+    Ember.mutateState(function (s) { s.books.active = active; });
+    Ember.emit('booksUpdated');
+    return { queued: false, book: active };
+  }
+
+  async function loadChapter(chapterIndex) {
+    const book = Ember.getState().books.active;
+    if (!book || !book.outline || !book.outline[chapterIndex]) throw new Error('Chapter not found.');
+    const cached = await Ember.idb.getChapterCards(book.id, chapterIndex);
+    if (cached && cached.length) return cached;
+
+    const ch = book.outline[chapterIndex];
+    const prompt = [
+      'Write 6 to 10 meaningful idea cards summarizing the key concepts of this book chapter:',
+      'Book: ' + book.title + ' by ' + book.author,
+      'Chapter ' + (chapterIndex + 1) + ': ' + ch.title + ' — ' + ch.focus,
+      'Return JSON: {"cards": [...]}',
+      'Each card MUST have keys: type (idea, fact, story, reflection, or challenge), language ("en" or "bn"), topic, title, body, attribution, tags (1-3 short tags).',
+      'Strict rules: Original wording only. NEVER copy passages or quotes from the book. Set attribution to "' + book.title + ' — Ch. ' + (chapterIndex + 1) + '".',
+      langDirective(),
+      prefsLine()
+    ].filter(Boolean).join('\n');
+
+    const res = await Ember.ai.generateJSON(prompt, { temperature: 0.7 });
+    const raw = Array.isArray(res) ? res : (res && Array.isArray(res.cards) ? res.cards : null);
+    if (!raw || !raw.length) throw new Error('Gemini returned malformed chapter cards.');
+    const valid = [];
+    for (let i = 0; i < raw.length && valid.length < 10; i++) {
+      const c = Ember.cards.validateCard(raw[i], 'book');
+      if (c) valid.push(c);
+    }
+    if (!valid.length) throw new Error('No valid chapter cards were generated. Please try again.');
+    await Ember.idb.saveChapterCards(book.id, chapterIndex, valid);
+    return valid;
+  }
+
+  function finishChapter(chapterIndex) {
+    const active = Ember.getState().books.active;
+    if (!active) return { bookFinished: false };
+    let bookFinished = false, finishedBook = null, nextBook = null;
+    const total = (active.outline && active.outline.length) || 0;
+
+    Ember.mutateState(function (s) {
+      const bk = s.books.active;
+      if (!bk) return;
+      if (bk.completedChapters.indexOf(chapterIndex) === -1) bk.completedChapters.push(chapterIndex);
+      if (chapterIndex + 1 < total) {
+        bk.currentChapter = Math.max(bk.currentChapter || 0, chapterIndex + 1);
+      } else {
+        bookFinished = true;
+        finishedBook = { id: bk.id, title: bk.title, author: bk.author, totalChapters: total, finishedAt: Date.now() };
+        s.books.finished.unshift(finishedBook);
+        if (s.books.queue.length) {
+          const nxt = s.books.queue.shift();
+          nextBook = { id: nxt.id, title: nxt.title, author: nxt.author, outline: [], currentChapter: 0, completedChapters: [], startedAt: Date.now() };
+          s.books.active = nextBook;
+        } else {
+          s.books.active = null;
+        }
+      }
+    });
+
+    Ember.streak.recordActivity();
+    if (finishedBook) Ember.idb.deleteBookChapters(finishedBook.id).catch(function () {});
+    Ember.emit('booksUpdated');
+    return { bookFinished: bookFinished, finishedBook: finishedBook, nextBook: nextBook };
+  }
+
+  function removeFromQueue(bookId) {
+    Ember.mutateState(function (s) { s.books.queue = s.books.queue.filter(function (b) { return b.id !== bookId; }); });
+    Ember.emit('booksUpdated');
+  }
+
+  function abandonActiveBook() {
+    const cur = Ember.getState().books.active;
+    if (!cur) return;
+    Ember.mutateState(function (s) {
+      if (s.books.queue.length) {
+        const nxt = s.books.queue.shift();
+        s.books.active = { id: nxt.id, title: nxt.title, author: nxt.author, outline: [], currentChapter: 0, completedChapters: [], startedAt: Date.now() };
+      } else {
+        s.books.active = null;
+      }
+    });
+    Ember.idb.deleteBookChapters(cur.id).catch(function () {});
+    Ember.emit('booksUpdated');
+  }
+
+  Ember.books = {
+    addBook: addBook,
+    generateOutlineForActive: generateOutlineForActive,
+    loadChapter: loadChapter,
+    finishChapter: finishChapter,
+    removeFromQueue: removeFromQueue,
+    abandonActiveBook: abandonActiveBook
+  };
+})();
+// --- END 028 ---
+    // --- BEGIN 029 ---
+(function () {
+  'use strict';
+
+  let rootEl = null;
+  let loadingChapter = -1;
+  let loadingOutline = false;
+
+  function q(id) { return rootEl ? rootEl.querySelector('#' + id) : null; }
+
+  function showView(mode) {
+    if (!rootEl) return;
+    q('books-overview').classList.toggle('hidden', mode !== 'overview');
+    q('books-reader').classList.toggle('hidden', mode !== 'reader');
+    q('books-celebrate').classList.toggle('hidden', mode !== 'celebrate');
+  }
+
+  function showCelebrate(finishedBook, nextBook) {
+    showView('celebrate');
+    q('books-celebrate-msg').textContent = nextBook
+      ? 'You finished "' + finishedBook.title + '". "' + nextBook.title + '" is now your active book!'
+      : 'You finished "' + finishedBook.title + '". Your queue is empty — add your next book whenever you are ready.';
+    if (nextBook && !nextBook.outline.length && Ember.ai.hasKey()) {
+      Ember.books.generateOutlineForActive().catch(function () {});
+    }
+  }
+
+  function openAddModal() {
+    const ui = Ember.ui;
+    const hasActive = Boolean(Ember.getState().books.active);
+    const titleIn = ui.el('input', { class: 'field-input', type: 'text', maxlength: '140', placeholder: 'e.g. Atomic Habits' });
+    const authorIn = ui.el('input', { class: 'field-input', type: 'text', maxlength: '100', placeholder: 'e.g. James Clear' });
+    const errEl = ui.el('p', { class: 'key-test-msg is-err hidden' });
+    let modal = null;
+
+    const addBtn = ui.el('button', {
+      class: 'btn btn-primary', type: 'button', text: hasActive ? 'Add to queue' : 'Create outline',
+      onclick: async function () {
+        const title = titleIn.value.trim(), author = authorIn.value.trim();
+        if (!title) { errEl.textContent = 'Please enter a book title.'; errEl.classList.remove('hidden'); return; }
+        errEl.classList.add('hidden');
+        addBtn.disabled = true;
+        addBtn.textContent = hasActive ? 'Adding...' : 'Generating outline...';
+        try {
+          const res = await Ember.books.addBook(title, author);
+          Ember.emit('success');
+          if (modal) modal.close();
+          ui.toast(res.queued ? 'Added to Up Next queue.' : 'Book outline ready!', 'ok');
+        } catch (err) {
+          errEl.textContent = (err && err.message) || 'Could not add book.';
+          errEl.classList.remove('hidden');
+          addBtn.disabled = false;
+          addBtn.textContent = hasActive ? 'Add to queue' : 'Create outline';
+        }
+      }
+    });
+
+    modal = ui.openModal({
+      title: 'Add a book',
+      content: ui.el('div', { class: 'settings-stack' }, [
+        ui.el('div', null, [ui.el('label', { class: 'field-label', text: 'Book title' }), titleIn]),
+        ui.el('div', null, [ui.el('label', { class: 'field-label', text: 'Author' }), authorIn]),
+        ui.el('p', { class: 'field-help', text: hasActive ? 'You already have an active book. This book will join your Up Next queue.' : 'Ember will call Gemini once to build a chapter-by-chapter outline.' }),
+        errEl
+      ]),
+      actions: [
+        ui.el('button', { class: 'btn', type: 'button', text: 'Cancel', onclick: function () { if (modal) modal.close(); } }),
+        addBtn
+      ]
+    });
+    titleIn.focus();
+  }
+
+  async function handleOpenChapter(idx) {
+    if (loadingChapter !== -1) return;
+    loadingChapter = idx; renderAll();
+    try {
+      const cards = await Ember.books.loadChapter(idx);
+      loadingChapter = -1;
+      if (Ember.bookReader) {
+        showView('reader');
+        Ember.bookReader.open(Ember.getState().books.active, idx, cards);
+      } else {
+        renderAll();
+        Ember.ui.toast('Chapter loaded (' + cards.length + ' cards).', 'ok');
+      }
+    } catch (err) {
+      loadingChapter = -1; renderAll();
+      Ember.emit('error');
+      Ember.ui.toast((err && err.message) || 'Failed to load chapter.', 'error');
+    }
+  }
+
+  function renderActive() {
+    const ui = Ember.ui, wrap = q('books-active-wrap');
+    wrap.textContent = '';
+    const bk = Ember.getState().books.active;
+    if (!bk) {
+      wrap.appendChild(ui.el('section', { class: 'surface-card feed-end book-hero' }, [
+        ui.el('span', { class: 'brand-flame', 'aria-hidden': 'true' }, ui.icon('book')),
+        ui.el('h2', { text: 'No active book' }),
+        ui.el('p', { class: 'field-help', text: 'Read one book at a time, chapter by chapter as idea cards, at your own pace.' }),
+        ui.el('button', { class: 'btn btn-primary', type: 'button', text: 'Add your first book', onclick: openAddModal })
+      ]));
+      return;
+    }
+
+    const total = bk.outline ? bk.outline.length : 0;
+    const doneCount = bk.completedChapters ? bk.completedChapters.length : 0;
+    const fill = ui.el('div', { class: 'progress-fill' });
+    fill.style.width = (total ? Math.round((doneCount / total) * 100) : 0) + '%';
+
+    const dropBtn = ui.el('button', {
+      class: 'btn btn-sm btn-danger', type: 'button', text: 'Remove',
+      onclick: async function () {
+        const ok = await ui.confirm({ title: 'Remove "' + bk.title + '"?', message: 'This removes the active book and promotes the next queued book if available.', confirmLabel: 'Remove', danger: true });
+        if (!ok) return;
+        Ember.books.abandonActiveBook();
+        const nxt = Ember.getState().books.active;
+        if (nxt && !nxt.outline.length && Ember.ai.hasKey()) Ember.books.generateOutlineForActive().catch(function () {});
+      }
+    });
+
+    const kids = [
+      ui.el('div', { class: 'book-hero-top' }, [
+        ui.el('div', null, [ui.el('h2', { class: 'book-hero-title', text: bk.title }), ui.el('p', { class: 'book-hero-author', text: 'by ' + bk.author })]),
+        ui.el('div', { class: 'feed-head-actions' }, [ui.el('span', { class: 'badge', text: doneCount + ' / ' + total + ' chapters' }), dropBtn])
+      ]),
+      ui.el('div', { class: 'progress-track', 'aria-hidden': 'true' }, fill),
+      ui.el('div', { class: 'book-ai-notice' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-generated outline, may differ from the real book.' })])
+    ];
+
+    if (!total) {
+      kids.push(ui.el('button', {
+        class: 'btn btn-primary', type: 'button', disabled: loadingOutline,
+        text: loadingOutline ? 'Generating outline...' : 'Generate chapter outline',
+        onclick: async function () {
+          loadingOutline = true; renderAll();
+          try { await Ember.books.generateOutlineForActive(); ui.toast('Outline ready!', 'ok'); }
+          catch (err) { ui.toast((err && err.message) || 'Could not generate outline.', 'error'); }
+          finally { loadingOutline = false; renderAll(); }
+        }
+      }));
+    } else {
+      const chList = ui.el('div', { class: 'chapter-list' });
+      bk.outline.forEach(function (ch, idx) {
+        const isDone = bk.completedChapters.indexOf(idx) !== -1;
+        const isCur = idx === bk.currentChapter && !isDone;
+        const isLocked = idx > bk.currentChapter && !isDone;
+        const action = isLocked ? ui.el('span', { class: 'badge', text: 'Locked' }) : ui.el('button', {
+          class: 'btn btn-sm' + (isCur ? ' btn-primary' : ''), type: 'button', disabled: loadingChapter !== -1,
+          text: loadingChapter === idx ? 'Loading...' : (isDone ? 'Re-read' : 'Load chapter'),
+          onclick: function () { Ember.emit('tap'); handleOpenChapter(idx); }
+        });
+        chList.appendChild(ui.el('div', { class: 'chapter-row' + (isCur ? ' is-current' : '') + (isDone ? ' is-done' : '') + (isLocked ? ' is-locked' : '') }, [
+          ui.el('div', { class: 'chapter-row-left' }, [
+            ui.el('span', { class: 'chapter-num' }, isDone ? ui.icon('check') : String(idx + 1)),
+            ui.el('div', { class: 'chapter-info' }, [ui.el('div', { class: 'chapter-title', text: ch.title }), ui.el('p', { class: 'chapter-focus', text: ch.focus })])
+          ]),
+          action
+        ]));
+      });
+      kids.push(chList);
+    }
+    wrap.appendChild(ui.el('section', { class: 'surface-card book-hero' }, kids));
+  }
+
+  function renderSideLists() {
+    const ui = Ember.ui, books = Ember.getState().books;
+    const qList = q('books-queue-list'), fList = q('books-finished-list');
+    qList.textContent = ''; fList.textContent = '';
+    q('books-queue-count').textContent = String(books.queue.length);
+    q('books-done-count').textContent = String(books.finished.length);
+
+    if (!books.queue.length) qList.appendChild(ui.el('p', { class: 'field-help', text: 'No books queued yet.' }));
+    else books.queue.forEach(function (b) {
+      qList.appendChild(ui.el('div', { class: 'book-mini-row' }, [
+        ui.el('div', null, [ui.el('div', { class: 'book-mini-title', text: b.title }), ui.el('div', { class: 'book-mini-author', text: b.author })]),
+        ui.el('button', { class: 'btn btn-icon btn-sm btn-danger', type: 'button', 'aria-label': 'Remove ' + b.title, onclick: function () { Ember.emit('tap'); Ember.books.removeFromQueue(b.id); } }, ui.icon('trash'))
+      ]));
+    });
+
+    if (!books.finished.length) fList.appendChild(ui.el('p', { class: 'field-help', text: 'Finished books will appear here.' }));
+    else books.finished.forEach(function (b) {
+      fList.appendChild(ui.el('div', { class: 'book-mini-row' }, [
+        ui.el('div', null, [ui.el('div', { class: 'book-mini-title', text: b.title }), ui.el('div', { class: 'book-mini-author', text: b.author })]),
+        ui.el('span', { class: 'badge', text: (b.totalChapters || 0) + ' ch' })
+      ]));
+    });
+  }
+
+  function renderAll() { if (rootEl) { renderActive(); renderSideLists(); } }
+
+  function onMount(sec) {
+    rootEl = sec;
+    q('books-add-btn').addEventListener('click', function () { Ember.emit('tap'); openAddModal(); });
+    q('books-celebrate-ok').addEventListener('click', function () { Ember.emit('tap'); showView('overview'); renderAll(); });
+    Ember.on('booksUpdated', renderAll);
+    Ember.on('stateChanged', renderAll);
+    renderAll();
+  }
+
+  Ember.booksUi = { render: renderAll, showOverview: function () { showView('overview'); renderAll(); }, showCelebrate: showCelebrate, openAddModal: openAddModal };
+
+  Ember.registerScreen('books', {
+    title: 'Books', icon: 'book', order: 2,
+    kbdHint: 'Reader keys: Left/Right arrows move cards, S save, Esc close',
+    templateId: 'tpl-screen-books', onMount: onMount, onEnter: renderAll,
+    onLeave: function () { if (Ember.bookReader) Ember.bookReader.close(true); showView('overview'); }
+  });
+})();
+// --- END 029 ---
+    // --- BEGIN 030 ---
+(function () {
+  'use strict';
+
+  let activeBook = null;
+  let chIndex = 0;
+  let cards = [];
+  let cardIdx = 0;
+  let keyHandler = null;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let bound = false;
+
+  function q(id) { return document.getElementById(id); }
+
+  function renderCard() {
+    const stage = q('reader-stage');
+    if (!stage || !cards.length) return;
+    const ui = Ember.ui;
+    const card = cards[cardIdx];
+    const total = cards.length;
+    const isLast = cardIdx === total - 1;
+
+    const chTitle = activeBook && activeBook.outline && activeBook.outline[chIndex]
+      ? 'Ch. ' + (chIndex + 1) + ': ' + activeBook.outline[chIndex].title
+      : 'Chapter ' + (chIndex + 1);
+    q('reader-ch-title').textContent = chTitle;
+    q('reader-card-pos').textContent = (cardIdx + 1) + ' / ' + total;
+    q('reader-progress-fill').style.width = Math.round(((cardIdx + 1) / total) * 100) + '%';
+    q('reader-prev-btn').disabled = cardIdx === 0;
+    q('reader-next-label').textContent = isLast ? 'Finish chapter' : 'Next';
+
+    const art = ui.el('div', { class: 'idea-card-art' }, [
+      Ember.cards.createCardArt(card.type, card.topic, 'bk_' + card.id),
+      ui.el('div', { class: 'idea-card-art-badges' }, [
+        ui.el('span', { class: 'idea-type-pill', text: card.type || 'idea' }),
+        ui.el('span', { class: 'idea-ai-pill' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-written' })])
+      ])
+    ]);
+
+    const bodyKids = [
+      ui.el('span', { class: 'idea-topic', text: card.topic || 'Book idea' }),
+      ui.el('h2', { class: 'idea-title', text: card.title }),
+      ui.el('p', { class: 'idea-body', text: card.body })
+    ];
+    if (card.attribution) bodyKids.push(ui.el('p', { class: 'idea-attr', text: '— ' + card.attribution }));
+    if (card.tags && card.tags.length) {
+      bodyKids.push(ui.el('div', { class: 'idea-tags' }, card.tags.map(function (t) {
+        return ui.el('span', { class: 'idea-tag', text: t });
+      })));
+    }
+
+    const actionBtns = [];
+    if (Ember.cardActions) {
+      const saved = Ember.cardActions.isSaved(card.id);
+      actionBtns.push(ui.el('button', {
+        class: 'btn btn-sm' + (saved ? ' is-active' : ''), type: 'button',
+        'aria-pressed': saved ? 'true' : 'false',
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(card); }
+      }, [ui.icon('bookmark'), ui.el('span', { text: saved ? 'Saved' : 'Save' })]));
+      actionBtns.push(ui.el('button', {
+        class: 'btn btn-sm', type: 'button',
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(card); }
+      }, [ui.icon('pen'), ui.el('span', { text: 'Make it mine' })]));
+    }
+
+    stage.textContent = '';
+    stage.appendChild(ui.el('article', { class: 'idea-card', lang: card.language || 'en' }, [
+      art,
+      ui.el('div', { class: 'idea-card-content' }, bodyKids),
+      ui.el('div', { class: 'idea-actions' }, ui.el('div', { class: 'idea-actions-left' }, actionBtns))
+    ]));
+  }
+
+  function stepPrev() {
+    if (cardIdx > 0) { Ember.emit('tap'); cardIdx--; renderCard(); }
+  }
+
+  function stepNext() {
+    if (!cards.length) return;
+    if (cardIdx < cards.length - 1) { Ember.emit('tap'); cardIdx++; renderCard(); return; }
+    const res = Ember.books.finishChapter(chIndex);
+    Ember.emit('success');
+    close(true);
+    if (res.bookFinished) {
+      Ember.booksUi.showCelebrate(res.finishedBook, res.nextBook);
+    } else {
+      Ember.booksUi.showOverview();
+      Ember.ui.toast('Chapter completed! Next chapter unlocked.', 'ok');
+    }
+  }
+
+  function stopKeys() {
+    if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+  }
+
+  function startKeys() {
+    stopKeys();
+    keyHandler = function (e) {
+      if (Ember.ui.hasOpenModal()) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); stepNext(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); stepPrev(); }
+      else if (e.key === 's' && cards[cardIdx] && Ember.cardActions) {
+        e.preventDefault(); Ember.emit('tap'); Ember.cardActions.openSave(cards[cardIdx]);
+      } else if (e.key === 'Escape') { e.preventDefault(); close(false); }
+    };
+    document.addEventListener('keydown', keyHandler);
+  }
+
+  function bindControls() {
+    if (bound) return;
+    const back = q('reader-back-btn'), prev = q('reader-prev-btn');
+    const next = q('reader-next-btn'), stage = q('reader-stage');
+    if (!back || !prev || !next || !stage) return;
+    bound = true;
+
+    back.addEventListener('click', function () { Ember.emit('tap'); close(false); });
+    prev.addEventListener('click', stepPrev);
+    next.addEventListener('click', stepNext);
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches[0]) { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) stepNext(); else stepPrev();
+      }
+    }, { passive: true });
+  }
+
+  function open(book, index, chapterCards) {
+    bindControls();
+    activeBook = book;
+    chIndex = index;
+    cards = Array.isArray(chapterCards) ? chapterCards : [];
+    cardIdx = 0;
+    renderCard();
+    startKeys();
+  }
+
+  function close(silent) {
+    stopKeys();
+    activeBook = null;
+    cards = [];
+    if (!silent && Ember.booksUi) Ember.booksUi.showOverview();
+  }
+
+  Ember.on('savedChanged', function () { if (activeBook && cards.length) renderCard(); });
+
+  if (!Ember.isAutoSync) {
+    Ember.bookReader = { open: open, close: close };
+  }
+})();
+// --- END 030 ---
+    // --- BEGIN 032 ---
+(function () {
+  'use strict';
+
+  if (Ember.isAutoSync) return;
+  let mounted = false;
+
+  function isPlainObj(v) {
+    return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function isValidBackup(raw) {
+    if (!isPlainObj(raw)) return false;
+    if (typeof raw.schemaVersion !== 'number' || raw.schemaVersion < 1) return false;
+    if (!isPlainObj(raw.prefs)) return false;
+    if (!Array.isArray(raw.stashes) || !Array.isArray(raw.saved)) return false;
+    if (!isPlainObj(raw.srs) || !isPlainObj(raw.streak) || !isPlainObj(raw.books)) return false;
+    if (!Array.isArray(raw.books.queue) || !Array.isArray(raw.books.finished)) return false;
+    return true;
+  }
+
+  function handleExport() {
+    if (!window.DataSync || typeof DataSync.exportJSON !== 'function') {
+      Ember.ui.toast('Backup helper (dataSync.js) is unavailable.', 'error');
+      return;
+    }
+    const data = window.getLocalData();
+    delete data.apiKey;
+    DataSync.exportJSON(data, 'ember-backup.json');
+    Ember.emit('success');
+    Ember.ui.toast('Backup downloaded (ember-backup.json).', 'ok');
+  }
+
+  async function handleImportFile(file) {
+    if (!file) return;
+    if (!window.DataSync || typeof DataSync.importJSON !== 'function') {
+      Ember.ui.toast('Import helper (dataSync.js) is unavailable.', 'error');
+      return;
+    }
+    let parsed;
+    try {
+      parsed = await DataSync.importJSON(file);
+    } catch (err) {
+      Ember.emit('error');
+      Ember.ui.toast('Could not read JSON file. Check that it is a valid backup.', 'error');
+      return;
+    }
+
+    if (!isValidBackup(parsed)) {
+      Ember.emit('error');
+      Ember.ui.toast('This file is not a valid Ember backup.', 'error');
+      return;
+    }
+
+    const summary = parsed.saved.length + ' saved ideas, ' +
+      parsed.stashes.length + ' stashes, ' +
+      (parsed.books.finished.length + (parsed.books.active ? 1 : 0)) + ' books.';
+
+    const ok = await Ember.ui.confirm({
+      title: 'Replace local data with backup?',
+      message: 'This backup has ' + summary + ' Your current local data will be replaced (your API key stays untouched).',
+      confirmLabel: 'Import backup',
+      danger: true
+    });
+    if (!ok) return;
+
+    const clean = Ember.normalizeState(parsed);
+    clean.lastModified = Date.now();
+    window.applyRemoteData(clean);
+    Ember.emit('savedChanged');
+    Ember.emit('booksUpdated');
+    Ember.emit('streakUpdated');
+    Ember.emit('success');
+    Ember.ui.toast('Backup imported successfully.', 'ok');
+  }
+
+  function mountBackupCard() {
+    if (mounted) return;
+    const slot = document.getElementById('settings-backup-slot');
+    const tpl = document.getElementById('tpl-settings-backup');
+    if (!slot || !tpl) return;
+    mounted = true;
+    slot.appendChild(tpl.content.cloneNode(true));
+
+    const fileIn = document.getElementById('set-backup-file');
+    document.getElementById('set-backup-export').addEventListener('click', function () {
+      Ember.emit('tap');
+      handleExport();
+    });
+    document.getElementById('set-backup-import').addEventListener('click', function () {
+      Ember.emit('tap');
+      fileIn.value = '';
+      fileIn.click();
+    });
+    fileIn.addEventListener('change', function () {
+      const f = fileIn.files && fileIn.files[0];
+      fileIn.value = '';
+      if (f) handleImportFile(f);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', mountBackupCard);
+  Ember.on('screenChanged', mountBackupCard);
+})();
+// --- END 032 ---
+    // --- BEGIN 033 ---
+(function () {
+  'use strict';
+
+  if (Ember.isAutoSync) return;
+
+  let nativeHaptics = false;
+  const shownBridgeErrors = new Set();
+
+  const ERROR_MESSAGES = {
+    NOT_PERMITTED: 'Haptics are not permitted for Ember in Omega.',
+    TIMEOUT: 'Omega timed out while handling the haptics request.',
+    PROTOCOL_MISMATCH: 'Bridge version mismatch between Ember and Omega.',
+    INVALID_PAYLOAD: 'Invalid haptics payload sent to Omega.',
+    NATIVE_ERROR: 'Omega reported a native haptics error.'
+  };
+
+  function handleBridgeError(err) {
+    const code = err && err.code;
+    if (!code || code === 'NOT_IN_SHELL') return;
+    const msg = ERROR_MESSAGES[code];
+    if (msg && !shownBridgeErrors.has(code)) {
+      shownBridgeErrors.add(code);
+      if (Ember.ui && Ember.ui.toast) Ember.ui.toast(msg, 'error');
+    }
+  }
+
+  function webVibrate(kind) {
+    if (typeof navigator.vibrate !== 'function') return;
+    try {
+      if (kind === 'success') navigator.vibrate([14, 28, 18]);
+      else if (kind === 'error') navigator.vibrate([30, 30, 30]);
+      else navigator.vibrate(10);
+    } catch (e) {}
+  }
+
+  async function triggerHaptic(kind) {
+    if (Ember.isAutoSync) return;
+    if (nativeHaptics && window.PortalBridge && PortalBridge.hasCapability('haptics')) {
+      try {
+        const pb = window.PortalBridge;
+        if (pb.haptics && typeof pb.haptics.impact === 'function') {
+          await pb.haptics.impact(kind === 'tap' ? 'light' : (kind === 'success' ? 'medium' : 'heavy'));
+          return;
+        }
+        if (pb.haptics && typeof pb.haptics.vibrate === 'function') {
+          await pb.haptics.vibrate(kind === 'tap' ? 12 : (kind === 'success' ? 24 : 40));
+          return;
+        }
+        if (typeof pb.haptic === 'function') {
+          await pb.haptic(kind);
+          return;
+        }
+        if (typeof pb.vibrate === 'function') {
+          await pb.vibrate(kind === 'tap' ? 12 : (kind === 'success' ? 24 : 40));
+          return;
+        }
+      } catch (err) {
+        handleBridgeError(err);
+      }
+    }
+    webVibrate(kind);
+  }
+
+  async function initBridge() {
+    if (Ember.isAutoSync || !window.PortalBridge) return;
+    try {
+      await PortalBridge.getCapabilities();
+      nativeHaptics = typeof PortalBridge.hasCapability === 'function' && PortalBridge.hasCapability('haptics');
+    } catch (err) {
+      if (err && err.code === 'NOT_IN_SHELL') return;
+      handleBridgeError(err);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initBridge);
+
+  Ember.on('tap', function () { triggerHaptic('tap'); });
+  Ember.on('success', function () { triggerHaptic('success'); });
+  Ember.on('error', function () { triggerHaptic('error'); });
+
+  Ember.haptics = {
+    trigger: triggerHaptic,
+    isNative: function () { return nativeHaptics; }
+  };
+})();
+// --- END 033 ---
+    // --- BEGIN 034 ---
+window.onAutoSync = async function (token) {
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  await dataReady;
+  return DataSync.syncNow('ember', getLocalData, applyRemoteData, token);
+};
+// --- END 034 ---
+    // --- BEGIN 037 ---
+(function () {
+  'use strict';
+
+  window.addEventListener('message', async function (e) {
+    if (e.source !== window.parent || !e.data || e.data.type !== 'portalForceUpdate') return;
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function (k) { return k.startsWith('ember-'); }).map(function (k) { return caches.delete(k); }));
+    }
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+    e.source.postMessage({ type: 'portalForceUpdateDone' }, e.origin);
+    location.reload();
+  });
+
+  if (Ember.isAutoSync || !('serviceWorker' in navigator)) return;
+
+  let bannerShown = false;
+  function showUpdateBanner() {
+    if (bannerShown || Ember.isAutoSync) return;
+    const slot = document.getElementById('ember-update-slot');
+    if (!slot) return;
+    bannerShown = true;
+    const ui = Ember.ui;
+    const banner = ui.el('button', {
+      class: 'update-banner',
+      type: 'button',
+      onclick: function () {
+        Ember.flushState();
+        location.reload();
+      }
+    }, [
+      ui.el('span', { class: 'update-banner-left' }, [
+        ui.icon('refresh'),
+        ui.el('span', { text: 'Update available, tap to refresh' })
+      ]),
+      ui.el('span', { class: 'badge', text: 'Refresh' })
+    ]);
+    slot.textContent = '';
+    slot.appendChild(banner);
+  }
+
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (hadController) showUpdateBanner();
+  });
+
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+})();
+// --- END 037 ---
   </script>
 </body>
 </html>
