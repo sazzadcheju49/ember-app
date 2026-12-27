@@ -44,7 +44,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F59E0B">
+  <meta name="theme-color" content="#5B5BD6">
   <title>Ember</title>
   <!-- --- BEGIN 035 --- -->
   <link rel="manifest" href="./manifest.json">
@@ -55,40 +55,55 @@
   <style>
     /* --- BEGIN 003 --- */
 :root {
-  --bg: #EFECE6;
-  --surface: #F7F4EF;
-  --surface-raised: #FDFBF8;
-  --surface-sunk: #E5E0D8;
-  --border-subtle: rgba(28, 25, 23, 0.08);
-  --border-strong: rgba(28, 25, 23, 0.16);
-  --text: #1C1917;
-  --text-muted: #57534E;
-  --text-soft: #78716C;
+  --bg: #EEF0F5;
+  --surface: #F8F9FC;
+  --surface-high: #FFFFFF;
+  --surface-raised: var(--surface-high);
+  --surface-sunk: #E2E6F0;
+  --outline: #D5D8E2;
+  --border-subtle: rgba(26, 28, 38, 0.08);
+  --border-strong: var(--outline);
+  --text: #1A1C26;
+  --text-2: #5B6072;
+  --text-muted: var(--text-2);
+  --text-soft: #757B8F;
 
-  --accent: #F59E0B;
-  --accent-strong: #D97706;
-  --accent-text: #B45309;
-  --accent-ink: #1C1206;
-  --accent-soft: rgba(245, 158, 11, 0.14);
-  --accent-glow: 0 4px 16px rgba(245, 158, 11, 0.34), 0 1px 3px rgba(180, 83, 9, 0.25);
+  --primary: #5B5BD6;
+  --on-primary: #FFFFFF;
+  --primary-container: #E3E3FF;
+  --on-primary-container: #1A1A6B;
+  --state-hover: rgba(91, 91, 214, 0.08);
+  --state-pressed: rgba(91, 91, 214, 0.12);
 
-  --danger: #DC2626;
-  --danger-soft: rgba(220, 38, 38, 0.12);
-  --success: #15803D;
-  --success-soft: rgba(21, 128, 61, 0.12);
+  --accent: var(--primary);
+  --accent-strong: #4B4BC2;
+  --accent-text: var(--primary);
+  --accent-ink: var(--on-primary);
+  --accent-soft: var(--primary-container);
+  --accent-glow: 0 4px 16px rgba(91, 91, 214, 0.30), 0 1px 3px rgba(20, 24, 60, 0.16);
 
-  --edge-top: inset 0 1px 0 rgba(255, 255, 255, 0.88);
-  --raise-1: var(--edge-top), 0 1px 2px rgba(28, 25, 23, 0.10), 0 4px 10px rgba(28, 25, 23, 0.06);
-  --raise-2: var(--edge-top), 0 2px 5px rgba(28, 25, 23, 0.12), 0 10px 22px rgba(28, 25, 23, 0.09);
-  --raise-3: var(--edge-top), 0 4px 10px rgba(28, 25, 23, 0.16), 0 18px 36px rgba(28, 25, 23, 0.16);
-  --raise-hover: var(--edge-top), 0 4px 8px rgba(28, 25, 23, 0.13), 0 14px 28px rgba(28, 25, 23, 0.11);
-  --sunk: inset 0 2px 5px rgba(28, 25, 23, 0.16), inset 0 1px 1px rgba(28, 25, 23, 0.10), 0 1px 0 rgba(255, 255, 255, 0.7);
-  --inset: inset 0 2px 4px rgba(28, 25, 23, 0.12), inset 0 1px 2px rgba(28, 25, 23, 0.08), 0 1px 0 rgba(255, 255, 255, 0.75);
-  --icon-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65));
+  --success: #1E9E6A;
+  --success-soft: rgba(30, 158, 106, 0.12);
+  --error: #D93A3F;
+  --danger: var(--error);
+  --danger-soft: rgba(217, 58, 63, 0.12);
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --edge-top: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --raise-1: var(--edge-top), 0 1px 2px rgba(20, 24, 60, 0.14), 0 4px 12px rgba(20, 24, 60, 0.07);
+  --raise-2: var(--edge-top), 0 2px 6px rgba(20, 24, 60, 0.14), 0 10px 24px rgba(20, 24, 60, 0.10);
+  --raise-3: var(--edge-top), 0 5px 12px rgba(20, 24, 60, 0.16), 0 18px 38px rgba(20, 24, 60, 0.14);
+  --raise-hover: var(--edge-top), 0 4px 9px rgba(20, 24, 60, 0.15), 0 14px 30px rgba(20, 24, 60, 0.12);
+  --sunk: inset 0 2px 5px rgba(20, 24, 60, 0.16), inset 0 1px 1px rgba(20, 24, 60, 0.10), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --inset: inset 0 2px 4px rgba(20, 24, 60, 0.12), inset 0 1px 2px rgba(20, 24, 60, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --icon-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.72));
+
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-24: 24px;
+  --r-28: 28px;
+  --radius-sm: var(--r-12);
+  --radius-md: var(--r-16);
+  --radius-lg: var(--r-24);
   --radius-pill: 999px;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", sans-serif;
@@ -98,11 +113,12 @@
   --text-lg: clamp(1.12rem, 1.05rem + 0.35vw, 1.28rem);
   --text-xl: clamp(1.32rem, 1.2rem + 0.55vw, 1.62rem);
   --text-2xl: clamp(1.55rem, 1.38rem + 0.8vw, 2rem);
+  --title-lg: clamp(1.75rem, 1.5rem + 1vw, 2.125rem);
 
   --motion-lift: -2px;
   --motion-press: 1px;
-  --t-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --t-med: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-med: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -113,35 +129,46 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141311;
-    --surface: #1C1A17;
-    --surface-raised: #25221E;
-    --surface-sunk: #100F0D;
-    --border-subtle: rgba(255, 255, 255, 0.07);
-    --border-strong: rgba(255, 255, 255, 0.14);
-    --text: #F5F2EC;
-    --text-muted: #B8B2A8;
-    --text-soft: #8A847A;
+    --bg: #0F1117;
+    --surface: #171A23;
+    --surface-high: #1E222D;
+    --surface-raised: var(--surface-high);
+    --surface-sunk: #12151D;
+    --outline: #2C3140;
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-strong: var(--outline);
+    --text: #E8EAF2;
+    --text-2: #9BA1B5;
+    --text-muted: var(--text-2);
+    --text-soft: #7E859B;
 
-    --accent: #F59E0B;
-    --accent-strong: #FBBF24;
-    --accent-text: #FBBF24;
-    --accent-ink: #1A1205;
-    --accent-soft: rgba(245, 158, 11, 0.16);
-    --accent-glow: 0 4px 18px rgba(245, 158, 11, 0.36), 0 1px 4px rgba(0, 0, 0, 0.45);
+    --primary: #A5A8FF;
+    --on-primary: #1B1B5E;
+    --primary-container: #33358F;
+    --on-primary-container: #E0E0FF;
+    --state-hover: rgba(165, 168, 255, 0.08);
+    --state-pressed: rgba(165, 168, 255, 0.12);
 
-    --danger: #F87171;
-    --danger-soft: rgba(248, 113, 113, 0.16);
-    --success: #4ADE80;
-    --success-soft: rgba(74, 222, 128, 0.14);
+    --accent: var(--primary);
+    --accent-strong: #8D90F8;
+    --accent-text: var(--primary);
+    --accent-ink: var(--on-primary);
+    --accent-soft: var(--primary-container);
+    --accent-glow: 0 4px 18px rgba(91, 91, 214, 0.42), 0 1px 4px rgba(0, 0, 0, 0.55);
 
-    --edge-top: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    --raise-1: var(--edge-top), 0 1px 2px rgba(0, 0, 0, 0.45), 0 5px 12px rgba(0, 0, 0, 0.32);
-    --raise-2: var(--edge-top), 0 2px 6px rgba(0, 0, 0, 0.52), 0 12px 24px rgba(0, 0, 0, 0.42);
-    --raise-3: var(--edge-top), 0 6px 14px rgba(0, 0, 0, 0.62), 0 20px 42px rgba(0, 0, 0, 0.56);
-    --raise-hover: var(--edge-top), 0 4px 10px rgba(0, 0, 0, 0.56), 0 16px 32px rgba(0, 0, 0, 0.48);
-    --sunk: inset 0 2px 6px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
-    --inset: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.06);
+    --success: #4CC38A;
+    --success-soft: rgba(76, 195, 138, 0.14);
+    --error: #FF8A8F;
+    --danger: var(--error);
+    --danger-soft: rgba(255, 138, 143, 0.15);
+
+    --edge-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --raise-1: var(--edge-top), 0 1px 2px rgba(0, 0, 0, 0.50), 0 5px 12px rgba(0, 0, 0, 0.34);
+    --raise-2: var(--edge-top), 0 2px 6px rgba(0, 0, 0, 0.56), 0 12px 26px rgba(0, 0, 0, 0.44);
+    --raise-3: var(--edge-top), 0 6px 14px rgba(0, 0, 0, 0.65), 0 20px 42px rgba(0, 0, 0, 0.58);
+    --raise-hover: var(--edge-top), 0 4px 10px rgba(0, 0, 0, 0.60), 0 16px 32px rgba(0, 0, 0, 0.50);
+    --sunk: inset 0 2px 6px rgba(0, 0, 0, 0.68), inset 0 1px 2px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.05);
+    --inset: inset 0 2px 5px rgba(0, 0, 0, 0.58), inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 255, 255, 0.06);
     --icon-emboss: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.65));
   }
 }
@@ -201,64 +228,125 @@ button, input, textarea, select {
   stroke-linecap: round; stroke-linejoin: round; filter: var(--icon-emboss);
 }
 .ico-fill { fill: currentColor; stroke: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .hidden { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .surface-card {
-  background: var(--surface-raised);
+  background: var(--surface-high);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--r-24);
   box-shadow: var(--raise-1);
-  padding: 18px;
+  padding: 20px;
 }
 
 .btn {
+  position: relative; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: var(--tap-min); padding: 0 18px;
-  border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
-  background: var(--surface-raised); color: var(--text);
+  min-height: 48px; padding: 0 20px;
+  border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
+  background: var(--surface-high); color: var(--text);
   font-size: var(--text-sm); font-weight: 600; cursor: pointer; user-select: none;
   box-shadow: var(--raise-1);
-  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+.btn::after, .chip::after, .nav-btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: transparent; transition: background var(--t-fast);
 }
 @media (hover: hover) {
   .btn:hover:not(:disabled) { transform: translateY(var(--motion-lift)); box-shadow: var(--raise-hover); }
+  .btn:hover:not(:disabled)::after,
+  .chip:hover:not(.is-active)::after,
+  .nav-btn:hover:not(.is-active)::after { background: var(--state-hover); }
 }
 .btn:active:not(:disabled), .btn.is-active, .btn[aria-pressed="true"] {
-  transform: translateY(var(--motion-press)); box-shadow: var(--sunk); background: var(--surface-sunk);
+  transform: translateY(var(--motion-press)); box-shadow: var(--sunk);
 }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:active:not(:disabled)::after, .chip:active::after, .nav-btn:active::after { background: var(--state-pressed); }
+.btn.is-active, .btn[aria-pressed="true"] {
+  background: var(--primary-container); color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.28);
+}
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
 .btn-primary {
-  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
-  color: var(--accent-ink); border-color: rgba(180, 83, 9, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--accent-glow);
+  background: var(--primary); color: var(--on-primary);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--raise-1), var(--accent-glow);
 }
-.btn-primary:active:not(:disabled) { background: var(--accent-strong); box-shadow: var(--sunk); }
-.btn-danger { color: var(--danger); border-color: var(--danger-soft); }
-.btn-sm { min-height: 40px; padding: 0 14px; border-radius: var(--radius-sm); font-size: var(--text-xs); }
-.btn-icon { width: var(--tap-min); min-width: var(--tap-min); padding: 0; }
+.btn-primary:active:not(:disabled) { box-shadow: var(--sunk); }
+.btn-tonal {
+  background: var(--primary-container); color: var(--on-primary-container);
+  border-color: transparent;
+}
+.btn-fab {
+  min-height: 52px; padding: 0 22px; border-radius: var(--r-16);
+  background: var(--primary); color: var(--on-primary); border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--raise-2), var(--accent-glow);
+}
+.btn-danger { color: var(--error); border-color: var(--danger-soft); }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: var(--text-xs); }
+.btn-icon { width: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: var(--radius-pill); }
 
 .chip {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px;
-  border-radius: var(--radius-pill); border: 1px solid var(--border-subtle);
-  background: var(--surface-raised); color: var(--text-muted);
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--r-12); border: 1px solid var(--border-subtle);
+  background: var(--surface-high); color: var(--text-2);
   font-size: var(--text-xs); font-weight: 600; cursor: pointer; box-shadow: var(--raise-1);
-  transition: transform var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
 }
 @media (hover: hover) {
   .chip:hover:not(.is-active) { transform: translateY(var(--motion-lift)); box-shadow: var(--raise-hover); }
 }
 .chip.is-active, .chip[aria-pressed="true"] {
   transform: translateY(var(--motion-press)); box-shadow: var(--sunk);
-  background: var(--accent-soft); color: var(--accent-text); border-color: rgba(245, 158, 11, 0.35);
+  background: var(--primary-container); color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.30);
 }
 
+.seg-control {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px;
+  border-radius: var(--r-16); background: var(--surface-sunk); box-shadow: var(--inset);
+}
+.seg-btn {
+  min-height: 44px; padding: 0 12px; border: none; border-radius: var(--r-12);
+  background: transparent; color: var(--text-2); font-size: var(--text-sm); font-weight: 600;
+  cursor: pointer; transition: transform var(--t-fast), background var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+}
+.seg-btn.is-active, .seg-btn[aria-pressed="true"] {
+  background: var(--surface-high); color: var(--text); box-shadow: var(--raise-1);
+}
+
+.ios-switch {
+  position: relative; display: inline-flex; align-items: center; width: 52px; height: 32px;
+  border: none; padding: 3px; border-radius: var(--radius-pill); cursor: pointer;
+  background: var(--surface-sunk); box-shadow: var(--inset);
+  transition: background var(--t-fast);
+}
+.ios-switch[aria-checked="true"] { background: var(--primary); }
+.ios-switch-thumb {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--surface-high);
+  box-shadow: var(--raise-1); transition: transform var(--t-fast);
+}
+.ios-switch[aria-checked="true"] .ios-switch-thumb { transform: translateX(20px); }
+
+.ios-group {
+  background: var(--surface-high); border: 1px solid var(--border-subtle);
+  border-radius: var(--r-24); box-shadow: var(--raise-1); overflow: hidden;
+}
+.ios-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 12px 18px;
+}
+.ios-row + .ios-row { border-top: 1px solid var(--outline); }
+
 .field-label { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--text); margin-bottom: 6px; }
-.field-help { font-size: var(--text-xs); color: var(--text-muted); margin-top: 6px; }
+.field-help { font-size: var(--text-xs); color: var(--text-2); margin-top: 6px; }
 .field-input, .field-textarea, .field-select {
-  width: 100%; min-height: var(--tap-min); padding: 11px 14px;
-  border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+  width: 100%; min-height: 48px; padding: 11px 14px;
+  border-radius: var(--r-16); border: 1px solid var(--border-subtle);
   background: var(--surface-sunk); color: var(--text);
   box-shadow: var(--inset); font-size: var(--text-base);
 }
@@ -270,44 +358,51 @@ button, input, textarea, select {
 }
 .progress-fill {
   height: 100%; width: 0%; border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, #F59E0B, #FBBF24); transition: width var(--t-med);
+  background: var(--primary); transition: width var(--t-med);
 }
 
 .badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
   border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600;
-  background: var(--surface-sunk); color: var(--text-muted); box-shadow: var(--inset);
+  background: var(--surface-sunk); color: var(--text-2); box-shadow: var(--inset);
 }
 
 .modal-backdrop {
-  position: fixed; inset: 0; z-index: 900; background: rgba(15, 13, 11, 0.62);
-  display: flex; align-items: flex-end; justify-content: center;
-  padding: 12px; padding-bottom: calc(12px + var(--safe-bottom));
+  position: fixed; inset: 0; z-index: 900; background: rgba(12, 14, 24, 0.56);
+  display: flex; align-items: flex-end; justify-content: center; padding: 0;
 }
-@media (min-width: 700px) { .modal-backdrop { align-items: center; padding: 24px; } }
-
 .modal-dialog {
-  width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto;
-  background: var(--surface-raised); border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg); box-shadow: var(--raise-3); padding: 20px;
+  width: 100%; max-width: 540px; max-height: 90dvh; overflow-y: auto;
+  background: var(--surface-high); border: 1px solid var(--border-subtle);
+  border-radius: var(--r-28) var(--r-28) 0 0; box-shadow: var(--raise-3);
+  padding: 12px 20px calc(22px + var(--safe-bottom));
+}
+.modal-dialog::before {
+  content: ""; display: block; width: 38px; height: 5px; border-radius: var(--radius-pill);
+  background: var(--outline); margin: 0 auto 14px;
+}
+@media (min-width: 700px) {
+  .modal-backdrop { align-items: center; padding: 24px; }
+  .modal-dialog { border-radius: var(--r-28); padding: 22px 24px; }
+  .modal-dialog::before { display: none; }
 }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .modal-title { font-size: var(--text-lg); font-weight: 700; }
 .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 .toast-stack {
-  position: fixed; z-index: 1000; left: 50%; bottom: calc(82px + var(--safe-bottom));
+  position: fixed; z-index: 1000; left: 50%; bottom: calc(88px + var(--safe-bottom));
   transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px;
   width: min(92vw, 420px); pointer-events: none;
 }
 @media (min-width: 700px) { .toast-stack { bottom: 24px; } }
 .toast {
-  pointer-events: auto; padding: 12px 16px; border-radius: var(--radius-md);
-  background: var(--surface-raised); border: 1px solid var(--border-strong);
+  pointer-events: auto; padding: 13px 18px; border-radius: var(--r-16);
+  background: var(--surface-high); border: 1px solid var(--outline);
   box-shadow: var(--raise-3); color: var(--text);
   font-size: var(--text-sm); font-weight: 600; text-align: center;
 }
-.toast-error { border-color: var(--danger); color: var(--danger); }
+.toast-error { border-color: var(--error); color: var(--error); }
 .toast-ok { border-color: var(--success); color: var(--success); }
 /* --- END 004 --- */
     /* --- BEGIN 005 --- */
@@ -317,7 +412,7 @@ button, input, textarea, select {
   height: var(--safe-top);
   z-index: 800;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.58) 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, rgba(91, 91, 214, 0.52) 0%, var(--bg) 100%);
 }
 
 .app-shell {
@@ -349,22 +444,22 @@ button, input, textarea, select {
   gap: 10px;
   font-size: var(--text-lg);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .brand-flame {
-  width: 34px; height: 34px;
-  border-radius: var(--radius-sm);
+  width: 36px; height: 36px;
+  border-radius: var(--r-12);
   display: grid; place-items: center;
-  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
-  color: var(--accent-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--accent-glow);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--accent-glow);
 }
 
 .app-header-title {
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--text-muted);
+  color: var(--text-2);
 }
 
 .app-main {
@@ -372,7 +467,7 @@ button, input, textarea, select {
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 16px 14px calc(90px + var(--safe-bottom));
+  padding: 18px 16px calc(96px + var(--safe-bottom));
 }
 
 .app-screen { display: none; }
@@ -385,8 +480,8 @@ button, input, textarea, select {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  gap: 6px;
-  padding: 8px 12px calc(8px + var(--safe-bottom));
+  gap: 8px;
+  padding: 10px 14px calc(10px + var(--safe-bottom));
   background: var(--surface);
   border-top: 1px solid var(--border-subtle);
   box-shadow: var(--raise-3);
@@ -397,23 +492,24 @@ button, input, textarea, select {
 .nav-item-settings { display: none; }
 
 .nav-btn {
+  position: relative; overflow: hidden;
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: var(--tap-min);
-  padding: 6px 8px;
-  border-radius: var(--radius-md);
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  background: var(--surface-raised);
-  color: var(--text-muted);
+  background: var(--surface-high);
+  color: var(--text-2);
   font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--raise-1);
-  transition: transform var(--t-fast), box-shadow var(--t-fast), color var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
 }
 
 @media (hover: hover) {
@@ -427,19 +523,19 @@ button, input, textarea, select {
 .nav-btn.is-active {
   transform: translateY(var(--motion-press));
   box-shadow: var(--sunk);
-  background: var(--surface-sunk);
-  color: var(--accent-text);
-  border-color: rgba(245, 158, 11, 0.25);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.25);
 }
 
-.nav-btn.is-active .ico { color: var(--accent); }
+.nav-btn.is-active .ico { color: var(--on-primary-container); }
 
 .nav-kbd-hint {
   display: none;
   font-size: var(--text-xs);
   color: var(--text-soft);
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
   line-height: 1.5;
@@ -453,12 +549,12 @@ button, input, textarea, select {
     top: var(--safe-top);
     align-self: flex-start;
     height: calc(100dvh - var(--safe-top));
-    width: 92px;
+    width: 96px;
     flex-shrink: 0;
     flex-direction: column;
     justify-content: flex-start;
     gap: 10px;
-    padding: 16px 10px;
+    padding: 18px 10px;
     border-top: none;
     border-right: 1px solid var(--border-subtle);
     box-shadow: var(--raise-2);
@@ -468,22 +564,25 @@ button, input, textarea, select {
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-weight: 800;
     font-size: var(--text-xs);
   }
-  .nav-btn { flex: 0 0 auto; width: 100%; padding: 10px 6px; }
+  .nav-btn { flex: 0 0 auto; width: 100%; border-radius: var(--r-16); padding: 10px 6px; }
   .nav-spacer { display: block; flex: 1 1 auto; }
   .nav-item-settings { display: flex; }
-  .app-main { padding: 24px 24px 40px; min-width: 0; }
+  .app-main { padding: 26px 26px 44px; min-width: 0; }
 }
 
 @media (min-width: 1100px) {
-  .app-nav { width: 236px; padding: 20px 16px; align-items: stretch; }
-  .nav-brand-rail { flex-direction: row; font-size: var(--text-lg); padding: 4px 6px 12px; gap: 12px; }
-  .nav-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; font-size: var(--text-sm); }
+  .app-nav { width: 244px; padding: 22px 16px; align-items: stretch; }
+  .nav-brand-rail { flex-direction: row; font-size: var(--text-lg); padding: 4px 6px 14px; gap: 12px; }
+  .nav-btn {
+    flex-direction: row; justify-content: flex-start; gap: 12px;
+    border-radius: var(--radius-pill); padding: 12px 16px; font-size: var(--text-sm);
+  }
   .nav-kbd-hint { display: block; margin-top: 8px; }
-  .app-main { padding: 28px 32px 48px; }
+  .app-main { padding: 30px 34px 52px; }
 }
 /* --- END 005 --- */
     /* --- BEGIN 010 --- */
@@ -493,13 +592,14 @@ button, input, textarea, select {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .screen-title {
-  font-size: var(--text-xl);
+  font-size: var(--title-lg);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
 }
 
 .settings-grid {
@@ -515,9 +615,7 @@ button, input, textarea, select {
   }
 }
 
-#settings-backup-slot:empty {
-  display: none;
-}
+#settings-backup-slot:empty { display: none; }
 
 .settings-card {
   display: flex;
@@ -538,12 +636,18 @@ button, input, textarea, select {
   gap: 8px;
   font-size: var(--text-lg);
   font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .settings-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.settings-stack > div + div {
+  padding-top: 14px;
+  border-top: 1px solid var(--outline);
 }
 
 .settings-row {
@@ -564,17 +668,15 @@ button, input, textarea, select {
   }
 }
 
-.settings-prefs-area {
-  min-height: 170px;
-}
+.settings-prefs-area { min-height: 170px; }
 
 .key-mask-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
 }
@@ -587,8 +689,8 @@ button, input, textarea, select {
 }
 
 .key-test-msg {
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  border-radius: var(--r-12);
   font-size: var(--text-sm);
   font-weight: 600;
   background: var(--surface-sunk);
@@ -596,18 +698,82 @@ button, input, textarea, select {
 }
 
 .key-test-msg.is-ok { color: var(--success); background: var(--success-soft); }
-.key-test-msg.is-err { color: var(--danger); background: var(--danger-soft); }
+.key-test-msg.is-err { color: var(--error); background: var(--danger-soft); }
+
+@media (min-width: 1100px) {
+  .settings-card-wide { grid-column: 1 / -1; }
+}
+
+.interests-groups { display: flex; flex-direction: column; gap: 18px; }
+.interest-group-title {
+  font-size: var(--text-xs); font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-2); margin-bottom: 10px;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .interest-grid { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px; }
+}
+
+.interest-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 7px; min-height: 82px; padding: 12px 8px;
+  border-radius: var(--r-16); border: 1px solid var(--border-subtle);
+  background: var(--surface-high); color: var(--text);
+  font-size: var(--text-xs); font-weight: 600; line-height: 1.25;
+  cursor: pointer; user-select: none; box-shadow: var(--raise-1);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+.interest-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: transparent; transition: background var(--t-fast);
+}
+@media (hover: hover) {
+  .interest-card:hover:not(.is-selected) { transform: translateY(var(--motion-lift)); box-shadow: var(--raise-hover); }
+  .interest-card:hover:not(.is-selected)::after { background: var(--state-hover); }
+}
+.interest-card:active::after { background: var(--state-pressed); }
+.interest-card .ico { width: 22px; height: 22px; color: var(--primary); }
+
+.interest-card.is-selected {
+  transform: translateY(var(--motion-press));
+  box-shadow: var(--sunk);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.35);
+}
+.interest-card.is-selected .ico { color: var(--on-primary-container); }
+
+.interest-check {
+  position: absolute; top: 6px; right: 6px;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primary); color: var(--on-primary);
+  opacity: 0; transform: scale(0.6);
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+.interest-check .ico { width: 12px; height: 12px; color: var(--on-primary); filter: none; }
+.interest-card.is-selected .interest-check { opacity: 1; transform: scale(1); }
+
+.feed-banner.is-info { border-color: var(--primary); }
+.feed-banner.is-info .feed-banner-row { color: var(--text); }
+.feed-banner.is-info .ico { color: var(--primary); }
 /* --- END 010 --- */
     /* --- BEGIN 014 --- */
-.feed-sub { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+.feed-sub { font-size: var(--text-sm); color: var(--text-2); margin-top: 4px; }
 .feed-head-actions { display: flex; align-items: center; gap: 8px; }
 
-.feed-progress-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.feed-progress-box { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 .feed-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .feed-progress-label { font-size: var(--text-sm); font-weight: 600; }
 
-.feed-banner { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; border-color: var(--danger); }
-.feed-banner-row { display: flex; align-items: flex-start; gap: 10px; color: var(--danger); font-size: var(--text-sm); font-weight: 600; }
+.feed-banner { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; border-color: var(--error); }
+.feed-banner-row { display: flex; align-items: flex-start; gap: 10px; color: var(--error); font-size: var(--text-sm); font-weight: 600; }
 .feed-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .feed-grid {
@@ -626,13 +792,13 @@ button, input, textarea, select {
 .idea-card {
   display: flex;
   flex-direction: column;
-  background: var(--surface-raised);
+  background: var(--surface-high);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--r-24);
   box-shadow: var(--raise-1);
   overflow: hidden;
   content-visibility: auto;
-  contain-intrinsic-size: 320px;
+  contain-intrinsic-size: 340px;
   transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
 }
 .idea-card .ico { filter: none; }
@@ -644,60 +810,83 @@ button, input, textarea, select {
   }
 }
 .idea-card.is-kbd-focus {
-  border-color: var(--accent);
-  box-shadow: var(--raise-2), 0 0 0 2px var(--accent);
+  border-color: var(--primary);
+  box-shadow: var(--raise-2), 0 0 0 2px var(--primary);
 }
 
 .idea-card-art {
   position: relative;
-  height: 72px;
+  height: 102px;
+  margin: 12px 12px 0;
+  border-radius: var(--r-16);
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-sunk);
+  box-shadow: var(--inset);
 }
 .idea-card-art svg { display: block; width: 100%; height: 100%; }
 
 .idea-card-art-badges {
   position: absolute;
-  inset: 10px 12px auto 12px;
+  inset: 10px 10px auto 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.idea-type-pill, .idea-ai-pill {
+.idea-card-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.idea-type-pill, .idea-ai-pill, .idea-discovery-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  background: var(--surface-raised);
-  color: var(--text);
   box-shadow: var(--raise-1);
 }
-.idea-type-pill { text-transform: uppercase; color: var(--accent-text); }
-.idea-ai-pill { color: var(--text-muted); font-weight: 600; }
+.idea-type-pill {
+  text-transform: uppercase;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.idea-ai-pill {
+  background: var(--surface-high);
+  color: var(--text-2);
+  font-weight: 600;
+}
+.idea-discovery-pill {
+  background: var(--primary);
+  color: var(--on-primary);
+}
 
 .idea-card-content {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 16px;
+  padding: 16px 18px;
 }
 .idea-topic {
   font-size: var(--text-xs);
   font-weight: 700;
-  color: var(--accent-text);
+  color: var(--primary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
-.idea-title { font-size: var(--text-lg); font-weight: 800; line-height: 1.32; }
+.idea-title { font-size: var(--text-lg); font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; }
 .idea-body { font-size: var(--text-base); color: var(--text); white-space: pre-line; }
-.idea-attr { font-size: var(--text-sm); font-style: italic; color: var(--text-muted); }
+.idea-attr { font-size: var(--text-sm); font-style: italic; color: var(--text-2); }
 
 .idea-tags {
   display: flex;
@@ -708,10 +897,10 @@ button, input, textarea, select {
 }
 .idea-tag {
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: var(--text-2);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
 }
 
@@ -720,7 +909,7 @@ button, input, textarea, select {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 14px 14px;
+  padding: 12px 16px 16px;
   border-top: 1px solid var(--border-subtle);
 }
 .idea-actions-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -731,13 +920,13 @@ button, input, textarea, select {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 12px;
   max-width: 460px;
   margin: 28px auto;
-  padding: 28px 20px;
+  padding: 30px 22px;
 }
 /* --- END 014 --- */
-    /* --- BEGIN 018 --- */
+/* --- BEGIN 018 --- */
 .stash-pick-list {
   display: flex;
   flex-direction: column;
@@ -746,29 +935,44 @@ button, input, textarea, select {
 }
 
 .stash-pick-item {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: var(--tap-min);
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--r-16);
   border: 1px solid var(--border-subtle);
-  background: var(--surface-raised);
+  background: var(--surface-high);
   color: var(--text);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--raise-1);
-  transition: transform var(--t-fast), box-shadow var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
 }
+.stash-pick-item::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: transparent; transition: background var(--t-fast);
+}
+@media (hover: hover) {
+  .stash-pick-item:hover:not(.is-selected) {
+    transform: translateY(var(--motion-lift));
+    box-shadow: var(--raise-hover);
+  }
+  .stash-pick-item:hover:not(.is-selected)::after { background: var(--state-hover); }
+}
+.stash-pick-item:active::after { background: var(--state-pressed); }
 
 .stash-pick-item.is-selected {
   transform: translateY(var(--motion-press));
   box-shadow: var(--sunk);
-  background: var(--accent-soft);
-  border-color: rgba(245, 158, 11, 0.4);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.35);
 }
 
 .stash-pick-left {
@@ -790,41 +994,32 @@ button, input, textarea, select {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px;
-  border-radius: var(--radius-md);
+  padding: 14px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
 }
 
-.stash-create-row {
-  display: flex;
-  gap: 8px;
-}
-
-.color-swatch-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
+.stash-create-row { display: flex; gap: 8px; }
+.color-swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .color-swatch {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
   box-shadow: var(--raise-1);
   transition: transform var(--t-fast);
 }
-
 .color-swatch.is-selected {
   border-color: var(--text);
   transform: scale(1.1);
 }
 
 .rewrite-original {
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
   margin-bottom: 14px;
@@ -832,21 +1027,9 @@ button, input, textarea, select {
   flex-direction: column;
   gap: 6px;
 }
-
-.rewrite-original-title {
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
-.rewrite-original-body {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  white-space: pre-line;
-}
-
-.rewrite-textarea {
-  min-height: 130px;
-}
+.rewrite-original-title { font-size: var(--text-sm); font-weight: 700; }
+.rewrite-original-body { font-size: var(--text-sm); color: var(--text-2); white-space: pre-line; }
+.rewrite-textarea { min-height: 130px; }
 /* --- END 018 --- */
     /* --- BEGIN 022 --- */
 .lib-layout {
@@ -858,7 +1041,7 @@ button, input, textarea, select {
 
 @media (min-width: 1100px) {
   .lib-layout {
-    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-columns: 368px minmax(0, 1fr);
     gap: 24px;
   }
 }
@@ -878,46 +1061,68 @@ button, input, textarea, select {
 .streak-card { display: flex; align-items: center; gap: 16px; }
 
 .streak-flame {
-  width: 54px; height: 54px;
-  border-radius: var(--radius-md);
+  width: 56px; height: 56px;
+  border-radius: var(--r-16);
   display: grid; place-items: center;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
-  color: var(--accent-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), var(--accent-glow);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--raise-1), var(--accent-glow);
 }
 
 .streak-flame .ico { width: 28px; height: 28px; }
 .streak-meta { display: flex; flex-direction: column; }
 .streak-num, .review-num { font-size: var(--text-2xl); font-weight: 800; line-height: 1.1; }
-.streak-lbl { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); }
+.streak-lbl { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--text-2); }
 
 .review-card { display: flex; flex-direction: column; gap: 10px; }
 .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .lib-stashes-card { display: flex; flex-direction: column; gap: 12px; }
-.lib-stash-list { display: flex; flex-direction: column; gap: 8px; }
 
-.lib-stash-row { display: flex; align-items: center; gap: 6px; }
+.lib-stash-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-16);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.lib-stash-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.lib-stash-list > * + * {
+  border-top: 1px solid var(--outline);
+}
 
 .lib-stash-btn {
+  position: relative;
+  overflow: hidden;
   flex: 1 1 auto;
   min-width: 0;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  min-height: var(--tap-min); padding: 8px 12px;
-  border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
-  background: var(--surface-raised); color: var(--text);
+  min-height: 46px; padding: 8px 14px;
+  border-radius: var(--r-12); border: 1px solid transparent;
+  background: transparent; color: var(--text);
   font-size: var(--text-sm); font-weight: 600; cursor: pointer;
-  box-shadow: var(--raise-1);
-  transition: transform var(--t-fast), box-shadow var(--t-fast);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+
+@media (hover: hover) {
+  .lib-stash-btn:hover:not(.is-active) { background: var(--state-hover); }
 }
 
 .lib-stash-btn.is-active {
   transform: translateY(var(--motion-press));
   box-shadow: var(--sunk);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  border-color: rgba(245, 158, 11, 0.35);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: rgba(91, 91, 214, 0.25);
 }
 
 .lib-stash-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -928,27 +1133,28 @@ button, input, textarea, select {
 .lib-saved-list { display: flex; flex-direction: column; gap: 14px; }
 
 .saved-item-card { display: flex; flex-direction: column; gap: 10px; }
+.saved-item-card .idea-card-art { margin: -8px -8px 4px; }
 .saved-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
 .saved-note-box {
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--primary);
 }
 
-.saved-note-lbl { font-size: var(--text-xs); font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.saved-note-lbl { font-size: var(--text-xs); font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
 .saved-note-text { font-size: var(--text-sm); white-space: pre-line; }
 
-.saved-item-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+.saved-item-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
 .lib-more-wrap { display: flex; justify-content: center; margin-top: 6px; }
-.lib-empty { text-align: center; color: var(--text-muted); padding: 28px 18px; }
+.lib-empty { text-align: center; color: var(--text-2); padding: 28px 18px; }
 
 .rev-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .rev-card-box {
-  padding: 18px;
-  border-radius: var(--radius-md);
+  padding: 20px;
+  border-radius: var(--r-16);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
   margin: 14px 0;
@@ -969,13 +1175,14 @@ button, input, textarea, select {
 }
 
 .rev-rate-btn {
-  min-height: 56px;
+  min-height: 58px;
+  border-radius: var(--r-16);
   flex-direction: column;
   gap: 2px;
   padding: 8px 6px;
 }
 
-.rev-rate-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+.rev-rate-sub { font-size: 0.72rem; opacity: 0.82; font-weight: 500; }
 .rev-kbd-tag { display: none; font-size: 0.7rem; opacity: 0.75; }
 @media (min-width: 1100px) { .rev-kbd-tag { display: inline; } }
 /* --- END 022 --- */
@@ -995,26 +1202,29 @@ button, input, textarea, select {
   flex-wrap: wrap;
 }
 
-.book-hero-title { font-size: var(--text-xl); font-weight: 800; line-height: 1.25; }
-.book-hero-author { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+.book-hero-title { font-size: var(--text-xl); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; }
+.book-hero-author { font-size: var(--text-sm); color: var(--text-2); margin-top: 2px; }
 
 .book-ai-notice {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
+  padding: 7px 13px;
+  border-radius: var(--r-12);
   background: var(--surface-sunk);
   box-shadow: var(--inset);
   font-size: var(--text-xs);
-  color: var(--text-muted);
+  color: var(--text-2);
 }
 
 .chapter-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   margin-top: 6px;
+  border-radius: var(--r-16);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
 }
 
 .chapter-row {
@@ -1022,24 +1232,24 @@ button, input, textarea, select {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface);
-  box-shadow: var(--raise-1);
+  padding: 13px 16px;
+  background: transparent;
+}
+
+.chapter-row + .chapter-row {
+  border-top: 1px solid var(--outline);
 }
 
 .chapter-row.is-current {
-  background: var(--surface-raised);
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: var(--raise-2);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
 }
 
-.chapter-row.is-locked { opacity: 0.62; box-shadow: none; background: var(--surface-sunk); }
+.chapter-row.is-locked { opacity: 0.58; }
 .chapter-row-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 
 .chapter-num {
-  width: 32px; height: 32px;
+  width: 34px; height: 34px;
   border-radius: 50%;
   display: grid; place-items: center;
   flex-shrink: 0;
@@ -1047,15 +1257,16 @@ button, input, textarea, select {
   font-weight: 800;
   background: var(--surface-sunk);
   box-shadow: var(--inset);
-  color: var(--text-muted);
+  color: var(--text-2);
 }
 
-.chapter-row.is-current .chapter-num { background: var(--accent-soft); color: var(--accent-text); }
+.chapter-row.is-current .chapter-num { background: var(--primary); color: var(--on-primary); box-shadow: var(--raise-1); }
 .chapter-row.is-done .chapter-num { background: var(--success-soft); color: var(--success); }
 
 .chapter-info { min-width: 0; }
 .chapter-title { font-size: var(--text-base); font-weight: 700; line-height: 1.3; }
-.chapter-focus { font-size: var(--text-xs); color: var(--text-muted); margin-top: 3px; }
+.chapter-focus { font-size: var(--text-xs); color: var(--text-2); margin-top: 3px; }
+.chapter-row.is-current .chapter-focus { color: var(--on-primary-container); opacity: 0.85; }
 
 .books-lists-grid {
   display: grid;
@@ -1069,21 +1280,29 @@ button, input, textarea, select {
 }
 
 .books-side-card { display: flex; flex-direction: column; gap: 12px; }
-.books-mini-list { display: flex; flex-direction: column; gap: 8px; }
+
+.books-mini-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-16);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.books-mini-list > .field-help { padding: 14px 16px; margin: 0; }
 
 .book-mini-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  background: var(--surface-sunk);
-  box-shadow: var(--inset);
+  padding: 12px 16px;
 }
 
+.book-mini-row + .book-mini-row { border-top: 1px solid var(--outline); }
 .book-mini-title { font-size: var(--text-sm); font-weight: 700; }
-.book-mini-author { font-size: var(--text-xs); color: var(--text-muted); }
+.book-mini-author { font-size: var(--text-xs); color: var(--text-2); }
 
 .books-reader {
   max-width: 65ch;
@@ -1102,7 +1321,7 @@ button, input, textarea, select {
 }
 
 .reader-top-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.reader-ch-label { font-size: var(--text-sm); font-weight: 700; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+.reader-ch-label { font-size: var(--text-sm); font-weight: 700; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
 .reader-progress { margin-bottom: 4px; }
 
 .reader-stage { touch-action: pan-y; user-select: text; }
@@ -1116,6 +1335,46 @@ button, input, textarea, select {
   margin-top: 4px;
 }
 .reader-nav-bar .btn { flex: 1 1 0; }
+
+.books-sug-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.books-sug-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .books-sug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .books-sug-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+}
+
+.book-sug-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--r-16);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  box-shadow: var(--raise-1);
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+@media (hover: hover) {
+  .book-sug-card:hover { transform: translateY(var(--motion-lift)); box-shadow: var(--raise-hover); }
+}
+
+.book-sug-title { font-size: var(--text-base); font-weight: 800; line-height: 1.3; }
+.book-sug-author { font-size: var(--text-xs); font-weight: 600; color: var(--text-2); }
+.book-sug-why { font-size: var(--text-sm); color: var(--text); line-height: 1.45; }
+.book-sug-verify { font-size: 0.72rem; color: var(--text-soft); margin-top: auto; padding-top: 2px; }
+.book-sug-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
 /* --- END 027 --- */
     /* --- BEGIN 036 --- */
 .update-banner {
@@ -1131,7 +1390,7 @@ button, input, textarea, select {
   gap: 12px;
   padding: 12px 16px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(245, 158, 11, 0.5);
+  border: 1px solid rgba(91, 91, 214, 0.45);
   background: var(--surface-raised);
   color: var(--text);
   box-shadow: var(--raise-3), var(--accent-glow);
@@ -1236,6 +1495,39 @@ button, input, textarea, select {
   <symbol id="ico-sparkles" viewBox="0 0 24 24">
     <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
   </symbol>
+<symbol id="ico-int-habits" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="ico-int-productivity" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></symbol>
+  <symbol id="ico-int-stoicism" viewBox="0 0 24 24"><path d="M4 21h16M6 7h12M7 7v14M12 7v14M17 7v14M5 4h14l1 3H4l1-3z"/></symbol>
+  <symbol id="ico-int-mindfulness" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="ico-int-psychology" viewBox="0 0 24 24"><path d="M9.5 4A4.5 4.5 0 0 0 5 8.5c0 1.4.6 2.6 1.6 3.5A4 4 0 0 0 9 19h3V4H9.5zM14.5 4A4.5 4.5 0 0 1 19 8.5c0 1.4-.6 2.6-1.6 3.5A4 4 0 0 1 15 19h-3V4h2.5z"/></symbol>
+  <symbol id="ico-int-learning" viewBox="0 0 24 24"><path d="M2 10l10-5 10 5-10 5-10-5zM6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></symbol>
+  <symbol id="ico-int-ai" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="ico-int-space" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.5" transform="rotate(-24 12 12)"/></symbol>
+  <symbol id="ico-int-physics" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></symbol>
+  <symbol id="ico-int-chemistry" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7 16h10"/></symbol>
+  <symbol id="ico-int-biology" viewBox="0 0 24 24"><path d="M7 3c0 5 10 5 10 10s-10 5-10 8M17 3c0 5-10 5-10 10s10 5 10 8M8 7h8M8 17h8"/></symbol>
+  <symbol id="ico-int-mathematics" viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></symbol>
+  <symbol id="ico-int-technology" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="ico-int-history" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3v3a5 5 0 0 0 5 5 5 5 0 0 0 5-5V3M7 21v-3a5 5 0 0 1 5-5 5 5 0 0 1 5 5v3"/></symbol>
+  <symbol id="ico-int-geopolitics" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol>
+  <symbol id="ico-int-economics" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></symbol>
+  <symbol id="ico-int-philosophy" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="ico-int-heritage" viewBox="0 0 24 24"><path d="M4 20h16M5 20V11a7 7 0 0 1 14 0v9M9 20v-6a3 3 0 0 1 6 0v6"/></symbol>
+  <symbol id="ico-int-languages" viewBox="0 0 24 24"><path d="M4 5h10v8H8l-4 3V5zM14 9h6v8l-3-2h-5v-2"/></symbol>
+  <symbol id="ico-int-entrepreneurship" viewBox="0 0 24 24"><path d="M12 3c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10zM9 16l-2 4M15 16l2 4M12 16v5"/></symbol>
+  <symbol id="ico-int-personal-finance" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M16 12.5h5M3 9.5h18"/></symbol>
+  <symbol id="ico-int-investing" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></symbol>
+  <symbol id="ico-int-marketing" viewBox="0 0 24 24"><path d="M4 11v2a2 2 0 0 0 2 2h2l8 4V5l-8 4H6a2 2 0 0 0-2 2zM8 15l1 5"/></symbol>
+  <symbol id="ico-int-careers" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+  <symbol id="ico-int-health" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-8.5-9.5A4.8 4.8 0 0 1 12 6.8a4.8 4.8 0 0 1 8.5 3.7C19.5 15.2 12 20 12 20z"/></symbol>
+  <symbol id="ico-int-fitness" viewBox="0 0 24 24"><path d="M6 9v6M18 9v6M3 10.5v3M21 10.5v3M6 12h12"/></symbol>
+  <symbol id="ico-int-relationships" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 19a4.5 4.5 0 0 1 6.5-3.5"/></symbol>
+  <symbol id="ico-int-creativity" viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L19.5 10l-5.3 1.8L12 17l-2.2-5.2L4.5 10l5.3-1.8L12 3z"/></symbol>
+  <symbol id="ico-int-writing" viewBox="0 0 24 24"><path d="M19 4c-5 1-9 5-11 11l-3 5 5-3c6-2 10-6 11-11l-2-2zM9 15l-4 5"/></symbol>
+  <symbol id="ico-int-nature" viewBox="0 0 24 24"><path d="M12 3l-5.5 8h3.5L6 17h12l-4-6h3.5L12 3zM12 17v4"/></symbol>
+  <symbol id="ico-int-environment" viewBox="0 0 24 24"><path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14zM5 19l6-6"/></symbol>
+  <symbol id="ico-int-literature" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4zM8 8h7M8 12h7"/></symbol>
+  <symbol id="ico-int-art-design" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4.5A4.5 4.5 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 </svg>
 <!-- --- END 006 --- -->
   <!-- --- BEGIN 007 --- -->
@@ -1301,29 +1593,28 @@ button, input, textarea, select {
         <button class="btn btn-danger" type="button" id="set-key-remove">Remove</button>
       </div>
       <p class="key-test-msg hidden" id="set-key-status" role="status"></p>
-      <p class="field-help">Your preferences text and requests are sent to Google's Gemini API. Your API key stays on this device only and is never synced or backed up.</p>
+      <p class="field-help">Your selected interests and requests are sent to Google's Gemini API. Your API key stays on this device only and is never synced or backed up.</p>
     </section>
 
-    <section class="surface-card settings-card">
+    <section class="surface-card settings-card settings-card-wide" id="set-interests-card">
       <div class="settings-card-head">
-        <h2 class="settings-card-title">Preferences</h2>
-        <span class="badge" id="set-prefs-count">0 / 1500</span>
+        <h2 class="settings-card-title">Interests</h2>
+        <span class="badge" id="set-interests-count">0 selected</span>
       </div>
-      <label class="field-label" for="set-prefs-text">Your interests, tone, and what to avoid</label>
-      <textarea class="field-textarea settings-prefs-area" id="set-prefs-text" maxlength="1500" placeholder="Example: Science, history of South Asia, clear thinking, stoic philosophy, calm reflective tone. Avoid sports trivia and self-help cliches."></textarea>
-      <p class="field-help">This text guides every daily feed batch and book chapter. Synced across your devices.</p>
+      <p class="field-help" id="set-interests-hint">Pick at least 3 interests. About 80% of your daily cards match these, and 20% bring adjacent discoveries.</p>
+      <div class="interests-groups" id="set-interests-groups"></div>
     </section>
 
     <section class="surface-card settings-card">
       <h2 class="settings-card-title">Daily Feed &amp; Language</h2>
       <div class="settings-stack">
         <div>
-          <label class="field-label" for="set-lang">Language</label>
-          <select class="field-select" id="set-lang">
-            <option value="en">English</option>
-            <option value="bn">Bangla</option>
-            <option value="both">Both (English &amp; Bangla)</option>
-          </select>
+          <span class="field-label" id="set-lang-lbl">Language</span>
+          <div class="seg-control" id="set-lang" role="group" aria-labelledby="set-lang-lbl">
+            <button class="seg-btn" type="button" data-lang-opt="en" aria-pressed="false">English</button>
+            <button class="seg-btn" type="button" data-lang-opt="bn" aria-pressed="false">বাংলা</button>
+            <button class="seg-btn" type="button" data-lang-opt="both" aria-pressed="false">Both</button>
+          </div>
         </div>
         <div class="settings-pair">
           <div>
@@ -1471,13 +1762,27 @@ button, input, textarea, select {
   <div id="books-overview">
     <div class="screen-head">
       <h1 class="screen-title">Books</h1>
-      <button class="btn btn-primary btn-sm" type="button" id="books-add-btn">
+      <button class="btn btn-fab" type="button" id="books-add-btn">
         <svg class="ico" aria-hidden="true"><use href="#ico-plus"></use></svg>
         <span>Add book</span>
       </button>
     </div>
 
     <div id="books-active-wrap"></div>
+
+    <section class="surface-card books-sug-section" id="books-sug-section">
+      <div class="settings-card-head">
+        <div>
+          <h2 class="settings-card-title">Suggested for you</h2>
+          <p class="field-help">Non-fiction picks matched to your selected interests.</p>
+        </div>
+        <button class="btn btn-sm" type="button" id="books-sug-refresh">
+          <svg class="ico" aria-hidden="true"><use href="#ico-refresh"></use></svg>
+          <span id="books-sug-refresh-lbl">Refresh</span>
+        </button>
+      </div>
+      <div id="books-sug-body"></div>
+    </section>
 
     <div class="books-lists-grid">
       <section class="surface-card books-side-card">
@@ -1584,13 +1889,14 @@ button, input, textarea, select {
 
   function createDefaultState() {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       lastModified: 0,
       prefs: {
         language: 'en',
         cardsPerDay: 300,
         requestCap: 30,
-        preferencesText: ''
+        preferencesText: '',
+        interests: []
       },
       stashes: [],
       saved: [],
@@ -1614,14 +1920,21 @@ button, input, textarea, select {
     const st = raw.streak && typeof raw.streak === 'object' ? raw.streak : {};
     const bk = raw.books && typeof raw.books === 'object' ? raw.books : {};
     const lm = typeof raw.lastModified === 'number' && Number.isFinite(raw.lastModified) ? raw.lastModified : 0;
+    const rawInterests = Array.isArray(p.interests) ? p.interests : [];
+    const cleanInterests = [];
+    for (let i = 0; i < rawInterests.length; i++) {
+      const id = typeof rawInterests[i] === 'string' ? rawInterests[i].trim() : '';
+      if (id && cleanInterests.indexOf(id) === -1) cleanInterests.push(id);
+    }
     return {
-      schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1,
+      schemaVersion: 2,
       lastModified: lm,
       prefs: {
         language: lang,
         cardsPerDay: clampInt(p.cardsPerDay, 10, 300, 300),
         requestCap: clampInt(p.requestCap, 1, 200, 30),
-        preferencesText: typeof p.preferencesText === 'string' ? p.preferencesText.slice(0, 1500) : ''
+        preferencesText: typeof p.preferencesText === 'string' ? p.preferencesText.slice(0, 1500) : '',
+        interests: cleanInterests
       },
       stashes: Array.isArray(raw.stashes) ? raw.stashes : [],
       saved: Array.isArray(raw.saved) ? raw.saved : [],
@@ -1722,8 +2035,8 @@ button, input, textarea, select {
 
   window.Ember = {
     APP_ID: 'ember',
-    APP_VERSION: '2.0.0',
-    SCHEMA_VERSION: 1,
+    APP_VERSION: '2.1.0',
+    SCHEMA_VERSION: 2,
     isAutoSync: isAutoSync,
     todayKey: todayKey,
     uid: uid,
@@ -1744,9 +2057,10 @@ button, input, textarea, select {
   'use strict';
 
   const DB_NAME = 'ember-cache';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const STORE_FEED = 'feedDays';
   const STORE_CHAPTERS = 'chapterCards';
+  const STORE_SUGGESTIONS = 'bookSuggestions';
 
   let dbPromise = null;
 
@@ -1766,6 +2080,9 @@ button, input, textarea, select {
         if (!db.objectStoreNames.contains(STORE_CHAPTERS)) {
           const ch = db.createObjectStore(STORE_CHAPTERS, { keyPath: 'key' });
           ch.createIndex('bookId', 'bookId', { unique: false });
+        }
+        if (!db.objectStoreNames.contains(STORE_SUGGESTIONS)) {
+          db.createObjectStore(STORE_SUGGESTIONS, { keyPath: 'id' });
         }
       };
       req.onsuccess = function () { resolve(req.result); };
@@ -1891,13 +2208,27 @@ button, input, textarea, select {
     });
   }
 
+  function getBookSuggestions() {
+    return withStore(STORE_SUGGESTIONS, 'readonly', function (store) {
+      return store.get('current');
+    }).then(function (rec) { return rec || null; });
+  }
+
+  function saveBookSuggestions(rec) {
+    return withStore(STORE_SUGGESTIONS, 'readwrite', function (store) {
+      return store.put(Object.assign({ id: 'current', updatedAt: Date.now() }, rec));
+    });
+  }
+
   window.Ember.idb = {
     getFeedDay: getFeedDay,
     saveFeedDay: saveFeedDay,
     purgeOldFeedDays: purgeOldFeedDays,
     getChapterCards: getChapterCards,
     saveChapterCards: saveChapterCards,
-    deleteBookChapters: deleteBookChapters
+    deleteBookChapters: deleteBookChapters,
+    getBookSuggestions: getBookSuggestions,
+    saveBookSuggestions: saveBookSuggestions
   };
 })();
 // --- END 002 ---
@@ -2211,46 +2542,49 @@ button, input, textarea, select {
     };
 
     const modelsToTry = [GEMINI_MODEL].concat(FALLBACK_MODELS);
-    let res = null;
 
-    for (let m = 0; m < modelsToTry.length; m++) {
+    async function fetchOnce(modelName) {
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
-        encodeURIComponent(modelsToTry[m]) + ':generateContent';
-
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || REQUEST_TIMEOUT_MS);
-        try {
-          res = await fetch(url, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': key
-            },
-            body: JSON.stringify(body),
-            signal: ctrl.signal
-          });
-        } catch (err) {
-          if (err && err.name === 'AbortError') {
-            throw makeError('NETWORK', 'Request timed out. Check your connection and try again.');
-          }
-          throw makeError('NETWORK', 'Network unavailable. Check your internet connection.');
-        } finally {
-          clearTimeout(timer);
+        encodeURIComponent(modelName) + ':generateContent';
+      const ctrl = new AbortController();
+      const timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || REQUEST_TIMEOUT_MS);
+      try {
+        return await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': key
+          },
+          body: JSON.stringify(body),
+          signal: ctrl.signal
+        });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw makeError('NETWORK', 'Request timed out. Check your connection and try again.');
         }
-
-        if (res.status === 503 || res.status === 504) {
-          if (attempt === 0) {
-            await new Promise(function (r) { setTimeout(r, 1500); });
-            continue;
-          }
-          break;
-        }
-        break;
+        throw makeError('NETWORK', 'Network unavailable. Check your internet connection.');
+      } finally {
+        clearTimeout(timer);
       }
-
-      if (res && res.status !== 503 && res.status !== 504 && res.status !== 404) break;
     }
+
+    async function tryModel(mIndex, attempt) {
+      const r = await fetchOnce(modelsToTry[mIndex]);
+      if (r.status === 503 || r.status === 504) {
+        if (attempt === 0) {
+          await new Promise(function (resolve) { setTimeout(resolve, 1500); });
+          return tryModel(mIndex, 1);
+        }
+        if (mIndex + 1 < modelsToTry.length) return tryModel(mIndex + 1, 0);
+        return r;
+      }
+      if (r.status === 404 && mIndex + 1 < modelsToTry.length) {
+        return tryModel(mIndex + 1, 0);
+      }
+      return r;
+    }
+
+    const res = await tryModel(0, 0);
 
     if (!opts.bypassCap) incrementRequestCount();
 
@@ -2303,12 +2637,113 @@ button, input, textarea, select {
 (function () {
   'use strict';
 
+  const INTEREST_GROUPS = [
+    {
+      en: 'Mind & Growth', bn: 'মন ও উন্নতি',
+      items: [
+        { id: 'habits', en: 'Habits', bn: 'অভ্যাস' },
+        { id: 'productivity', en: 'Productivity', bn: 'কর্মদক্ষতা' },
+        { id: 'stoicism', en: 'Stoicism', bn: 'স্টোয়িসিজম' },
+        { id: 'mindfulness', en: 'Mindfulness', bn: 'সচেতনতা' },
+        { id: 'psychology', en: 'Psychology', bn: 'মনোবিজ্ঞান' },
+        { id: 'learning', en: 'Learning', bn: 'শেখা' }
+      ]
+    },
+    {
+      en: 'Science & Tech', bn: 'বিজ্ঞান ও প্রযুক্তি',
+      items: [
+        { id: 'ai', en: 'AI', bn: 'কৃত্রিম বুদ্ধিমত্তা' },
+        { id: 'space', en: 'Space', bn: 'মহাকাশ' },
+        { id: 'physics', en: 'Physics', bn: 'পদার্থবিজ্ঞান' },
+        { id: 'chemistry', en: 'Chemistry', bn: 'রসায়ন' },
+        { id: 'biology', en: 'Biology', bn: 'জীববিজ্ঞান' },
+        { id: 'mathematics', en: 'Mathematics', bn: 'গণিত' },
+        { id: 'technology', en: 'Technology', bn: 'প্রযুক্তি' }
+      ]
+    },
+    {
+      en: 'World', bn: 'বিশ্ব ও সমাজ',
+      items: [
+        { id: 'history', en: 'History', bn: 'ইতিহাস' },
+        { id: 'geopolitics', en: 'Geopolitics', bn: 'ভূরাজনীতি' },
+        { id: 'economics', en: 'Economics', bn: 'অর্থনীতি' },
+        { id: 'philosophy', en: 'Philosophy', bn: 'দর্শন' },
+        { id: 'heritage', en: 'Heritage', bn: 'ঐতিহ্য' },
+        { id: 'languages', en: 'Languages', bn: 'ভাষা' }
+      ]
+    },
+    {
+      en: 'Business & Money', bn: 'ব্যবসা ও অর্থ',
+      items: [
+        { id: 'entrepreneurship', en: 'Entrepreneurship', bn: 'উদ্যোক্তা' },
+        { id: 'personal-finance', en: 'Personal Finance', bn: 'ব্যক্তিগত অর্থ' },
+        { id: 'investing', en: 'Investing', bn: 'বিনিয়োগ' },
+        { id: 'marketing', en: 'Marketing', bn: 'মার্কেটিং' },
+        { id: 'careers', en: 'Careers', bn: 'ক্যারিয়ার' }
+      ]
+    },
+    {
+      en: 'Life', bn: 'জীবনযাপন',
+      items: [
+        { id: 'health', en: 'Health', bn: 'স্বাস্থ্য' },
+        { id: 'fitness', en: 'Fitness', bn: 'ফিটনেস' },
+        { id: 'relationships', en: 'Relationships', bn: 'সম্পর্ক' },
+        { id: 'creativity', en: 'Creativity', bn: 'সৃজনশীলতা' },
+        { id: 'writing', en: 'Writing', bn: 'লেখালেখি' }
+      ]
+    },
+    {
+      en: 'Nature & Arts', bn: 'প্রকৃতি ও শিল্প',
+      items: [
+        { id: 'nature', en: 'Nature', bn: 'প্রকৃতি' },
+        { id: 'environment', en: 'Environment', bn: 'পরিবেশ' },
+        { id: 'literature', en: 'Literature', bn: 'সাহিত্য' },
+        { id: 'art-design', en: 'Art & Design', bn: 'শিল্প ও নকশা' }
+      ]
+    }
+  ];
+
+  const ITEM_MAP = Object.create(null);
+  INTEREST_GROUPS.forEach(function (g) {
+    g.items.forEach(function (it) { ITEM_MAP[it.id] = it; });
+  });
+
+  function getSelectedIds() {
+    const list = Ember.getState().prefs.interests || [];
+    return list.filter(function (id) { return Boolean(ITEM_MAP[id]); });
+  }
+
+  function getSelectedLabels(useBn) {
+    return getSelectedIds().map(function (id) {
+      return useBn ? ITEM_MAP[id].bn : ITEM_MAP[id].en;
+    });
+  }
+
+  function hasMinimum() {
+    return getSelectedIds().length >= 3;
+  }
+
+  function navigateToInterests() {
+    Ember.navigate('settings');
+    setTimeout(function () {
+      const card = document.getElementById('set-interests-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+
+  Ember.interests = {
+    GROUPS: INTEREST_GROUPS,
+    MIN_REQUIRED: 3,
+    getSelectedIds: getSelectedIds,
+    getSelectedLabels: getSelectedLabels,
+    hasMinimum: hasMinimum,
+    navigateToInterests: navigateToInterests
+  };
+
   let rootEl = null;
   let replacingKey = false;
 
-  function q(id) {
-    return rootEl ? rootEl.querySelector('#' + id) : null;
-  }
+  function q(id) { return rootEl ? rootEl.querySelector('#' + id) : null; }
 
   function showKeyStatus(msg, kind) {
     const el = q('set-key-status');
@@ -2329,19 +2764,51 @@ button, input, textarea, select {
     q('set-key-actions').classList.toggle('hidden', !has || replacingKey);
   }
 
-  function renderPrefsUi(forceText) {
+  function toggleInterest(id) {
+    Ember.emit('tap');
+    Ember.mutateState(function (s) {
+      if (!Array.isArray(s.prefs.interests)) s.prefs.interests = [];
+      const idx = s.prefs.interests.indexOf(id);
+      if (idx === -1) s.prefs.interests.push(id);
+      else s.prefs.interests.splice(idx, 1);
+    });
+    Ember.emit('interestsChanged', getSelectedIds());
+  }
+
+  function renderInterestsUi() {
     if (!rootEl) return;
+    const ui = Ember.ui;
     const p = Ember.getState().prefs;
-    q('set-app-version').textContent = 'v' + Ember.APP_VERSION;
-    q('set-lang').value = p.language;
-    q('set-cards-day').value = String(p.cardsPerDay);
-    q('set-req-cap').value = String(p.requestCap);
-    const area = q('set-prefs-text');
-    if (forceText || document.activeElement !== area) {
-      area.value = p.preferencesText;
-    }
-    q('set-prefs-count').textContent = area.value.length + ' / 1500';
-    renderReqUsed();
+    const isBn = p.language === 'bn';
+    const selected = new Set(getSelectedIds());
+    q('set-interests-count').textContent = selected.size + ' selected';
+
+    const wrap = q('set-interests-groups');
+    wrap.textContent = '';
+    const frag = document.createDocumentFragment();
+    INTEREST_GROUPS.forEach(function (grp) {
+      const grid = ui.el('div', { class: 'interest-grid' });
+      grp.items.forEach(function (item) {
+        const on = selected.has(item.id);
+        const btn = ui.el('button', {
+          class: 'interest-card' + (on ? ' is-selected' : ''),
+          type: 'button',
+          lang: isBn ? 'bn' : 'en',
+          'aria-pressed': on ? 'true' : 'false',
+          onclick: function () { toggleInterest(item.id); }
+        }, [
+          ui.el('span', { class: 'interest-check', 'aria-hidden': 'true' }, ui.icon('check')),
+          ui.icon('int-' + item.id),
+          ui.el('span', { text: isBn ? item.bn : item.en })
+        ]);
+        grid.appendChild(btn);
+      });
+      frag.appendChild(ui.el('div', { class: 'interest-group' }, [
+        ui.el('h3', { class: 'interest-group-title', lang: isBn ? 'bn' : 'en', text: isBn ? grp.bn : grp.en }),
+        grid
+      ]));
+    });
+    wrap.appendChild(frag);
   }
 
   function renderReqUsed() {
@@ -2349,6 +2816,21 @@ button, input, textarea, select {
     const used = Ember.ai.getRequestCountToday();
     const cap = Ember.getState().prefs.requestCap;
     q('set-req-used').textContent = 'Used today: ' + used + ' of ' + cap;
+  }
+
+  function renderPrefsUi() {
+    if (!rootEl) return;
+    const p = Ember.getState().prefs;
+    q('set-app-version').textContent = 'v' + Ember.APP_VERSION;
+    q('set-lang').querySelectorAll('[data-lang-opt]').forEach(function (b) {
+      const on = b.dataset.langOpt === p.language;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    q('set-cards-day').value = String(p.cardsPerDay);
+    q('set-req-cap').value = String(p.requestCap);
+    renderInterestsUi();
+    renderReqUsed();
   }
 
   function clamp(val, min, max, fallback) {
@@ -2363,10 +2845,7 @@ button, input, textarea, select {
 
     q('set-key-save').addEventListener('click', function () {
       const val = keyInput.value.trim();
-      if (!val) {
-        Ember.ui.toast('Paste a Gemini API key first.', 'error');
-        return;
-      }
+      if (!val) { Ember.ui.toast('Paste a Gemini API key first.', 'error'); return; }
       Ember.ai.setKey(val);
       keyInput.value = '';
       replacingKey = false;
@@ -2394,8 +2873,7 @@ button, input, textarea, select {
       const ok = await Ember.ui.confirm({
         title: 'Remove API key?',
         message: 'Ember will stop generating new cards and book chapters until you add a key again.',
-        confirmLabel: 'Remove',
-        danger: true
+        confirmLabel: 'Remove', danger: true
       });
       if (!ok) return;
       Ember.ai.removeKey();
@@ -2421,15 +2899,11 @@ button, input, textarea, select {
       }
     });
 
-    const prefsArea = q('set-prefs-text');
-    prefsArea.addEventListener('input', function () {
-      const txt = prefsArea.value.slice(0, 1500);
-      q('set-prefs-count').textContent = txt.length + ' / 1500';
-      Ember.mutateState(function (s) { s.prefs.preferencesText = txt; });
-    });
-
-    q('set-lang').addEventListener('change', function (e) {
-      Ember.mutateState(function (s) { s.prefs.language = e.target.value; });
+    q('set-lang').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-lang-opt]');
+      if (!btn) return;
+      Ember.emit('tap');
+      Ember.mutateState(function (s) { s.prefs.language = btn.dataset.langOpt; });
     });
 
     q('set-cards-day').addEventListener('change', function (e) {
@@ -2445,13 +2919,11 @@ button, input, textarea, select {
       renderReqUsed();
     });
 
-    Ember.on('stateChanged', function (ev) {
-      renderPrefsUi(ev && ev.source === 'remote');
-    });
+    Ember.on('stateChanged', renderPrefsUi);
     Ember.on('reqCountChanged', renderReqUsed);
 
     renderKeyUi();
-    renderPrefsUi(true);
+    renderPrefsUi();
   }
 
   Ember.registerScreen('settings', {
@@ -2461,10 +2933,7 @@ button, input, textarea, select {
     secondary: true,
     templateId: 'tpl-screen-settings',
     onMount: onMount,
-    onEnter: function () {
-      renderKeyUi();
-      renderPrefsUi(false);
-    }
+    onEnter: function () { renderKeyUi(); renderPrefsUi(); }
   });
 })();
 // --- END 012 ---
@@ -2474,28 +2943,27 @@ button, input, textarea, select {
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const VALID_TYPES = ['quote', 'fact', 'story', 'history', 'idea', 'challenge', 'reflection'];
+  const THEMES = [
+    'space', 'nature', 'ocean', 'mountains', 'city', 'history', 'mind', 'science',
+    'people', 'time', 'fire', 'books', 'growth', 'health', 'tech', 'art'
+  ];
   const LIMITS = {
-    quote: [12, 380],
-    fact: [25, 560],
-    story: [50, 950],
-    history: [40, 800],
-    idea: [35, 700],
-    challenge: [25, 520],
-    reflection: [25, 560]
+    quote: [12, 380], fact: [25, 560], story: [50, 950],
+    history: [40, 800], idea: [35, 700], challenge: [25, 520], reflection: [25, 560]
   };
-  const PALETTES = {
-    quote: ['#F59E0B', '#B45309', '#FEF3C7'],
-    fact: ['#0D9488', '#115E59', '#CCFBF1'],
-    story: ['#EA580C', '#9A3412', '#FFEDD5'],
-    history: ['#7C3AED', '#4C1D95', '#EDE9FE'],
-    idea: ['#2563EB', '#1E3A8A', '#DBEAFE'],
-    challenge: ['#059669', '#065F46', '#D1FAE5'],
-    reflection: ['#DB2777', '#831843', '#FCE7F3']
+  const THEME_PALETTES = {
+    space: [242, 62, 24, 14, 212], nature: [162, 46, 30, 19, 142],
+    ocean: [208, 60, 32, 20, 190], mountains: [232, 44, 34, 21, 256],
+    city: [226, 48, 28, 17, 202], history: [264, 42, 32, 20, 290],
+    mind: [244, 58, 38, 24, 268], science: [216, 62, 34, 21, 188],
+    people: [278, 44, 36, 22, 322], time: [236, 38, 32, 19, 212],
+    fire: [252, 52, 30, 18, 28], books: [256, 44, 32, 20, 232],
+    growth: [174, 48, 31, 19, 152], health: [188, 52, 33, 21, 166],
+    tech: [230, 66, 30, 18, 196], art: [274, 54, 36, 22, 312]
   };
 
   function hashStr(str) {
-    let h1 = 0x811c9dc5;
-    let h2 = 0x9e3779b9;
+    let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
     for (let i = 0; i < str.length; i++) {
       const c = str.charCodeAt(i);
       h1 = Math.imul(h1 ^ c, 0x01000193);
@@ -2511,8 +2979,37 @@ button, input, textarea, select {
   }
 
   function cleanText(v, maxLen) {
-    if (typeof v !== 'string') return '';
-    return v.replace(/\r\n/g, '\n').trim().slice(0, maxLen);
+    return typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, maxLen) : '';
+  }
+
+  function resolveTheme(rawTheme, type, topic) {
+    const t = typeof rawTheme === 'string' ? rawTheme.toLowerCase().trim() : '';
+    if (THEMES.indexOf(t) !== -1) return t;
+    const hay = (String(topic || '') + ' ' + String(type || '')).toLowerCase();
+    if (/space|cosmos|planet|star|astron|galaxy/.test(hay)) return 'space';
+    if (/ocean|sea|marine|river|water/.test(hay)) return 'ocean';
+    if (/mountain|peak|earth|geolog|volcan/.test(hay)) return 'mountains';
+    if (/city|urban|econom|geopolit|business|money|invest|market|career|finance/.test(hay)) return 'city';
+    if (/histor|ancient|empire|century|heritage|dynasty/.test(hay)) return 'history';
+    if (/scien|physic|chem|math|quantum|atom/.test(hay)) return 'science';
+    if (/nature|biolog|enviro|forest|plant|animal|eco/.test(hay)) return 'nature';
+    if (/health|fit|body|sleep|medicine|nutrition/.test(hay)) return 'health';
+    if (/tech|ai|code|computer|robot|software/.test(hay)) return 'tech';
+    if (/art|design|music|paint|creat/.test(hay)) return 'art';
+    if (/book|literat|writ|lang|poet|quote/.test(hay)) return 'books';
+    if (/habit|productiv|grow|learn|skill/.test(hay)) return 'growth';
+    if (/people|relat|human|society|psych|story/.test(hay)) return 'people';
+    if (/time|clock|future|era/.test(hay)) return 'time';
+    if (/fire|energy|stoic|courage/.test(hay)) return 'fire';
+    if (type === 'history') return 'history';
+    if (type === 'fact') return 'science';
+    if (type === 'story') return 'people';
+    if (type === 'quote') return 'books';
+    return 'mind';
+  }
+
+  function shouldShowArt(type) {
+    return type !== 'challenge' && type !== 'reflection';
   }
 
   function validateCard(raw, origin) {
@@ -2536,20 +3033,22 @@ button, input, textarea, select {
     const tags = [];
     if (Array.isArray(raw.tags)) {
       for (let i = 0; i < raw.tags.length && tags.length < 4; i++) {
-        const t = cleanText(raw.tags[i], 32);
-        if (t && tags.indexOf(t) === -1) tags.push(t);
+        const tg = cleanText(raw.tags[i], 32);
+        if (tg && tags.indexOf(tg) === -1) tags.push(tg);
       }
     }
 
     return {
       id: hashCard(type, title, body),
       type: type,
+      theme: resolveTheme(raw.theme, type, topic),
       language: language,
       topic: topic,
       title: title,
       body: body,
       attribution: attribution,
       tags: tags,
+      discovery: Boolean(raw.discovery),
       origin: origin || 'feed',
       createdAt: Date.now()
     };
@@ -2562,19 +3061,19 @@ button, input, textarea, select {
       : p.language === 'both'
         ? 'Write roughly half in English (language: "en") and half in natural, idiomatic Bangla (language: "bn") as separate original ideas, NOT translations of each other.'
         : 'Write ALL cards in clear English (language: "en").';
-    const userPrefs = p.preferencesText
-      ? 'User preferences (follow closely): ' + p.preferencesText
-      : 'User preferences: thoughtful science, history, philosophy, human stories, practical clear thinking.';
+    const selectedLabels = Ember.interests ? Ember.interests.getSelectedLabels(false) : [];
     const avoid = existingTitles && existingTitles.length
       ? 'Do NOT repeat or paraphrase any of these titles already generated today: ' + existingTitles.slice(-120).join(' | ')
       : '';
 
     return [
       'Generate ' + count + ' meaningful, varied reading idea cards as JSON: {"cards": [...]}',
-      'Each item MUST have keys: type, language, topic, title, body, attribution, tags (array of 1-3 short tags).',
+      'Each item MUST have keys: type, theme, language, topic, title, body, attribution, tags (array of 1-3 short tags), discovery (boolean).',
+      'theme MUST be one of: ' + THEMES.join(', ') + '.',
       'Mix across types roughly: quote 15%, fact 20%, story 15%, history 15%, idea 15%, challenge 10%, reflection 10%.',
       langRule,
-      userPrefs,
+      'Selected reader interests: ' + selectedLabels.join(', '),
+      'Topic mix rule: About 80% of cards MUST come from the selected interests (discovery: false). About 20% MUST be "discovery" cards from interesting adjacent topics NOT in the selected list (discovery: true).',
       'Strict rules:',
       '- No news, breaking stories, or current events.',
       '- Quotes ONLY if well documented; otherwise set attribution to "Proverb" or "Unknown".',
@@ -2585,68 +3084,131 @@ button, input, textarea, select {
     ].filter(Boolean).join('\n');
   }
 
-  function createCardArt(type, topic, uid) {
-    const pal = PALETTES[type] || PALETTES.idea;
-    const seed = parseInt(hashStr(type + '|' + (topic || '')).slice(0, 8), 16);
-    const gid = 'g_' + String(uid || seed).replace(/[^a-zA-Z0-9_-]/g, '');
+  function svgEl(tag, attrs) {
+    const n = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+    return n;
+  }
 
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 360 80');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
+  function addMotif(svg, theme, seed, ink, accent) {
+    const ox = (seed % 44) - 22;
+    if (theme === 'space') {
+      svg.appendChild(svgEl('circle', { cx: 268 + ox, cy: 58, r: 22, fill: accent, 'fill-opacity': 0.34 }));
+      svg.appendChild(svgEl('ellipse', { cx: 268 + ox, cy: 58, rx: 46, ry: 11, fill: 'none', stroke: ink, 'stroke-opacity': 0.45, 'stroke-width': 2.2, transform: 'rotate(-16 ' + (268 + ox) + ' 58)' }));
+      [[64, 34, 2.5], [134, 72, 2], [192, 30, 3], [316, 28, 2]].forEach(function (pt) {
+        svg.appendChild(svgEl('circle', { cx: pt[0], cy: pt[1], r: pt[2], fill: ink, 'fill-opacity': 0.55 }));
+      });
+    } else if (theme === 'ocean') {
+      svg.appendChild(svgEl('path', { d: 'M0 64 Q 90 42, 180 64 T 360 60 L360 110 L0 110 Z', fill: ink, 'fill-opacity': 0.16 }));
+      svg.appendChild(svgEl('path', { d: 'M0 80 Q 100 62, 200 82 T 360 76 L360 110 L0 110 Z', fill: accent, 'fill-opacity': 0.28 }));
+      svg.appendChild(svgEl('path', { d: 'M0 94 Q 110 82, 220 94 T 360 92 L360 110 L0 110 Z', fill: ink, 'fill-opacity': 0.22 }));
+    } else if (theme === 'mountains') {
+      svg.appendChild(svgEl('circle', { cx: 274 + ox, cy: 36, r: 16, fill: accent, 'fill-opacity': 0.35 }));
+      svg.appendChild(svgEl('polygon', { points: '0,110 78,46 164,110', fill: ink, 'fill-opacity': 0.18 }));
+      svg.appendChild(svgEl('polygon', { points: '96,110 198,34 304,110', fill: ink, 'fill-opacity': 0.26 }));
+      svg.appendChild(svgEl('polygon', { points: '220,110 302,54 360,110', fill: accent, 'fill-opacity': 0.24 }));
+    } else if (theme === 'city') {
+      [[168, 52, 26, 58], [200, 34, 32, 76], [238, 60, 24, 50], [268, 42, 34, 68], [308, 66, 26, 44]].forEach(function (b, idx) {
+        svg.appendChild(svgEl('rect', { x: b[0] + (ox >> 1), y: b[1], width: b[2], height: b[3], rx: 3, fill: idx % 2 ? accent : ink, 'fill-opacity': 0.24 }));
+      });
+    } else if (theme === 'history') {
+      svg.appendChild(svgEl('path', { d: 'M184 110 V64 A42 42 0 0 1 268 64 V110', fill: 'none', stroke: ink, 'stroke-opacity': 0.35, 'stroke-width': 6 }));
+      [204, 226, 248].forEach(function (x) {
+        svg.appendChild(svgEl('rect', { x: x, y: 58, width: 8, height: 52, rx: 2, fill: accent, 'fill-opacity': 0.32 }));
+      });
+    } else if (theme === 'science') {
+      const cx = 256 + ox;
+      svg.appendChild(svgEl('polygon', { points: (cx - 18) + ',44 ' + cx + ',34 ' + (cx + 18) + ',44 ' + (cx + 18) + ',64 ' + cx + ',74 ' + (cx - 18) + ',64', fill: 'none', stroke: ink, 'stroke-opacity': 0.42, 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('ellipse', { cx: cx, cy: 54, rx: 48, ry: 16, fill: 'none', stroke: accent, 'stroke-opacity': 0.42, 'stroke-width': 2, transform: 'rotate(24 ' + cx + ' 54)' }));
+      svg.appendChild(svgEl('ellipse', { cx: cx, cy: 54, rx: 48, ry: 16, fill: 'none', stroke: ink, 'stroke-opacity': 0.32, 'stroke-width': 2, transform: 'rotate(-24 ' + cx + ' 54)' }));
+    } else if (theme === 'time') {
+      const cx = 260 + ox;
+      svg.appendChild(svgEl('circle', { cx: cx, cy: 58, r: 34, fill: 'none', stroke: ink, 'stroke-opacity': 0.32, 'stroke-width': 2.5, 'stroke-dasharray': '12 7' }));
+      svg.appendChild(svgEl('circle', { cx: cx, cy: 58, r: 22, fill: 'none', stroke: accent, 'stroke-opacity': 0.44, 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('path', { d: 'M' + cx + ' 58 L' + cx + ' 40 M' + cx + ' 58 L' + (cx + 14) + ' 64', stroke: ink, 'stroke-opacity': 0.52, 'stroke-width': 2.6, 'stroke-linecap': 'round' }));
+    } else if (theme === 'fire') {
+      const cx = 258 + ox;
+      svg.appendChild(svgEl('path', { d: 'M' + cx + ' 24 C' + (cx + 24) + ' 48,' + (cx + 28) + ' 76,' + cx + ' 96 C' + (cx - 28) + ' 76,' + (cx - 24) + ' 48,' + cx + ' 24 Z', fill: accent, 'fill-opacity': 0.34 }));
+      svg.appendChild(svgEl('path', { d: 'M' + cx + ' 44 C' + (cx + 14) + ' 60,' + (cx + 14) + ' 78,' + cx + ' 90 C' + (cx - 14) + ' 78,' + (cx - 14) + ' 60,' + cx + ' 44 Z', fill: ink, 'fill-opacity': 0.32 }));
+    } else if (theme === 'nature' || theme === 'growth') {
+      const cx = 256 + ox;
+      svg.appendChild(svgEl('path', { d: 'M' + cx + ' 98 Q' + (cx - 4) + ' 64,' + (cx + 12) + ' 32', fill: 'none', stroke: ink, 'stroke-opacity': 0.42, 'stroke-width': 2.5 }));
+      svg.appendChild(svgEl('ellipse', { cx: cx - 16, cy: 62, rx: 22, ry: 11, fill: accent, 'fill-opacity': 0.34, transform: 'rotate(-26 ' + (cx - 16) + ' 62)' }));
+      svg.appendChild(svgEl('ellipse', { cx: cx + 22, cy: 52, rx: 24, ry: 11, fill: ink, 'fill-opacity': 0.26, transform: 'rotate(22 ' + (cx + 22) + ' 52)' }));
+    } else if (theme === 'books') {
+      [[196, 72, 92, 16, -2], [204, 54, 84, 15, 2], [212, 36, 74, 14, -3]].forEach(function (r, idx) {
+        svg.appendChild(svgEl('rect', { x: r[0] + (ox >> 1), y: r[1], width: r[2], height: r[3], rx: 4, fill: idx === 1 ? accent : ink, 'fill-opacity': 0.28, transform: 'rotate(' + r[4] + ' 240 ' + r[1] + ')' }));
+      });
+    } else if (theme === 'people') {
+      const cx = 248 + ox;
+      svg.appendChild(svgEl('circle', { cx: cx - 18, cy: 48, r: 12, fill: ink, 'fill-opacity': 0.32 }));
+      svg.appendChild(svgEl('circle', { cx: cx + 18, cy: 44, r: 14, fill: accent, 'fill-opacity': 0.36 }));
+      svg.appendChild(svgEl('path', { d: 'M' + (cx - 42) + ' 104 A26 26 0 0 1 ' + (cx + 6) + ' 104 M' + (cx - 6) + ' 104 A28 28 0 0 1 ' + (cx + 46) + ' 104', fill: ink, 'fill-opacity': 0.22 }));
+    } else if (theme === 'health') {
+      svg.appendChild(svgEl('path', { d: 'M140 66 H204 L218 38 L234 86 L250 52 L262 66 H340', fill: 'none', stroke: ink, 'stroke-opacity': 0.48, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      svg.appendChild(svgEl('circle', { cx: 234, cy: 62, r: 30, fill: accent, 'fill-opacity': 0.18 }));
+    } else if (theme === 'tech') {
+      svg.appendChild(svgEl('path', { d: 'M176 80 H220 L242 54 H296 M210 38 H266 L284 68 H326', fill: 'none', stroke: ink, 'stroke-opacity': 0.38, 'stroke-width': 2.2 }));
+      [[176, 80], [296, 54], [210, 38], [326, 68]].forEach(function (p) {
+        svg.appendChild(svgEl('circle', { cx: p[0], cy: p[1], r: 4.5, fill: accent, 'fill-opacity': 0.55 }));
+      });
+    } else if (theme === 'art') {
+      const cx = 252 + ox;
+      svg.appendChild(svgEl('rect', { x: cx - 34, y: 34, width: 42, height: 42, rx: 10, fill: accent, 'fill-opacity': 0.32, transform: 'rotate(14 ' + cx + ' 55)' }));
+      svg.appendChild(svgEl('circle', { cx: cx + 20, cy: 62, r: 22, fill: ink, 'fill-opacity': 0.26 }));
+      svg.appendChild(svgEl('polygon', { points: (cx - 10) + ',88 ' + (cx + 12) + ',34 ' + (cx + 34) + ',88', fill: 'none', stroke: ink, 'stroke-opacity': 0.42, 'stroke-width': 2.2 }));
+    } else {
+      const cx = 258 + ox;
+      [14, 28, 44].forEach(function (r, idx) {
+        svg.appendChild(svgEl('circle', { cx: cx, cy: 56, r: r, fill: 'none', stroke: idx === 1 ? accent : ink, 'stroke-opacity': 0.42 - idx * 0.08, 'stroke-width': 2.2 }));
+      });
+    }
+  }
 
-    const defs = document.createElementNS(SVG_NS, 'defs');
-    const lg = document.createElementNS(SVG_NS, 'linearGradient');
-    lg.setAttribute('id', gid);
-    lg.setAttribute('x1', String(seed % 40) + '%');
-    lg.setAttribute('y1', '0%');
-    lg.setAttribute('x2', '100%');
-    lg.setAttribute('y2', '100%');
-    const s1 = document.createElementNS(SVG_NS, 'stop');
-    s1.setAttribute('offset', '0%');
-    s1.setAttribute('stop-color', pal[0]);
-    const s2 = document.createElementNS(SVG_NS, 'stop');
-    s2.setAttribute('offset', '100%');
-    s2.setAttribute('stop-color', pal[1]);
-    lg.appendChild(s1);
-    lg.appendChild(s2);
+  function makeArt(theme, seed, dateKey) {
+    const key = resolveTheme(theme, '', '');
+    const pal = THEME_PALETTES[key] || THEME_PALETTES.mind;
+    const combined = String(seed || key) + (dateKey ? '|' + String(dateKey) : '');
+    const hHex = hashStr(key + '|' + combined);
+    const sInt = parseInt(hHex.slice(0, 8), 16);
+    const shift = (sInt % 33) - 16;
+    const h1 = (pal[0] + shift + 360) % 360;
+    const h2 = (pal[0] + shift + 22 + 360) % 360;
+    const hAcc = (pal[4] + shift + 360) % 360;
+    const gid = 'ga_' + hHex.slice(0, 12);
+
+    const svg = svgEl('svg', { viewBox: '0 0 360 110', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' });
+    const defs = svgEl('defs', {});
+    const lg = svgEl('linearGradient', { id: gid, x1: (sInt % 30) + '%', y1: '0%', x2: '100%', y2: '100%' });
+    lg.appendChild(svgEl('stop', { offset: '0%', 'stop-color': 'hsl(' + h1 + ',' + pal[1] + '%,' + pal[2] + '%)' }));
+    lg.appendChild(svgEl('stop', { offset: '100%', 'stop-color': 'hsl(' + h2 + ',' + (pal[1] + 6) + '%,' + pal[3] + '%)' }));
     defs.appendChild(lg);
     svg.appendChild(defs);
 
-    const bg = document.createElementNS(SVG_NS, 'rect');
-    bg.setAttribute('width', '360');
-    bg.setAttribute('height', '80');
-    bg.setAttribute('fill', 'url(#' + gid + ')');
-    svg.appendChild(bg);
+    svg.appendChild(svgEl('rect', { width: 360, height: 110, fill: 'url(#' + gid + ')' }));
+    const ink = 'hsl(' + h1 + ',75%,92%)';
+    const accent = 'hsl(' + hAcc + ',82%,76%)';
 
-    for (let i = 0; i < 4; i++) {
-      const c = document.createElementNS(SVG_NS, 'circle');
-      const cx = ((seed >> (i * 4)) % 340) + 10;
-      const cy = ((seed >> (i * 3 + 2)) % 70) + 5;
-      const r = 18 + ((seed >> (i * 2)) % 36);
-      c.setAttribute('cx', String(cx));
-      c.setAttribute('cy', String(cy));
-      c.setAttribute('r', String(r));
-      c.setAttribute('fill', pal[2]);
-      c.setAttribute('fill-opacity', i % 2 === 0 ? '0.16' : '0.09');
-      svg.appendChild(c);
+    for (let i = 0; i < 3; i++) {
+      const cx = ((sInt >> (i * 5)) % 300) + 30;
+      const cy = ((sInt >> (i * 4 + 3)) % 80) + 15;
+      const r = 24 + ((sInt >> (i * 3)) % 36);
+      svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: r, fill: i === 1 ? accent : ink, 'fill-opacity': i === 0 ? 0.14 : 0.09 }));
     }
-
-    const wave = document.createElementNS(SVG_NS, 'path');
-    const yMid = 46 + (seed % 18);
-    wave.setAttribute('d', 'M0 ' + yMid + ' Q 90 ' + (yMid - 22) + ', 180 ' + yMid + ' T 360 ' + (yMid - 6) + ' L360 80 L0 80 Z');
-    wave.setAttribute('fill', pal[2]);
-    wave.setAttribute('fill-opacity', '0.14');
-    svg.appendChild(wave);
+    addMotif(svg, key, sInt, ink, accent);
     return svg;
   }
 
   Ember.cards = {
     TYPES: VALID_TYPES,
+    THEMES: THEMES,
     hashCard: hashCard,
+    resolveTheme: resolveTheme,
+    shouldShowArt: shouldShowArt,
     validateCard: validateCard,
     buildFeedPrompt: buildFeedPrompt,
-    createCardArt: createCardArt
+    makeArt: makeArt,
+    createCardArt: function (type, topic, uid) { return makeArt(resolveTheme('', type, topic), uid, Ember.todayKey()); }
   };
 })();
 // --- END 015 ---
@@ -2699,6 +3261,11 @@ button, input, textarea, select {
     if (Ember.todayKey() !== dayKey) await loadToday();
     const target = getTarget();
     if (cards.length >= target) { running = false; status = 'done'; notify(); return; }
+    if (Ember.interests && !Ember.interests.hasMinimum()) {
+      running = false; status = 'error';
+      error = { code: 'NEED_INTERESTS', message: 'Pick at least 3 interests in Settings so Ember can personalize your daily feed.' };
+      notify(); return;
+    }
 
     running = true; status = 'generating'; error = null; notify();
     const want = Math.min(BATCH_SIZE, target - cards.length);
@@ -2762,6 +3329,11 @@ button, input, textarea, select {
     initialized = true;
     await loadToday();
     if (cards.length >= getTarget()) { status = 'done'; notify(); return; }
+    if (Ember.interests && !Ember.interests.hasMinimum()) {
+      status = 'error';
+      error = { code: 'NEED_INTERESTS', message: 'Pick at least 3 interests in Settings so Ember can personalize your daily feed.' };
+      notify(); return;
+    }
     if (!Ember.ai.hasKey()) {
       status = 'error';
       error = { code: 'NO_KEY', message: 'Add your free Gemini API key in Settings to generate today\'s feed.' };
@@ -2793,6 +3365,11 @@ button, input, textarea, select {
       resume();
     }
   });
+  Ember.on('interestsChanged', function () {
+    if (!Ember.isAutoSync && initialized && Ember.interests.hasMinimum() && error && error.code === 'NEED_INTERESTS') {
+      resume();
+    }
+  });
   window.addEventListener('pagehide', clearTimer);
 
   Ember.feed = {
@@ -2818,18 +3395,31 @@ button, input, textarea, select {
 
   function buildCardNode(card) {
     const ui = Ember.ui;
-    const art = ui.el('div', { class: 'idea-card-art' }, [
-      Ember.cards.createCardArt(card.type, card.topic, card.id),
-      ui.el('div', { class: 'idea-card-art-badges' }, [
-        ui.el('span', { class: 'idea-type-pill', text: card.type }),
+    const today = Ember.todayKey();
+    const theme = Ember.cards.resolveTheme(card.theme, card.type, card.topic);
+    const showArt = Ember.cards.shouldShowArt(card.type);
+    const savePayload = Object.assign({}, card, { theme: theme, seed: card.id + '|' + today });
+
+    const badges = [
+      ui.el('span', { class: 'idea-type-pill', text: card.type }),
+      ui.el('div', { class: 'idea-actions-left' }, [
+        card.discovery ? ui.el('span', { class: 'idea-discovery-pill', text: 'New for you' }) : null,
         ui.el('span', { class: 'idea-ai-pill' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-written' })])
       ])
-    ]);
-    const bodyKids = [
+    ];
+
+    const art = showArt ? ui.el('div', { class: 'idea-card-art' }, [
+      Ember.cards.makeArt(theme, card.id, today),
+      ui.el('div', { class: 'idea-card-art-badges' }, badges)
+    ]) : null;
+
+    const bodyKids = [];
+    if (!showArt) bodyKids.push(ui.el('div', { class: 'idea-card-top-meta' }, badges));
+    bodyKids.push(
       ui.el('span', { class: 'idea-topic', text: card.topic }),
       ui.el('h2', { class: 'idea-title', text: card.title }),
       ui.el('p', { class: 'idea-body', text: card.body })
-    ];
+    );
     if (card.attribution) bodyKids.push(ui.el('p', { class: 'idea-attr', text: '— ' + card.attribution }));
     if (card.tags && card.tags.length) {
       bodyKids.push(ui.el('div', { class: 'idea-tags' }, card.tags.map(function (t) {
@@ -2842,11 +3432,11 @@ button, input, textarea, select {
       leftBtns.push(ui.el('button', {
         class: 'btn btn-sm' + (isSaved ? ' is-active' : ''), type: 'button',
         'aria-pressed': isSaved ? 'true' : 'false', dataset: { saveBtn: card.id },
-        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(card); }
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(savePayload); }
       }, [ui.icon('bookmark'), ui.el('span', { text: isSaved ? 'Saved' : 'Save' })]));
       leftBtns.push(ui.el('button', {
         class: 'btn btn-sm', type: 'button',
-        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(card); }
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(savePayload); }
       }, [ui.icon('pen'), ui.el('span', { text: 'Make it mine' })]));
     }
     const skipBtn = ui.el('button', {
@@ -2936,12 +3526,19 @@ button, input, textarea, select {
     q('feed-resume-btn').classList.toggle('hidden', !canResume);
 
     const hasErr = Boolean(snap.error);
-    q('feed-error-box').classList.toggle('hidden', !hasErr);
+    const errBox = q('feed-error-box');
+    errBox.classList.toggle('hidden', !hasErr);
+    errBox.classList.toggle('is-info', hasErr && snap.error.code === 'NEED_INTERESTS');
     if (hasErr) {
+      const code = snap.error.code;
       q('feed-error-text').textContent = snap.error.message;
-      const needsSettings = snap.error.code === 'NO_KEY' || snap.error.code === 'INVALID_KEY' || snap.error.code === 'CAP_REACHED';
-      q('feed-open-settings').classList.toggle('hidden', !needsSettings);
-      q('feed-retry-btn').classList.toggle('hidden', snap.error.code === 'NO_KEY' || snap.error.code === 'INVALID_KEY');
+      const openBtn = q('feed-open-settings');
+      const isGate = code === 'NEED_INTERESTS';
+      const needsSettings = isGate || code === 'NO_KEY' || code === 'INVALID_KEY' || code === 'CAP_REACHED';
+      openBtn.textContent = isGate ? 'Choose interests' : 'Open Settings';
+      openBtn.dataset.goInterests = isGate ? '1' : '';
+      openBtn.classList.toggle('hidden', !needsSettings);
+      q('feed-retry-btn').classList.toggle('hidden', isGate || code === 'NO_KEY' || code === 'INVALID_KEY');
     }
 
     const prefixOk = renderedIds.every(function (id, idx) { return visibleCards[idx] && visibleCards[idx].id === id; });
@@ -3009,7 +3606,11 @@ button, input, textarea, select {
     q('feed-pause-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.pause(); });
     q('feed-resume-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.resume(); });
     q('feed-retry-btn').addEventListener('click', function () { Ember.emit('tap'); Ember.feed.resume(); });
-    q('feed-open-settings').addEventListener('click', function () { Ember.emit('tap'); Ember.navigate('settings'); });
+    q('feed-open-settings').addEventListener('click', function (e) {
+      Ember.emit('tap');
+      if (e.currentTarget.dataset.goInterests === '1' && Ember.interests) Ember.interests.navigateToInterests();
+      else Ember.navigate('settings');
+    });
     Ember.on('feedUpdated', syncFeed);
     Ember.on('cardActionsReady', function () { rebuildGrid(renderedCount); });
     Ember.on('savedChanged', syncSavedButtons);
@@ -3142,10 +3743,14 @@ button, input, textarea, select {
       const targetStash = stashId && s.stashes.some(function (st) { return st.id === stashId; })
         ? stashId
         : ensureStashInState(s);
+      const resolvedTheme = Ember.cards ? Ember.cards.resolveTheme(card.theme, card.type, card.topic) : (card.theme || 'mind');
+      const resolvedSeed = card.seed || (card.id + '|' + Ember.todayKey());
       const existing = s.saved.find(function (x) { return x.id === card.id; });
       if (existing) {
         existing.stashId = targetStash;
         if (typeof note === 'string') existing.note = note.trim().slice(0, 1500);
+        if (!existing.theme) existing.theme = resolvedTheme;
+        if (!existing.seed) existing.seed = resolvedSeed;
         existing.savedAt = Date.now();
         result = existing;
       } else {
@@ -3154,6 +3759,8 @@ button, input, textarea, select {
           stashId: targetStash,
           note: typeof note === 'string' ? note.trim().slice(0, 1500) : '',
           type: card.type || 'idea',
+          theme: resolvedTheme,
+          seed: resolvedSeed,
           language: card.language || 'en',
           topic: card.topic || '',
           title: card.title || '',
@@ -3616,7 +4223,13 @@ button, input, textarea, select {
       dot.style.background = st.color;
       metaBadges.push(ui.el('span', { class: 'badge' }, [dot, ui.el('span', { text: st.name })]));
     }
+    const showArt = Ember.cards && Ember.cards.shouldShowArt(item.type);
+    const theme = Ember.cards ? Ember.cards.resolveTheme(item.theme, item.type, item.topic) : 'mind';
+    const artNode = showArt ? ui.el('div', { class: 'idea-card-art' }, [
+      Ember.cards.makeArt(theme, item.seed || item.id, '')
+    ]) : null;
     const kids = [
+      artNode,
       ui.el('div', { class: 'saved-item-top' }, [
         ui.el('div', { class: 'idea-actions-left' }, metaBadges),
         ui.el('span', { class: 'idea-ai-pill', text: item.origin === 'book' ? 'Book card' : 'AI-written' })
@@ -3873,8 +4486,8 @@ button, input, textarea, select {
   }
 
   function prefsLine() {
-    const p = Ember.getState().prefs.preferencesText;
-    return p ? 'Reader preferences: ' + p : '';
+    const labels = Ember.interests ? Ember.interests.getSelectedLabels(false) : [];
+    return labels.length ? 'Reader interests: ' + labels.join(', ') : '';
   }
 
   async function fetchOutline(title, author) {
@@ -3946,7 +4559,7 @@ button, input, textarea, select {
       'Book: ' + book.title + ' by ' + book.author,
       'Chapter ' + (chapterIndex + 1) + ': ' + ch.title + ' — ' + ch.focus,
       'Return JSON: {"cards": [...]}',
-      'Each card MUST have keys: type (idea, fact, story, reflection, or challenge), language ("en" or "bn"), topic, title, body, attribution, tags (1-3 short tags).',
+      'Each card MUST have keys: type (idea, fact, story, reflection, or challenge), theme (one of: ' + Ember.cards.THEMES.join(', ') + '), language ("en" or "bn"), topic, title, body, attribution, tags (1-3 short tags).',
       'Strict rules: Original wording only. NEVER copy passages or quotes from the book. Set attribution to "' + book.title + ' — Ch. ' + (chapterIndex + 1) + '".',
       langDirective(),
       prefsLine()
@@ -4017,13 +4630,204 @@ button, input, textarea, select {
     Ember.emit('booksUpdated');
   }
 
+  const SUG_REFRESH_KEY = 'ember:bookSugRefreshes';
+  const MAX_SUG_REFRESHES = 3;
+  let sugState = { items: [], loading: false, error: null, interestSig: '', loadedCache: false };
+
+  function currentInterestSig() {
+    const ids = Ember.interests ? Ember.interests.getSelectedIds() : [];
+    return ids.slice().sort().join(',');
+  }
+
+  function knownBookTitleSet() {
+    const b = Ember.getState().books;
+    const set = new Set();
+    if (b.active && b.active.title) set.add(b.active.title.toLowerCase().trim());
+    b.queue.forEach(function (x) { if (x.title) set.add(x.title.toLowerCase().trim()); });
+    b.finished.forEach(function (x) { if (x.title) set.add(x.title.toLowerCase().trim()); });
+    return set;
+  }
+
+  function getRefreshesUsedToday() {
+    const today = Ember.todayKey();
+    try {
+      const p = JSON.parse(localStorage.getItem(SUG_REFRESH_KEY) || '{}');
+      if (p && p.day === today && typeof p.count === 'number') return p.count;
+    } catch (e) {}
+    return 0;
+  }
+
+  function getRefreshesLeft() {
+    return Math.max(0, MAX_SUG_REFRESHES - getRefreshesUsedToday());
+  }
+
+  function bumpRefreshCount() {
+    const today = Ember.todayKey();
+    const next = getRefreshesUsedToday() + 1;
+    try { localStorage.setItem(SUG_REFRESH_KEY, JSON.stringify({ day: today, count: next })); } catch (e) {}
+  }
+
+  function addToQueue(title, author) {
+    const t = String(title || '').trim().slice(0, 140);
+    const a = String(author || '').trim().slice(0, 100);
+    if (!t) throw new Error('Enter a book title.');
+    const entry = { id: Ember.uid('bk'), title: t, author: a || 'Unknown', addedAt: Date.now() };
+    Ember.mutateState(function (s) { s.books.queue.push(entry); });
+    Ember.emit('booksUpdated');
+    return entry;
+  }
+
+  async function startQueuedBook(bookId) {
+    if (Ember.getState().books.active) throw new Error('Finish or remove your active book first.');
+    const qItem = Ember.getState().books.queue.find(function (b) { return b.id === bookId; });
+    if (!qItem) throw new Error('Book not found in queue.');
+    const outline = await fetchOutline(qItem.title, qItem.author);
+    Ember.mutateState(function (s) {
+      s.books.queue = s.books.queue.filter(function (b) { return b.id !== bookId; });
+      s.books.active = {
+        id: qItem.id, title: qItem.title, author: qItem.author,
+        outline: outline, currentChapter: 0, completedChapters: [], startedAt: Date.now()
+      };
+    });
+    Ember.emit('booksUpdated');
+  }
+
+  async function fetchBookSuggestions(isManualRefresh) {
+    if (Ember.isAutoSync || sugState.loading) return;
+    if (Ember.interests && !Ember.interests.hasMinimum()) {
+      sugState.error = { code: 'NEED_INTERESTS', message: 'Pick at least 3 interests in Settings to get book suggestions.' };
+      Ember.emit('bookSuggestionsUpdated');
+      return;
+    }
+    if (isManualRefresh && getRefreshesLeft() <= 0) {
+      Ember.ui.toast('Daily suggestion refresh limit reached (3 per day).');
+      return;
+    }
+
+    const sig = currentInterestSig();
+    const labels = Ember.interests ? Ember.interests.getSelectedLabels(false) : [];
+    const exclude = Array.from(knownBookTitleSet());
+    const lang = Ember.getState().prefs.language;
+    const whyLang = lang === 'bn'
+      ? 'Write the "why" line in natural Bangla; keep real published book titles and author names accurate.'
+      : 'Write the "why" line in clear English.';
+
+    const prompt = [
+      'Suggest 5 real, well-known published non-fiction books matching these reader interests: ' + labels.join(', '),
+      'Return JSON: {"books": [{"title": "...", "author": "...", "why": "..."}]}',
+      'Rules:',
+      '- Real, well-known published non-fiction books ONLY. Never invent titles.',
+      '- "why" must be one concise sentence (<= 140 chars) explaining why it fits these interests.',
+      whyLang,
+      exclude.length ? '- Do NOT repeat any of these books: ' + exclude.join(' | ') : ''
+    ].filter(Boolean).join('\n');
+
+    sugState.loading = true;
+    sugState.error = null;
+    Ember.emit('bookSuggestionsUpdated');
+
+    try {
+      const res = await Ember.ai.generateJSON(prompt, { temperature: 0.7 });
+      if (isManualRefresh) bumpRefreshCount();
+      const raw = Array.isArray(res) ? res : (res && Array.isArray(res.books) ? res.books : null);
+      if (!raw || !raw.length) throw new Error('Received malformed book suggestions from Gemini.');
+
+      const known = knownBookTitleSet();
+      const seen = new Set();
+      const list = [];
+      for (let i = 0; i < raw.length && list.length < 5; i++) {
+        const it = raw[i];
+        if (!it || typeof it !== 'object') continue;
+        const title = typeof it.title === 'string' ? it.title.trim().slice(0, 140) : '';
+        const author = typeof it.author === 'string' ? it.author.trim().slice(0, 100) : '';
+        const why = typeof it.why === 'string' ? it.why.trim().slice(0, 180) : '';
+        const key = title.toLowerCase();
+        if (!title || !author || known.has(key) || seen.has(key)) continue;
+        seen.add(key);
+        list.push({ title: title, author: author, why: why || 'Matches your selected interests.' });
+      }
+      if (!list.length) throw new Error('No new valid book suggestions returned. Try Refresh.');
+      sugState.items = list;
+      sugState.interestSig = sig;
+      sugState.error = null;
+      await Ember.idb.saveBookSuggestions({ interestSig: sig, items: list });
+    } catch (err) {
+      sugState.error = { code: (err && err.code) || 'ERR', message: (err && err.message) || 'Could not load book suggestions.' };
+    } finally {
+      sugState.loading = false;
+      Ember.emit('bookSuggestionsUpdated');
+    }
+  }
+
+  async function ensureSuggestions(forceRefresh) {
+    if (Ember.isAutoSync) return;
+    if (!sugState.loadedCache) {
+      sugState.loadedCache = true;
+      try {
+        const cached = await Ember.idb.getBookSuggestions();
+        if (cached && Array.isArray(cached.items)) {
+          sugState.items = cached.items;
+          sugState.interestSig = cached.interestSig || '';
+        }
+      } catch (e) {}
+    }
+    const sig = currentInterestSig();
+    const known = knownBookTitleSet();
+    sugState.items = sugState.items.filter(function (x) { return !known.has(x.title.toLowerCase().trim()); });
+
+    if (Ember.interests && !Ember.interests.hasMinimum()) {
+      sugState.error = { code: 'NEED_INTERESTS', message: 'Pick at least 3 interests in Settings to get book suggestions.' };
+      Ember.emit('bookSuggestionsUpdated');
+      return;
+    }
+
+    const needFetch = forceRefresh || !sugState.items.length || sugState.interestSig !== sig;
+    if (needFetch && Ember.ai.hasKey()) {
+      await fetchBookSuggestions(Boolean(forceRefresh));
+    } else {
+      if (!Ember.ai.hasKey() && !sugState.items.length) {
+        sugState.error = { code: 'NO_KEY', message: 'Add your Gemini API key in Settings to get book suggestions.' };
+      } else {
+        sugState.error = null;
+      }
+      Ember.emit('bookSuggestionsUpdated');
+    }
+  }
+
+  function removeSuggestionByTitle(title) {
+    const key = String(title || '').toLowerCase().trim();
+    sugState.items = sugState.items.filter(function (x) { return x.title.toLowerCase().trim() !== key; });
+    Ember.idb.saveBookSuggestions({ interestSig: sugState.interestSig, items: sugState.items }).catch(function () {});
+    Ember.emit('bookSuggestionsUpdated');
+  }
+
+  Ember.on('interestsChanged', function () {
+    if (Ember.isAutoSync) return;
+    sugState.interestSig = '';
+    if (Ember.getCurrentScreen && Ember.getCurrentScreen() === 'books') ensureSuggestions(false);
+  });
+
   Ember.books = {
     addBook: addBook,
+    addToQueue: addToQueue,
+    startQueuedBook: startQueuedBook,
     generateOutlineForActive: generateOutlineForActive,
     loadChapter: loadChapter,
-    finishChapter: finishChapter,
+    finishChapter: function (idx) {
+      const res = finishChapter(idx);
+      if (res.bookFinished) {
+        sugState.items = [];
+        Ember.idb.saveBookSuggestions({ interestSig: '', items: [] }).catch(function () {});
+      }
+      return res;
+    },
     removeFromQueue: removeFromQueue,
-    abandonActiveBook: abandonActiveBook
+    abandonActiveBook: abandonActiveBook,
+    ensureSuggestions: ensureSuggestions,
+    getSuggestionsState: function () {
+      return { items: sugState.items, loading: sugState.loading, error: sugState.error, refreshesLeft: getRefreshesLeft() };
+    },
+    removeSuggestionByTitle: removeSuggestionByTitle
   };
 })();
 // --- END 028 ---
@@ -4203,9 +5007,31 @@ button, input, textarea, select {
 
     if (!books.queue.length) qList.appendChild(ui.el('p', { class: 'field-help', text: 'No books queued yet.' }));
     else books.queue.forEach(function (b) {
+      const rowBtns = [];
+      if (!books.active) {
+        rowBtns.push(ui.el('button', {
+          class: 'btn btn-primary btn-sm', type: 'button', text: 'Start',
+          onclick: async function (ev) {
+            const btn = ev.currentTarget;
+            btn.disabled = true; btn.textContent = 'Starting...';
+            try {
+              await Ember.books.startQueuedBook(b.id);
+              Ember.emit('success'); ui.toast('Book outline ready!', 'ok');
+            } catch (err) {
+              btn.disabled = false; btn.textContent = 'Start';
+              Ember.emit('error');
+              ui.toast((err && err.message) || 'Outline failed. You can remove this book from the queue.', 'error');
+            }
+          }
+        }));
+      }
+      rowBtns.push(ui.el('button', {
+        class: 'btn btn-icon btn-sm btn-danger', type: 'button', 'aria-label': 'Remove ' + b.title,
+        onclick: function () { Ember.emit('tap'); Ember.books.removeFromQueue(b.id); }
+      }, ui.icon('trash')));
       qList.appendChild(ui.el('div', { class: 'book-mini-row' }, [
         ui.el('div', null, [ui.el('div', { class: 'book-mini-title', text: b.title }), ui.el('div', { class: 'book-mini-author', text: b.author })]),
-        ui.el('button', { class: 'btn btn-icon btn-sm btn-danger', type: 'button', 'aria-label': 'Remove ' + b.title, onclick: function () { Ember.emit('tap'); Ember.books.removeFromQueue(b.id); } }, ui.icon('trash'))
+        ui.el('div', { class: 'feed-head-actions' }, rowBtns)
       ]));
     });
 
@@ -4218,13 +5044,101 @@ button, input, textarea, select {
     });
   }
 
-  function renderAll() { if (rootEl) { renderActive(); renderSideLists(); } }
+  function renderSuggestions() {
+    if (!rootEl) return;
+    const ui = Ember.ui;
+    const st = Ember.books.getSuggestionsState();
+    const hasActive = Boolean(Ember.getState().books.active);
+    const refBtn = q('books-sug-refresh');
+    q('books-sug-refresh-lbl').textContent = 'Refresh (' + st.refreshesLeft + ' left)';
+    refBtn.disabled = st.loading || st.refreshesLeft <= 0 || (st.error && st.error.code === 'NEED_INTERESTS');
+
+    const body = q('books-sug-body');
+    body.textContent = '';
+
+    if (st.loading) {
+      body.appendChild(ui.el('p', { class: 'field-help', text: 'Finding 5 non-fiction books matched to your interests...' }));
+      return;
+    }
+
+    if (st.error) {
+      const actions = [];
+      if (st.error.code === 'NEED_INTERESTS') {
+        actions.push(ui.el('button', {
+          class: 'btn btn-primary btn-sm', type: 'button', text: 'Choose interests',
+          onclick: function () { Ember.emit('tap'); Ember.interests.navigateToInterests(); }
+        }));
+      } else if (st.error.code === 'NO_KEY' || st.error.code === 'INVALID_KEY') {
+        actions.push(ui.el('button', {
+          class: 'btn btn-primary btn-sm', type: 'button', text: 'Open Settings',
+          onclick: function () { Ember.emit('tap'); Ember.navigate('settings'); }
+        }));
+      }
+      body.appendChild(ui.el('div', { class: 'settings-stack' }, [
+        ui.el('p', { class: 'field-help', text: st.error.message }),
+        actions.length ? ui.el('div', { class: 'settings-row' }, actions) : null
+      ]));
+      return;
+    }
+
+    if (!st.items.length) {
+      body.appendChild(ui.el('p', { class: 'field-help', text: 'Tap Refresh to fetch 5 book suggestions.' }));
+      return;
+    }
+
+    const lang = Ember.getState().prefs.language === 'bn' ? 'bn' : 'en';
+    const grid = ui.el('div', { class: 'books-sug-grid' });
+    st.items.forEach(function (sug) {
+      const btns = [];
+      if (!hasActive) {
+        btns.push(ui.el('button', {
+          class: 'btn btn-primary btn-sm', type: 'button', text: 'Start',
+          onclick: async function (ev) {
+            const btn = ev.currentTarget;
+            btn.disabled = true; btn.textContent = 'Starting...';
+            try {
+              await Ember.books.addBook(sug.title, sug.author);
+              Ember.books.removeSuggestionByTitle(sug.title);
+              Ember.emit('success'); ui.toast('Started "' + sug.title + '"!', 'ok');
+            } catch (err) {
+              btn.disabled = false; btn.textContent = 'Start';
+              Ember.emit('error');
+              ui.toast((err && err.message) || 'Could not generate outline. Verify the title or try another book.', 'error');
+            }
+          }
+        }));
+      }
+      btns.push(ui.el('button', {
+        class: 'btn btn-tonal btn-sm', type: 'button', text: 'Add to queue',
+        onclick: function () {
+          Ember.emit('tap');
+          Ember.books.addToQueue(sug.title, sug.author);
+          Ember.books.removeSuggestionByTitle(sug.title);
+          ui.toast('Added "' + sug.title + '" to queue.', 'ok');
+        }
+      }));
+      grid.appendChild(ui.el('article', { class: 'book-sug-card' }, [
+        ui.el('h3', { class: 'book-sug-title', text: sug.title }),
+        ui.el('div', { class: 'book-sug-author', text: 'by ' + sug.author }),
+        ui.el('p', { class: 'book-sug-why', lang: lang, text: sug.why }),
+        ui.el('span', { class: 'book-sug-verify', text: 'AI suggestion, verify the title' }),
+        ui.el('div', { class: 'book-sug-actions' }, btns)
+      ]));
+    });
+    body.appendChild(grid);
+  }
+
+  function renderAll() { if (rootEl) { renderActive(); renderSuggestions(); renderSideLists(); } }
 
   function onMount(sec) {
     rootEl = sec;
     q('books-add-btn').addEventListener('click', function () { Ember.emit('tap'); openAddModal(); });
-    q('books-celebrate-ok').addEventListener('click', function () { Ember.emit('tap'); showView('overview'); renderAll(); });
+    q('books-sug-refresh').addEventListener('click', function () { Ember.emit('tap'); Ember.books.ensureSuggestions(true); });
+    q('books-celebrate-ok').addEventListener('click', function () {
+      Ember.emit('tap'); showView('overview'); renderAll(); Ember.books.ensureSuggestions(false);
+    });
     Ember.on('booksUpdated', renderAll);
+    Ember.on('bookSuggestionsUpdated', renderSuggestions);
     Ember.on('stateChanged', renderAll);
     renderAll();
   }
@@ -4234,7 +5148,8 @@ button, input, textarea, select {
   Ember.registerScreen('books', {
     title: 'Books', icon: 'book', order: 2,
     kbdHint: 'Reader keys: Left/Right arrows move cards, S save, Esc close',
-    templateId: 'tpl-screen-books', onMount: onMount, onEnter: renderAll,
+    templateId: 'tpl-screen-books', onMount: onMount,
+    onEnter: function () { renderAll(); Ember.books.ensureSuggestions(false); },
     onLeave: function () { if (Ember.bookReader) Ember.bookReader.close(true); showView('overview'); }
   });
 })();
@@ -4271,19 +5186,27 @@ button, input, textarea, select {
     q('reader-prev-btn').disabled = cardIdx === 0;
     q('reader-next-label').textContent = isLast ? 'Finish chapter' : 'Next';
 
-    const art = ui.el('div', { class: 'idea-card-art' }, [
-      Ember.cards.createCardArt(card.type, card.topic, 'bk_' + card.id),
-      ui.el('div', { class: 'idea-card-art-badges' }, [
-        ui.el('span', { class: 'idea-type-pill', text: card.type || 'idea' }),
-        ui.el('span', { class: 'idea-ai-pill' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-written' })])
-      ])
-    ]);
+    const theme = Ember.cards.resolveTheme(card.theme, card.type, card.topic);
+    const showArt = Ember.cards.shouldShowArt(card.type);
+    const bookSeed = (activeBook ? activeBook.id : 'bk') + ':ch' + chIndex + ':' + card.id;
+    const savePayload = Object.assign({}, card, { theme: theme, seed: bookSeed });
+    const badges = [
+      ui.el('span', { class: 'idea-type-pill', text: card.type || 'idea' }),
+      ui.el('span', { class: 'idea-ai-pill' }, [ui.icon('sparkles'), ui.el('span', { text: 'AI-written' })])
+    ];
 
-    const bodyKids = [
+    const art = showArt ? ui.el('div', { class: 'idea-card-art' }, [
+      Ember.cards.makeArt(theme, bookSeed, ''),
+      ui.el('div', { class: 'idea-card-art-badges' }, badges)
+    ]) : null;
+
+    const bodyKids = [];
+    if (!showArt) bodyKids.push(ui.el('div', { class: 'idea-card-top-meta' }, badges));
+    bodyKids.push(
       ui.el('span', { class: 'idea-topic', text: card.topic || 'Book idea' }),
       ui.el('h2', { class: 'idea-title', text: card.title }),
       ui.el('p', { class: 'idea-body', text: card.body })
-    ];
+    );
     if (card.attribution) bodyKids.push(ui.el('p', { class: 'idea-attr', text: '— ' + card.attribution }));
     if (card.tags && card.tags.length) {
       bodyKids.push(ui.el('div', { class: 'idea-tags' }, card.tags.map(function (t) {
@@ -4297,11 +5220,11 @@ button, input, textarea, select {
       actionBtns.push(ui.el('button', {
         class: 'btn btn-sm' + (saved ? ' is-active' : ''), type: 'button',
         'aria-pressed': saved ? 'true' : 'false',
-        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(card); }
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openSave(savePayload); }
       }, [ui.icon('bookmark'), ui.el('span', { text: saved ? 'Saved' : 'Save' })]));
       actionBtns.push(ui.el('button', {
         class: 'btn btn-sm', type: 'button',
-        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(card); }
+        onclick: function () { Ember.emit('tap'); Ember.cardActions.openRewrite(savePayload); }
       }, [ui.icon('pen'), ui.el('span', { text: 'Make it mine' })]));
     }
 
