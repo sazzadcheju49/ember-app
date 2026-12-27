@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ember-v1';
+const CACHE_NAME = 'ember-v3';
 const MAX_CACHE_ENTRIES = 40;
 const PRECACHE_URLS = [
   './',
