@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#292524"/>
-      <stop offset="100%" stop-color="#141311"/>
+      <stop offset="0%" stop-color="#1E222D"/>
+      <stop offset="100%" stop-color="#0F1117"/>
     </linearGradient>
     <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="45%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#D97706"/>
+      <stop offset="0%" stop-color="#E0E0FF"/>
+      <stop offset="48%" stop-color="#8183F4"/>
+      <stop offset="100%" stop-color="#5B5BD6"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="6"/>
+  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#5B5BD6" stroke-opacity="0.4" stroke-width="6"/>
   <path fill="url(#flame)" d="M262 84c16 68-38 104-47 152-5 24 8 44 30 49 25 5 44-17 47-44 47 36 86 87 86 150 0 67-55 117-122 117s-122-50-122-117c0-80 61-140 89-201 13-30 22-65 39-106z"/>
 </svg>
